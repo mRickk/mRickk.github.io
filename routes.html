@@ -16,20 +16,21 @@
             --bg-subtle: #EDE4D3;
             --bg-glass: rgba(255, 253, 248, 0.92);
             --ink: #241C16;
-            --ink-muted: #56483C;
-            --ink-soft: #6B5B4D;
-            --accent: #B84B12;
-            --accent-hover: #963B0C;
+            --ink-muted: #504338;
+            --ink-soft: #5F5043;
+            --accent: #A63F0B;
+            --accent-hover: #873107;
             --on-accent: #FFFDF8;
-            --accent-soft: rgba(184, 75, 18, 0.12);
-            --amber: #C98916;
-            --amber-soft: rgba(201, 137, 22, 0.16);
-            --bark: #5B3E2A;
-            --pine: #2F563D;
-            --descent: #3C6E71;
+            --accent-soft: rgba(166, 63, 11, 0.11);
+            --amber: #A66E0A;
+            --amber-soft: rgba(166, 110, 10, 0.16);
+            --bark: #563926;
+            --pine: #294E37;
+            --descent: #2F5F62;
             --water: #1565C0;
             --on-water: #FFFDF8;
             --spring: #00A8E8;
+            --spring-ink: #0B6E99;
             --water-soft: rgba(21, 101, 192, 0.14);
             --border: rgba(91, 62, 42, 0.18);
             --border-strong: rgba(91, 62, 42, 0.34);
@@ -59,6 +60,7 @@
             --water: #52B0F2;
             --on-water: #0D1821;
             --spring: #4FD1F8;
+            --spring-ink: #4FD1F8;
             --water-soft: rgba(82, 176, 242, 0.18);
             --border: rgba(220, 182, 140, 0.16);
             --border-strong: rgba(220, 182, 140, 0.32);
@@ -116,7 +118,7 @@
             background: var(--bg);
             color: var(--ink);
             font-family: var(--font-mono);
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 600;
             white-space: nowrap;
             transition: all 0.18s ease;
@@ -136,7 +138,7 @@
 
         .page-title {
             font-family: var(--font-display);
-            font-size: 1.2rem;
+            font-size: 1.24rem;
             font-weight: 700;
             margin: 0;
             white-space: nowrap;
@@ -144,7 +146,7 @@
 
         .page-subtitle {
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.81rem;
             color: var(--ink-soft);
             white-space: nowrap;
         }
@@ -159,13 +161,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            padding: 0.4rem 0.76rem;
+            padding: 0.42rem 0.8rem;
             border-radius: 7px;
             border: 1px solid var(--border-strong);
             background: var(--bg);
             color: var(--ink);
             font-family: var(--font-mono);
-            font-size: 0.77rem;
+            font-size: 0.81rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.18s ease;
@@ -187,7 +189,7 @@
         /* ---------- Main Workspace ---------- */
         .workspace {
             display: grid;
-            grid-template-columns: 416px minmax(0, 1fr);
+            grid-template-columns: 438px minmax(0, 1fr);
             height: calc(100vh - 58px);
             position: relative;
         }
@@ -209,11 +211,11 @@
         }
 
         .routes-intro {
-            font-size: 0.77rem;
-            line-height: 1.44;
+            font-size: 0.83rem;
+            line-height: 1.48;
             color: var(--ink-muted);
             margin: 0 0 0.75rem;
-            padding: 0.5rem 0.72rem;
+            padding: 0.55rem 0.78rem;
             border-radius: 8px;
             background: var(--bg);
             border: 1px solid var(--border);
@@ -232,13 +234,13 @@
         }
 
         .route-tab {
-            padding: 0.55rem 0.45rem;
+            padding: 0.56rem 0.42rem;
             border-radius: 9px;
             border: 1px solid var(--border-strong);
             background: var(--bg);
             color: var(--ink-muted);
             font-family: var(--font-sans);
-            font-size: 0.8rem;
+            font-size: 0.86rem;
             font-weight: 700;
             text-align: center;
             cursor: pointer;
@@ -249,10 +251,10 @@
         .route-tab small {
             display: block;
             font-family: var(--font-mono);
-            font-size: 0.69rem;
-            font-weight: 500;
-            opacity: 0.85;
-            margin-top: 0.18rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            opacity: 0.94;
+            margin-top: 0.2rem;
         }
 
         .route-tab:hover {
@@ -276,22 +278,22 @@
 
         .route-region {
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--accent);
-            font-weight: 600;
+            font-weight: 700;
         }
 
         .route-title {
             font-family: var(--font-display);
-            font-size: 1.38rem;
+            font-size: 1.42rem;
             margin: 0.22rem 0 0.45rem;
             line-height: 1.2;
         }
 
         .route-summary {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             color: var(--ink-muted);
             margin: 0 0 0.9rem;
             line-height: 1.52;
@@ -308,12 +310,12 @@
             background: var(--bg-elevated);
             border: 1px solid var(--border);
             border-radius: 7px;
-            padding: 0.5rem 0.68rem;
+            padding: 0.52rem 0.72rem;
         }
 
         .stat-val {
             font-family: var(--font-mono);
-            font-size: 0.92rem;
+            font-size: 0.99rem;
             font-weight: 700;
             color: var(--ink);
             display: flex;
@@ -327,11 +329,12 @@
 
         .stat-lbl {
             font-family: var(--font-mono);
-            font-size: 0.67rem;
+            font-size: 0.75rem;
+            font-weight: 600;
             color: var(--ink-soft);
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            margin-top: 0.14rem;
+            margin-top: 0.16rem;
             display: block;
         }
 
@@ -352,13 +355,13 @@
         }
 
         .side-tab-btn {
-            padding: 0.5rem 0.65rem;
+            padding: 0.52rem 0.65rem;
             border-radius: 8px;
             border: 1px solid transparent;
             background: transparent;
             color: var(--ink-muted);
             font-family: var(--font-mono);
-            font-size: 0.78rem;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.16s ease;
@@ -394,12 +397,12 @@
             justify-content: space-between;
             gap: 0.55rem;
             width: 100%;
-            padding: 0.62rem 0.78rem;
+            padding: 0.66rem 0.8rem;
             border-radius: 8px;
             border: 1px solid var(--border);
             background: var(--bg);
             color: var(--ink);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             cursor: pointer;
             text-align: left;
             transition: all 0.16s ease;
@@ -433,9 +436,9 @@
         .leg-metrics {
             display: inline-flex;
             align-items: center;
-            gap: 0.62rem;
+            gap: 0.58rem;
             font-family: var(--font-mono);
-            font-size: 0.76rem;
+            font-size: 0.82rem;
             color: var(--ink-muted);
             white-space: nowrap;
         }
@@ -445,12 +448,12 @@
 
         .stop-subhead {
             font-family: var(--font-mono);
-            font-size: 0.69rem;
+            font-size: 0.76rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.07em;
             color: var(--ink-soft);
-            margin: 0.15rem 0 0.45rem;
+            margin: 0.15rem 0 0.48rem;
         }
 
         .stop-subhead.spaced { margin-top: 1.05rem; }
@@ -560,18 +563,18 @@
 
         .stop-ele {
             font-family: var(--font-mono);
-            font-size: 0.76rem;
+            font-size: 0.82rem;
             color: var(--ink-soft);
             white-space: nowrap;
         }
 
         .water-legend {
             margin-top: 0.9rem;
-            padding: 0.62rem 0.8rem;
+            padding: 0.65rem 0.82rem;
             border-radius: 8px;
             border: 1px dashed var(--border-strong);
             font-family: var(--font-mono);
-            font-size: 0.71rem;
+            font-size: 0.78rem;
             color: var(--ink-soft);
             display: flex;
             flex-wrap: wrap;
@@ -589,23 +592,23 @@
 
         .trail-disclaimer {
             margin-top: 1.05rem;
-            padding: 0.72rem 0.85rem;
+            padding: 0.78rem 0.9rem;
             border-radius: 8px;
             border: 1px solid var(--border);
             background: var(--bg-subtle);
-            font-size: 0.74rem;
-            line-height: 1.5;
+            font-size: 0.8rem;
+            line-height: 1.52;
             color: var(--ink-soft);
         }
 
         .trail-disclaimer strong {
             display: block;
             font-family: var(--font-mono);
-            font-size: 0.67rem;
+            font-size: 0.74rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--ink);
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.28rem;
         }
 
         /* ---------- Map & Grouped Control Clusters ---------- */
@@ -651,10 +654,10 @@
 
         .ctrl-group-label {
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.07em;
             color: var(--ink-soft);
             padding: 0 0.45rem 0 0.5rem;
             user-select: none;
@@ -664,13 +667,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            padding: 0.36rem 0.68rem;
+            padding: 0.38rem 0.72rem;
             border-radius: 6px;
             border: 1px solid transparent;
             background: transparent;
             color: var(--ink);
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.16s ease;
@@ -717,7 +720,7 @@
             gap: 0.85rem;
             margin-bottom: 0.3rem;
             font-family: var(--font-mono);
-            font-size: 0.76rem;
+            font-size: 0.82rem;
             color: var(--ink-soft);
         }
 
@@ -759,25 +762,25 @@
 
         .popup-cat {
             font-family: var(--font-mono);
-            font-size: 0.67rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.07em;
+            letter-spacing: 0.06em;
             color: var(--accent);
         }
 
         .popup-cat.water { color: var(--water); }
-        .popup-cat.spring { color: var(--spring); }
+        .popup-cat.spring { color: var(--spring-ink); }
 
         .popup-title {
             font-weight: 700;
-            font-size: 0.96rem;
-            margin: 0.2rem 0 0.22rem;
+            font-size: 1rem;
+            margin: 0.22rem 0 0.24rem;
         }
 
         .popup-meta {
             font-family: var(--font-mono);
-            font-size: 0.73rem;
+            font-size: 0.8rem;
             color: var(--ink-soft);
         }
 
@@ -1163,13 +1166,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.36rem;
-            padding: 0.24rem 0.56rem;
+            padding: 0.26rem 0.6rem;
             border-radius: 999px;
             background: var(--pin-color, #6C757D);
             color: #FFFDF8;
             border: 1.5px solid rgba(255, 253, 248, 0.78);
             font-family: var(--font-mono);
-            font-size: 0.66rem;
+            font-size: 0.73rem;
             font-weight: 700;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
             max-width: calc(100% - 56px);
@@ -1226,16 +1229,16 @@
 
         .pmc-exp-title {
             font-family: var(--font-display);
-            font-size: 1.06rem;
+            font-size: 1.14rem;
             font-weight: 700;
             line-height: 1.24;
-            margin: 0 0 0.22rem;
+            margin: 0 0 0.24rem;
             color: var(--ink);
         }
 
         .pmc-exp-meta {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.78rem;
             color: var(--ink-soft);
             display: flex;
             flex-wrap: wrap;
@@ -1244,9 +1247,9 @@
         }
 
         .pmc-exp-note {
-            margin: 0.5rem 0 0;
-            font-size: 0.84rem;
-            line-height: 1.48;
+            margin: 0.52rem 0 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
             color: var(--ink-muted);
             white-space: pre-line;
         }
@@ -1264,7 +1267,7 @@
             gap: 0.5rem;
             margin-bottom: 0.42rem;
             font-family: var(--font-mono);
-            font-size: 0.66rem;
+            font-size: 0.74rem;
             color: var(--ink-soft);
         }
 
@@ -1272,13 +1275,13 @@
             display: inline-flex;
             align-items: center;
             gap: 0.3rem;
-            padding: 0.2rem 0.48rem;
+            padding: 0.24rem 0.54rem;
             border-radius: 5px;
             border: 1px solid var(--border-strong);
             background: var(--bg);
             color: var(--ink);
             font-family: var(--font-mono);
-            font-size: 0.65rem;
+            font-size: 0.73rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -1379,28 +1382,28 @@
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            padding: 0.2rem 0.55rem;
+            padding: 0.24rem 0.62rem;
             border-radius: 999px;
             background: var(--pin-color, #6C757D);
             color: #FFFDF8;
             font-family: var(--font-mono);
-            font-size: 0.67rem;
+            font-size: 0.75rem;
             font-weight: 700;
             margin-bottom: 0.3rem;
         }
 
         .photo-dialog-head h3 {
             font-family: var(--font-display);
-            font-size: 1.26rem;
+            font-size: 1.32rem;
             margin: 0;
             line-height: 1.2;
         }
 
         .photo-dialog-meta {
             font-family: var(--font-mono);
-            font-size: 0.74rem;
+            font-size: 0.82rem;
             color: var(--ink-soft);
-            margin-top: 0.25rem;
+            margin-top: 0.28rem;
             display: flex;
             flex-wrap: wrap;
             gap: 0.75rem;
@@ -1458,12 +1461,12 @@
         .photo-dialog-nav.next { right: 8px; }
 
         .photo-dialog-note {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: var(--ink);
             text-align: center;
             max-width: 700px;
             margin: 0;
-            line-height: 1.55;
+            line-height: 1.58;
             white-space: pre-line;
         }
 
@@ -1578,7 +1581,7 @@
                 <div class="trail-disclaimer" role="note" aria-label="Trail archive and park regulations note">
                     <strong><i class="fas fa-shield-alt" style="color:var(--accent);margin-right:0.35rem;"></i>Trail Archive &amp; Local Regulations</strong>
                     Personal hiking tracks shared for route planning and alpine photography. Overnight stays in alpine regions and natural parks are strictly regulated — rely on authorized mountain huts, official fixed bivouacs, or designated campsites, and always check local park and municipal rules before heading out.
-                    <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.68rem;">
+                    <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.75rem;">
                         <span>Zero tracking cookies &middot; Map tiles by OSM/Esri/AWS</span>
                         <a href="privacy.html" style="font-weight:700;text-decoration:underline;">Privacy &amp; Licenses</a>
                     </div>
@@ -2753,7 +2756,7 @@
             const rect = svg.getBoundingClientRect();
             const W = Math.max(320, Math.round(rect.width || 700));
             const H = Math.max(82, Math.round(rect.height || 105));
-            const padL = 48, padR = 14, padT = 10, padB = 22;
+            const padL = 56, padR = 30, padT = 10, padB = 22;
             const plotW = W - padL - padR;
             const plotH = H - padT - padB;
 
@@ -2769,22 +2772,22 @@
             const yAt = e => padT + plotH - ((e - yMin) / ySpan) * plotH;
 
             const dark = document.body.classList.contains("dark");
-            const gridStroke = dark ? "rgba(220,182,140,0.14)" : "rgba(91,62,42,0.14)";
-            const textColor = dark ? "#B2A18E" : "#6B5B4D";
-            const fillColor = dark ? "rgba(232,125,56,0.16)" : "rgba(184,75,18,0.12)";
+            const gridStroke = dark ? "rgba(220,182,140,0.16)" : "rgba(91,62,42,0.16)";
+            const textColor = dark ? "#CBBBA8" : "#504338";
+            const fillColor = dark ? "rgba(232,125,56,0.16)" : "rgba(166,63,11,0.12)";
 
             let html = "";
             for (let i = 0; i <= 3; i++) {
                 const val = Math.round(yMin + (ySpan * i) / 3);
                 const y = yAt(val).toFixed(1);
                 html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridStroke}" stroke-dasharray="3 3" />`;
-                html += `<text x="${padL - 7}" y="${+y + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="${textColor}">${val} m</text>`;
+                html += `<text x="${padL - 7}" y="${+y + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" fill="${textColor}">${val} m</text>`;
             }
 
             for (let i = 0; i <= 4; i++) {
                 const dVal = ((maxDist * i) / 4).toFixed(1);
                 const x = xAt((maxDist * i) / 4).toFixed(1);
-                html += `<text x="${x}" y="${H - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="${textColor}">${dVal} km</text>`;
+                html += `<text x="${x}" y="${H - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="${textColor}">${dVal} km</text>`;
             }
 
             const areaCoords = pts.map(p => `${xAt(p.dist).toFixed(1)},${yAt(p.ele).toFixed(1)}`).join(" ");
@@ -2941,8 +2944,8 @@
                             ? `<img class="photo-stop-thumb" src="${escHtml(item.photo)}" alt="${escHtml(item.title)}" loading="lazy">`
                             : `<div class="photo-stop-thumb"><i class="fas ${cat.icon}"></i></div>`}
                         <div style="min-width:0;flex:1;">
-                            <div style="font-weight:700;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.title)}</div>
-                            <div style="font-family:var(--font-mono);font-size:0.71rem;color:var(--ink-muted);margin-top:0.12rem;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;">
+                            <div style="font-weight:700;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.title)}</div>
+                            <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-muted);margin-top:0.14rem;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;">
                                 <span>${item.leg ? escHtml(item.leg) + "   " : ""}${item.ele ? item.ele + " m" : ""}</span>
                                 ${item._localFlag ? localFlagHtml(item._localFlag) : ""}
                                 ${item._localPhoto ? `<span class="local-flag dual"><i class="fas fa-lock"></i>+Local Photo</span>` : ""}
