@@ -81,7 +81,7 @@ window.ALPINE_PHOTO_STOPS = {
     },
     {
       "id": "trecime24-photo-1797247508097",
-      "title": "\"Say cheese\"",
+      "title": "Say cheese",
       "category": "highlight",
       "leg": "Leg 3",
       "lat": 46.72908,
@@ -92,7 +92,7 @@ window.ALPINE_PHOTO_STOPS = {
     },
     {
       "id": "trecime24-photo-1797247677226",
-      "title": "\"Say salami\"",
+      "title": "Say salami",
       "category": "highlight",
       "leg": "Leg 3",
       "lat": 46.7225,
@@ -191,7 +191,7 @@ window.ALPINE_PHOTO_STOPS = {
     },
     {
       "id": "trecime24-photo-1797249241538",
-      "title": "Stay hydrated!",
+      "title": "Water stop",
       "category": "water",
       "leg": "Leg 6",
       "lat": 46.63051,
