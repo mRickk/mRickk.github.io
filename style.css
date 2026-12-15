@@ -1,28 +1,1774 @@
+/* ==========================================================================
+   Riccardo Mazzi — Alpine Cartographic Portfolio
+   Warm Dolomites / Topographic Trail Map Design System (Light + Dark)
+   WCAG 2.1 AA Verified · Zero Framework Bloat
+   ========================================================================== */
+
+:root {
+    --bg: #F6F1E7;
+    --bg-elevated: #FFFDF8;
+    --bg-subtle: #EDE4D3;
+    --bg-nav: rgba(246, 241, 231, 0.88);
+    --bg-veil: rgba(246, 241, 231, 0.24);
+    --bg-hackathon: #FDF6E7;
+
+    --ink: #241C16;
+    --ink-muted: #56483C;
+    --ink-soft: #6B5B4D;
+
+    --accent: #B84B12;
+    --accent-hover: #963B0C;
+    --on-accent: #FFFDF8;
+    --accent-soft: rgba(184, 75, 18, 0.10);
+    --amber: #B87B10;
+    --amber-soft: rgba(184, 123, 16, 0.14);
+    --bark: #5B3E2A;
+    --pine: #2F563D;
+    --pine-soft: rgba(47, 86, 61, 0.12);
+
+    --border: rgba(91, 62, 42, 0.17);
+    --border-strong: rgba(91, 62, 42, 0.34);
+    --shadow-sm: 0 2px 10px rgba(42, 28, 16, 0.05);
+    --shadow-md: 0 10px 28px rgba(42, 28, 16, 0.09);
+    --shadow-lg: 0 24px 60px rgba(24, 15, 8, 0.28);
+
+    --topo-major: rgba(124, 74, 38, 0.34);
+    --topo-minor: rgba(145, 99, 60, 0.19);
+    --topo-dashed: rgba(168, 100, 34, 0.26);
+    --topo-label: rgba(114, 66, 32, 0.62);
+    --topo-peak: rgba(184, 75, 18, 0.58);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --max-w: 980px;
+}
+
+body.dark {
+    --bg: #16120F;
+    --bg-elevated: #211B16;
+    --bg-subtle: #2A221B;
+    --bg-nav: rgba(22, 18, 15, 0.90);
+    --bg-veil: rgba(22, 18, 15, 0.28);
+    --bg-hackathon: #251E15;
+
+    --ink: #F3EBE0;
+    --ink-muted: #CBBBA8;
+    --ink-soft: #B2A18E;
+
+    --accent: #E87D38;
+    --accent-hover: #F59654;
+    --on-accent: #18110C;
+    --accent-soft: rgba(232, 125, 56, 0.16);
+    --amber: #E8B13A;
+    --amber-soft: rgba(232, 177, 58, 0.16);
+    --bark: #C79A73;
+    --pine: #7CB88E;
+    --pine-soft: rgba(124, 184, 142, 0.15);
+
+    --border: rgba(220, 182, 140, 0.15);
+    --border-strong: rgba(220, 182, 140, 0.32);
+    --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+
+    --topo-major: rgba(226, 148, 76, 0.26);
+    --topo-minor: rgba(196, 146, 98, 0.14);
+    --topo-dashed: rgba(229, 172, 52, 0.20);
+    --topo-label: rgba(234, 176, 88, 0.50);
+    --topo-peak: rgba(232, 125, 56, 0.62);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+}
+
 body {
-	padding: 2rem;
-	font-family: -apple-system, BlinkMacSystemFont, "Arial", sans-serif;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.45s ease, color 0.45s ease;
+    overflow-x: clip;
 }
 
-h1 {
-	font-size: 16px;
-	margin-top: 0;
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-p {
-	color: rgb(107, 114, 128);
-	font-size: 15px;
-	margin-bottom: 10px;
-	margin-top: 5px;
+a:hover {
+    color: var(--accent-hover);
 }
 
-.card {
-	max-width: 620px;
-	margin: 0 auto;
-	padding: 16px;
-	border: 1px solid lightgray;
-	border-radius: 16px;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-.card p:last-child {
-	margin-bottom: 0;
+/* ---------- Procedural Topographic Canvas (Smooth Scroll Parallax) ---------- */
+#topo-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 145vh;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+}
+
+.topo-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 500;
+    fill: var(--topo-label);
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 4.5px;
+    stroke-linejoin: round;
+    letter-spacing: 0.04em;
+    user-select: none;
+    transition: stroke 0.45s ease, fill 0.45s ease;
+}
+
+.topo-peak-label {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 600;
+    fill: var(--topo-peak);
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    user-select: none;
+    transition: stroke 0.45s ease, fill 0.45s ease;
+}
+
+/* ---------- Sticky Navigation ---------- */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-nav);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.45s ease, border-color 0.45s ease;
+}
+
+.nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0.72rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.nav-brand {
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.nav-brand:hover {
+    color: var(--accent);
+}
+
+.brand-mark {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.92rem;
+    flex-wrap: nowrap;
+}
+
+.nav-links a {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    position: relative;
+    padding: 0.2rem 0;
+    white-space: nowrap;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--ink);
+}
+
+.nav-links a.active::after,
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.icon-btn.nav-routes-pill {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent-soft), var(--amber-soft));
+    color: var(--accent);
+    padding: 0.32rem 0.68rem;
+    gap: 0.42rem;
+}
+
+.icon-btn.nav-routes-pill:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.nav-hiker-svg {
+    width: 22px;
+    height: 16px;
+    display: block;
+    overflow: visible;
+}
+
+.nav-hiker-svg .hiker-bob {
+    animation: hikerBob 1.3s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.icon-btn.nav-routes-pill:hover .nav-hiker-svg .hiker-bob {
+    animation-duration: 0.55s;
+}
+
+@keyframes hikerBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-1.8px); }
+}
+
+/* ---------- Personal Alpine Routes 3D Portal Banner (Inside About) ---------- */
+.trails-portal {
+    margin-top: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(184, 75, 18, 0.34);
+    background: linear-gradient(115deg, var(--bg) 0%, var(--bg-hackathon) 65%, var(--amber-soft) 100%);
+    color: var(--ink);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark .trails-portal {
+    background: linear-gradient(115deg, var(--bg) 0%, #271E16 65%, rgba(232, 125, 56, 0.14) 100%);
+}
+
+.trails-portal:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    color: var(--ink);
+}
+
+.trails-portal-left {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+.trails-scene {
+    width: 128px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 4px;
+    display: block;
+}
+
+.trails-scene .trail-dash {
+    stroke-dasharray: 4 3;
+    animation: trailMarch 1.8s linear infinite;
+}
+
+.trails-portal:hover .trails-scene .trail-dash {
+    animation-duration: 0.8s;
+}
+
+@keyframes trailMarch {
+    from { stroke-dashoffset: 14; }
+    to { stroke-dashoffset: 0; }
+}
+
+.trails-scene .hiker-walker {
+    animation: hikerWalkStep 0.9s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+.trails-portal:hover .trails-scene .hiker-walker {
+    animation-duration: 0.45s;
+}
+
+@keyframes hikerWalkStep {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-2.2px) rotate(3deg); }
+}
+
+.trails-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.15rem;
+}
+
+.trails-title {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    line-height: 1.2;
+}
+
+.trails-meta {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    display: block;
+    margin-top: 0.22rem;
+}
+
+.trails-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.88rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.trails-portal:hover .trails-cta {
+    background: var(--accent-hover);
+}
+
+.trails-portal:hover .trails-cta i {
+    transform: translateX(3px);
+}
+
+.trails-cta i {
+    transition: transform 0.2s ease;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.36rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* ---------- Page Container & Light Frosted Vellum Reading Veil ---------- */
+.page-shell {
+    position: relative;
+    z-index: 10;
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2.4rem 1.75rem 4rem;
+}
+
+.page-shell::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -14px;
+    right: -14px;
+    z-index: -1;
+    background: var(--bg-veil);
+    backdrop-filter: blur(1.8px);
+    -webkit-backdrop-filter: blur(1.8px);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+    pointer-events: none;
+    transition: background-color 0.45s ease;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 232px;
+    gap: 2.25rem;
+    align-items: center;
+    padding: 2.25rem 2.5rem;
+    margin-bottom: 3rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    position: relative;
+}
+
+.hero > div {
+    min-width: 0;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--pine-soft);
+    color: var(--pine);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.35;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pine);
+    box-shadow: 0 0 0 3px var(--pine-soft);
+}
+
+.hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.35rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.6rem;
+    color: var(--ink);
+}
+
+.hero-role {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 0.45rem;
+}
+
+.hero-sub {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin: 0 0 1.4rem;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-1px);
+}
+
+.btn-mono {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.hero-portrait-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.portrait-frame {
+    position: relative;
+    padding: 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg);
+}
+
+.portrait-frame::before,
+.portrait-frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--accent);
+    border-style: solid;
+    pointer-events: none;
+}
+
+.portrait-frame::before {
+    top: -3px;
+    left: -3px;
+    border-width: 2.5px 0 0 2.5px;
+    border-radius: 3px 0 0 0;
+}
+
+.portrait-frame::after {
+    bottom: -3px;
+    right: -3px;
+    border-width: 0 2.5px 2.5px 0;
+    border-radius: 0 0 3px 0;
+}
+
+.portrait-img {
+    display: block;
+    width: 196px;
+    height: 196px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.portrait-caption {
+    margin-top: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    text-align: center;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+/* ---------- Shared Section Header System ---------- */
+.section-block {
+    margin-bottom: 3.75rem;
+}
+
+.section-block.section-last {
+    margin-bottom: 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.section-num {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+}
+
+.section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- 01. About — Editorial Field Note ---------- */
+.about-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 1.85rem 2.1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.about-lead {
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 0.9rem;
+}
+
+.about-body {
+    color: var(--ink-muted);
+    margin: 0 0 1.4rem;
+    font-size: 0.97rem;
+}
+
+.quick-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    padding-top: 1.2rem;
+    border-top: 1px dashed var(--border-strong);
+}
+
+.fact-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.95rem;
+}
+
+.fact-val {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+}
+
+.fact-lbl {
+    font-size: 0.77rem;
+    color: var(--ink-muted);
+    display: block;
+    margin-top: 0.15rem;
+}
+
+/* ---------- 02. Experience — Alpine Trail Timeline ---------- */
+.trail-timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.trail-timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-left: 2px dashed var(--border-strong);
+}
+
+.trail-item {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.55rem 1.75rem;
+    margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.trail-item:last-child {
+    margin-bottom: 0;
+}
+
+.trail-marker {
+    position: absolute;
+    left: -2rem;
+    top: 1.7rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+}
+
+.trail-marker.secondary {
+    border-color: var(--amber);
+}
+
+.exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.exp-role {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--ink);
+}
+
+.exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: var(--bg-subtle);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+}
+
+.exp-org {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--bark);
+    margin: 0 0 0.75rem;
+}
+
+.exp-summary {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+}
+
+.exp-summary.compact {
+    margin-bottom: 0;
+}
+
+.metric-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.9rem;
+}
+
+.metric-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.24rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: var(--amber-soft);
+    color: var(--bark);
+    border: 1px solid rgba(184, 123, 16, 0.30);
+}
+
+body.dark .metric-pill {
+    color: var(--amber);
+}
+
+/* ---------- Collapsible Accordion Details ---------- */
+details.expandable {
+    margin-top: 0.6rem;
+}
+
+details.expandable > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 0.34rem 0.68rem;
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+details.expandable > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.expandable > summary:hover {
+    border-color: var(--accent);
+}
+
+details.expandable > summary .chevron {
+    display: inline-block;
+    transition: transform 0.25s ease;
+    font-size: 0.7rem;
+}
+
+details.expandable[open] > summary .chevron {
+    transform: rotate(180deg);
+}
+
+.expandable-body {
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    animation: fadeSlide 0.22s ease;
+}
+
+.expandable-body ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.expandable-body li {
+    margin-bottom: 0.5rem;
+}
+
+.expandable-body li:last-child {
+    margin-bottom: 0;
+}
+
+.expandable-body strong {
+    color: var(--ink);
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Clickable Inline Figure Preview (Carl P1.2) ---------- */
+.fig-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 158px;
+    margin: 0.85rem 0 0.25rem;
+    padding: 0.45rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: #FFFFFF;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fig-preview.photo-frame {
+    padding: 0;
+    height: 138px;
+    background: #141210;
+}
+
+.fig-preview:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+.fig-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.fig-preview.photo-frame img {
+    object-fit: cover;
+}
+
+.fig-preview:hover img {
+    transform: scale(1.025);
+}
+
+.fig-preview-badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    background: rgba(36, 28, 22, 0.84);
+    color: #FFFDF8;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(4px);
+}
+
+.fig-preview:hover .fig-preview-badge {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+/* ---------- 03. Education — Academic Ledger Style ---------- */
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+
+.edu-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-top: 3px double var(--bark);
+    border-radius: var(--radius-md);
+    padding: 1.55rem 1.65rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+}
+
+.honors-badge {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--bark);
+    border: 1px solid rgba(184, 123, 16, 0.38);
+}
+
+body.dark .honors-badge {
+    color: var(--amber);
+}
+
+.edu-dates {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+}
+
+.edu-degree {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+    color: var(--ink);
+    line-height: 1.25;
+}
+
+.edu-school {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin: 0 0 0.85rem;
+}
+
+.edu-gpa {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink);
+    margin: 0 0 0.6rem;
+}
+
+.edu-thesis {
+    font-size: 0.87rem;
+    color: var(--ink-muted);
+    margin: 0 0 0.5rem;
+}
+
+/* ---------- 04. Research Theses — Monograph Paper Cards ---------- */
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+}
+
+.thesis-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: 1.65rem 1.75rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.thesis-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.paper-meta {
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+}
+
+.thesis-title {
+    font-family: var(--font-display);
+    font-size: 1.28rem;
+    font-weight: 700;
+    margin: 0 0 0.65rem;
+    color: var(--ink);
+    line-height: 1.25;
+}
+
+.thesis-abstract {
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    margin: 0 0 1rem;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+.visual-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.visual-btn:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+}
+
+.link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.link-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.ext-icon {
+    font-size: 0.64rem;
+}
+
+.nda-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* ---------- 05. Hackathons — Field Dispatch / Sprint Cards ---------- */
+.hackathon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.hack-card {
+    background: var(--bg-hackathon);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.45rem 1.45rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.hack-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.hack-stamp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.hack-stamp {
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.hack-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+}
+
+.hack-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 0.2rem;
+    color: var(--ink);
+}
+
+.hack-event {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--bark);
+    margin: 0 0 0.75rem;
+}
+
+.hack-desc {
+    font-size: 0.89rem;
+    color: var(--ink-muted);
+    margin: 0 0 0.75rem;
+}
+
+/* ---------- 06. Engineering Projects — Technical Blueprint Grid ---------- */
+.eng-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.eng-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--bark);
+    border-radius: var(--radius-sm);
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, border-left-color 0.2s ease, background-color 0.2s ease;
+}
+
+.eng-card:hover {
+    transform: translateY(-2px);
+    border-left-color: var(--accent);
+    background: var(--bg-elevated);
+}
+
+.eng-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+}
+
+.eng-cat {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--bark);
+}
+
+.eng-year {
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--ink-soft);
+}
+
+.eng-title {
+    font-family: var(--font-mono);
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0 0 0.55rem;
+    color: var(--ink);
+}
+
+.eng-desc {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin: 0 0 0.75rem;
+}
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.65rem;
+}
+
+.tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+}
+
+.earlier-drawer {
+    margin-top: 1.35rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.35rem;
+}
+
+.earlier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+}
+
+.earlier-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+}
+
+.earlier-link strong {
+    color: var(--ink);
+}
+
+.earlier-link:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+}
+
+/* ---------- 07. Skills — Field Kit Grid ---------- */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.skill-group {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.85rem;
+}
+
+.skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.skill-pill {
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.28rem 0.68rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+}
+
+.skill-pill.primary {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+}
+
+.skill-pill.secondary {
+    color: var(--ink-soft);
+    border-style: dashed;
+}
+
+/* ---------- 08. Contact ---------- */
+.contact-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.25rem;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.contact-copy p {
+    margin: 0 0 0.85rem;
+    color: var(--ink-muted);
+    font-size: 0.96rem;
+}
+
+.contact-copy strong {
+    color: var(--ink);
+}
+
+.cv-note {
+    font-family: var(--font-mono);
+    font-size: 0.79rem !important;
+    color: var(--bark) !important;
+}
+
+.lang-note {
+    font-size: 0.84rem !important;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border-strong);
+    margin-bottom: 0 !important;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+a.contact-row:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateX(3px);
+}
+
+.contact-row i {
+    color: var(--accent);
+    width: 18px;
+    text-align: center;
+}
+
+/* ---------- Footer (Includes Subtle Regen Map Control) ---------- */
+.site-footer {
+    margin-top: 3.5rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+}
+
+.footer-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.topo-regen-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.topo-regen-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ---------- Lightbox Modal for Diagrams & Visuals ---------- */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(18, 13, 9, 0.80);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+}
+
+.modal-backdrop.open {
+    display: flex;
+    animation: modalFade 0.2s ease;
+}
+
+@keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-dialog {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    max-width: 1040px;
+    width: 100%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.modal-title-wrap h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    margin: 0;
+    color: var(--ink);
+}
+
+.modal-title-wrap p {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin: 0.15rem 0 0;
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.modal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0.75rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-elevated);
+}
+
+.modal-tab {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.34rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.modal-tab.active,
+.modal-tab:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+}
+
+.modal-stage {
+    padding: 1.25rem 1.4rem;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    background: var(--bg-subtle);
+}
+
+.modal-img-frame {
+    background: #FFFFFF;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    max-width: 100%;
+    box-shadow: var(--shadow-sm);
+}
+
+.modal-img-frame img {
+    display: block;
+    max-width: 100%;
+    max-height: 62vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.modal-caption {
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    text-align: center;
+    max-width: 780px;
+    margin: 0;
+}
+
+/* ---------- Responsive (Preserves Mobile Scrollable Nav) ---------- */
+@media (max-width: 860px) {
+    .nav-inner {
+        flex-wrap: wrap;
+        row-gap: 0.45rem;
+        padding: 0.65rem 1.15rem;
+    }
+    .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 0.15rem;
+        gap: 0.95rem;
+        scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+        display: none;
+    }
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+        padding: 1.75rem 1.4rem;
+    }
+    .hero-portrait-wrap {
+        order: -1;
+    }
+    .hero-cta {
+        justify-content: center;
+    }
+    .hackathon-grid,
+    .research-grid,
+    .edu-grid,
+    .eng-grid,
+    .skills-grid,
+    .contact-card,
+    .quick-facts,
+    .earlier-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .page-shell, .section-block, .about-card, .trail-item, .edu-card, .thesis-card, .hack-card, .eng-card, .skill-group, .contact-card {
+        min-width: 0;
+        max-width: 100%;
+    }
+    .contact-row {
+        word-break: break-word;
+    }
+    .trails-portal {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .trails-portal-left {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .page-shell {
+        padding: 1.35rem 1rem 3.5rem;
+    }
+    .hero {
+        padding: 1.5rem 1.15rem;
+        gap: 1.5rem;
+    }
+    .status-pill {
+        border-radius: 10px;
+        font-size: 0.66rem;
+        padding: 0.35rem 0.65rem;
+    }
+    .portrait-img {
+        width: 164px;
+        height: 164px;
+    }
+    .trail-timeline {
+        padding-left: 1.45rem;
+    }
+    .trail-marker {
+        left: -1.45rem;
+    }
 }

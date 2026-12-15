@@ -3,490 +3,841 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riccardo Mazzi | Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-        }
-        
-        .glass-card {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
-        }
-        
-        .skill-pill {
-            transition: all 0.3s ease;
-        }
-        
-        .skill-pill:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        
-        .project-card {
-            transition: all 0.3s ease !important;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        
-        .profile-img {
-            border: 5px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        
-        .nav-link {
-            position: relative;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -2px;
-            left: 0;
-            background-color: #3b82f6;
-            transition: width 0.3s ease;
-        }
-        
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
-        }
-
-        .skill-pill.group {
-            position: relative;
-            overflow: hidden;
-        }
-        .skill-pill.group [data-fill] {
-            pointer-events: none;
-            border-radius: 9999px;
-            transition: width 0.3s;
-        }
-        .skill-pill.group span.relative {
-            position: relative;
-        }
-
-        .skill-fill-gradient {
-            background: linear-gradient(90deg, #3b82f6 0%, #22c55e 100%);
-            opacity: 0.5;
-            border-radius: 9999px;
-            pointer-events: none;
-        }
-
-        /* Theme toggle slider */
-        .theme-toggle-wrapper {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 1000;
-        }
-        .theme-toggle {
-            display: none;
-        }
-        .theme-toggle-label {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 70px;
-            height: 36px;
-            background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 100%);
-            border-radius: 50px;
-            padding: 4px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            transition: all 0.5s ease;
-            position: relative;
-        }
-        .theme-toggle-label:hover {
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-        }
-        .theme-toggle-label .icon {
-            font-size: 1rem;
-            z-index: 1;
-            transition: all 0.5s ease;
-        }
-        .theme-toggle-label .fa-sun {
-            color: #f59e0b;
-            margin-left: 4px;
-        }
-        .theme-toggle-label .fa-moon {
-            color: #6366f1;
-            margin-right: 4px;
-        }
-        .theme-toggle-label .slider-ball {
-            position: absolute;
-            width: 28px;
-            height: 28px;
-            background: white;
-            border-radius: 50%;
-            left: 4px;
-            transition: all 0.5s ease;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-        .theme-toggle:checked + .theme-toggle-label {
-            background: linear-gradient(135deg, #1a1a2e 0%, #2d3a4f 100%);
-        }
-        .theme-toggle:checked + .theme-toggle-label .slider-ball {
-            left: calc(100% - 32px);
-            background: #374151;
-        }
-
-        /* Theme transitions */
-        body, .glass-card, .project-card, .skill-pill, footer, h1, h2, h3, p, span, a {
-            transition: background 1s ease, background-color 1s ease, color 1s ease, border-color 1s ease, box-shadow 1s ease;
-        }
-
-        /* Dark theme styles */
-        body.dark {
-            background: linear-gradient(135deg, #11111f 0%, #0e1529 100%);
-            color: #e5e7eb;
-        }
-        body.dark .glass-card {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(100, 116, 139, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-        }
-        body.dark .project-card {
-            background: rgba(39, 54, 78, 0.6) !important;
-        }
-        body.dark .project-card:hover {
-            background: rgba(51, 65, 85, 0.7) !important;
-        }
-        body.dark .project-card.hover\:bg-blue-50:hover {
-            background: rgba(37, 99, 235, 0.2) !important;
-        }
-        body.dark .project-card.hover\:bg-yellow-50:hover {
-            background: rgba(202, 138, 4, 0.2) !important;
-        }
-        body.dark .project-card.hover\:bg-purple-50:hover {
-            background: rgba(147, 51, 234, 0.2) !important;
-        }
-        body.dark .project-card.hover\:bg-green-50:hover {
-            background: rgba(22, 163, 74, 0.2) !important;
-        }
-        body.dark .project-card.hover\:bg-red-50:hover {
-            background: rgba(220, 38, 38, 0.2) !important;
-        }
-        body.dark .project-card.hover\:bg-orange-50:hover {
-            background: rgba(234, 88, 12, 0.2) !important;
-        }
-        body.dark .project-card.hover\:bg-cyan-50:hover {
-            background: rgba(6, 182, 212, 0.2) !important;
-        }
-        body.dark .text-gray-800 { color: #e5e7eb; }
-        body.dark .text-gray-700 { color: #d1d5db; }
-        body.dark .text-gray-600 { color: #9ca3af; }
-        body.dark .text-blue-600 { color: #60a5fa; }
-        body.dark .text-indigo-600 { color: #a5b4fc; }
-        body.dark h2, body.dark h3 { color: #93c5fd; }
-        body.dark footer { color: #9ca3af; }
-        body.dark footer a { color: #9ca3af; }
-        body.dark footer a:hover { color: #60a5fa; }
-        body.dark .profile-img {
-            border-color: rgba(100, 116, 139, 0.5);
-        }
-        body.dark .bg-gray-100 {
-            background-color: rgba(30, 41, 59, 0.8);
-        }
-        body.dark .skill-pill {
-            background: rgba(39, 54, 78, 0.6) !important;
-        }
-        body.dark .theme-toggle-label {
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-        }
-        body.dark #topo-bg path {
-            stroke: #4b5563;
-        }
-    </style>
+    <title>Riccardo Mazzi | Computer Vision, ML &amp; Software Engineer</title>
+    <meta name="description" content="Portfolio of Riccardo Mazzi — MSc Computer Science &amp; Engineering (110/110 cum laude, University of Bologna). Computer Vision, Machine Learning, and Software Engineering. Ex-Mobai AS (Norway).">
+    <link rel="canonical" href="https://mrickk.github.io/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6F1E7' stroke='%23B84B12' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23241C16'%3ERM%3C/text%3E%3C/svg%3E">
+    <meta property="og:title" content="Riccardo Mazzi | Computer Vision, ML &amp; Software Engineer">
+    <meta property="og:description" content="MSc CSE (110/110 cum laude, UNIBO) · Ex-Mobai AS (Norway) · Biometric Deepfake Detection (D-DD), Generative IR (GenIrCxr), European Hackathons, and Distributed Systems.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mrickk.github.io/">
+    <meta property="og:image" content="https://mrickk.github.io/avatar.JPG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Riccardo Mazzi | Computer Vision, ML &amp; Software Engineer">
+    <meta name="twitter:description" content="MSc CSE (110/110 cum laude, UNIBO) · Ex-Mobai AS (Norway) · Biometric Deepfake Detection (D-DD), Generative IR (GenIrCxr), and Distributed Systems.">
+    <meta name="twitter:image" content="https://mrickk.github.io/avatar.JPG">
+    <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="text-gray-800">
-    <!-- Topographic background SVG -->
-    <svg id="topo-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0" style="opacity:0.5"></svg>
-    <div class="container mx-auto px-4 py-8 relative z-10">
-        <!-- Header with Profile Image -->
-        <header class="flex flex-col items-center mb-12">
-            <img src="avatar.JPG" 
-                 alt="Riccardo Mazzi" 
-                 class="profile-img w-40 h-40 rounded-full object-cover mb-6 animate-float">
-            <h1 class="text-4xl font-bold text-center mb-2 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">Riccardo Mazzi</h1>
-            <pre class="text-xl text-gray-600 text-center mb-4 bg-gray-100 rounded-md px-4 py-2 font-mono">MSc CSE @ UniBo</pre>
-            <div class="flex flex-col space-y-2 md:flex-row md:space-y-0 md:space-x-4 w-full md:w-auto text-center">
-                <a href="#experience" class="nav-link px-4 py-2 font-medium">Experience</a>
-                <a href="#projects" class="nav-link px-4 py-2 font-medium">Projects</a>
-                <a href="#contact" class="nav-link px-4 py-2 font-medium">Contact</a>
-            </div>
-            
-            <a href="pure.html" id="pure-btn" class="w-25 mt-4 px-4 py-2 font-mono text-xs border border-gray-400 rounded transition-colors inline-flex items-center">
-                <i class="fas fa-code mr-2"></i><span class="btn-text">Retro view</span>
+<body>
+    <!-- Procedural Topographic Contour Map Background -->
+    <svg id="topo-bg" aria-hidden="true"></svg>
+
+    <!-- Sticky Navigation -->
+    <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-inner">
+            <a href="#top" class="nav-brand">
+                <span class="brand-mark"></span>
+                <span>R. MAZZI</span>
             </a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#research">Research</a>
+                <a href="#hackathons">Hackathons</a>
+                <a href="#engineering">Engineering</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="routes.html" class="icon-btn nav-routes-pill" title="Explore my interactive 3D Alpine Routes">
+                    <svg class="nav-hiker-svg" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+                        <path d="M1 16L8.5 5.5L14 12L19.5 4L27 16H1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14"/>
+                        <g class="hiker-bob">
+                            <circle cx="13.5" cy="5" r="1.6" fill="currentColor"/>
+                            <path d="M13.5 6.8L12.6 10.2M12.6 10.2L11 12.6M12.6 10.2L14.4 12.4M13.2 8L15.4 9.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                    <span>Routes 3D</span>
+                </a>
+                <a href="https://github.com/mRickk" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/mRickk" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <button type="button" id="theme-btn" class="icon-btn" aria-label="Toggle dark/light theme" title="Toggle Day / Dusk theme">
+                    <i id="theme-icon" class="fas fa-moon"></i><span id="theme-label">Dusk</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="top" class="page-shell">
+        <!-- Hero -->
+        <header class="hero">
+            <div>
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>AVAILABLE FEB 2027 &middot; EU/EEA &amp; SWITZERLAND WORK AUTH</span>
+                </div>
+                <h1 class="hero-name">Riccardo Mazzi</h1>
+                <p class="hero-role">Computer Vision, Machine Learning &amp; Software Engineer</p>
+                <p class="hero-sub">MSc &amp; BSc CSE (110/110 cum laude, UNIBO) &middot; Ex-Mobai AS (Norway)</p>
+
+                <div class="hero-cta">
+                    <a href="#research" class="btn btn-primary">
+                        <i class="fas fa-layer-group"></i><span>Research &amp; Projects</span>
+                    </a>
+                    <a href="https://github.com/mRickk" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">
+                        <i class="fab fa-github"></i><span>GitHub</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/mRickk" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-mono">
+                        <i class="fab fa-linkedin"></i><span>LinkedIn</span>
+                    </a>
+                    <a href="mailto:mriccardo002@gmail.com" class="btn btn-secondary btn-mono">
+                        <i class="fas fa-envelope"></i><span>Email</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-portrait-wrap">
+                <div class="portrait-frame">
+                    <img src="avatar.JPG" alt="Riccardo Mazzi hiking in the Dolomites near Tre Cime di Lavaredo" class="portrait-img">
+                </div>
+                <span class="portrait-caption">Tre Cime &middot; Dolomites</span>
+            </div>
         </header>
 
-        <!-- Main Content -->
-        <main class="space-y-12 max-w-4xl mx-auto">
-            <!--</main> About Section -->
-            <section id="about" class="glass-card p-8">
-                <h2 class="text-3xl font-bold mb-6 text-blue-600">About Me</h2>
-                <div class="gap-8">
-                    <div>
-                        <p class="mb-4 text-lg">👋 Hey there! I'm Riccardo, a <span class="font-semibold">software engineer</span> from Italy who is looking forward to work around Europe in cool tech hubs!</p>
-                        <p class="mb-4 text-lg">🎓 I'm currently attending <span class="font-semibold">Master's degree in Computer Science and Engineering</span> at the University of Bologna, after graduating with a Bachelor's degree in the same field.</p>
-                        <p class="mb-4 text-lg">🏔️ I'm always looking for new challenges to tackle, new stuff to learn, and new exciting things to do! I love going to the gym and hiking in the mountains :)</p>
+        <main>
+            <!-- 01. About -->
+            <section id="about" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">01</span>
+                        <h2 class="section-title">About</h2>
                     </div>
+                    <span class="section-tag">Field Notes</span>
                 </div>
-            </section>
 
-            <!-- Experience Section -->
-            <section id="experience" class="glass-card p-8">
-                <h2 class="text-3xl font-bold mb-6 text-blue-600">Experience</h2>
-                <div class="space-y-8">
-                    <div>
-                        <h3 class="text-xl font-semibold">Data Scientist</h3>
-                        <p class="text-gray-600">Intern at Mobai AS, Gjøvik, Norway 🇳🇴 • March - May 2026</p>
-                        <ul class="list-disc pl-5 mt-2 space-y-2">
-                            <li>Internship for my Master thesis on advanced deepfake detection</li>
-                            <li>Researched and implemented a novel identity-driven model</li>
-                            <li>Improved the accuracy of standard artifact-driven deepfake detection methods on public datasets</li>
-                        </ul>
+                <div class="about-card">
+                    <p class="about-lead">
+                        Computer Science &amp; Engineering MSc graduate building high-precision vision models, generative retrieval systems, and resilient distributed software.
+                    </p>
+                    <p class="about-body">
+                        Recently completed my joint MSc thesis in Norway with <strong>Mobai AS</strong> and the University of Bologna BioLab on identity-driven deepfake detection (<code>D-DD</code>). Ready to relocate across Europe starting <strong>February 2027</strong>. When I'm away from a terminal, I'm usually out on multi-day alpine treks, skiing, or in the gym.
+                    </p>
+                    <div class="quick-facts">
+                        <div class="fact-box">
+                            <span class="fact-val">110/110 cum laude &times;2</span>
+                            <span class="fact-lbl">MSc (29.73/30) &amp; BSc (29.31/30) &middot; UNIBO</span>
+                        </div>
+                        <div class="fact-box">
+                            <span class="fact-val">1.81% EER &middot; 0.998 AUC</span>
+                            <span class="fact-lbl">D-DD Deepfake Detection &middot; 5.77M images (Mobai AS)</span>
+                        </div>
+                        <div class="fact-box">
+                            <span class="fact-val">3 EU Hackathons</span>
+                            <span class="fact-lbl">Zurich (SwissHacks) &amp; Prague (EHH, GreenHack)</span>
+                        </div>
                     </div>
-                    <div>
-                        <h3 class="text-xl font-semibold">Full Stack Engineer</h3>
-                        <p class="text-gray-600">Intern at IN.TRA.M s.r.o, Prague, Czechia 🇨🇿 • Sep - Dec 2023</p>
-                        <ul class="list-disc pl-5 mt-2 space-y-2">
-                            <li>Developed front-end applications using HTML, CSS, JavaScript, Bootstrap, and WordPress</li>
-                            <li>Built back-end systems with PHP, MySQL, phpMyAdmin, and Apache</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h2 class="text-3xl font-bold mb-6 text-blue-600">Education</h2>
-                        <div class="space-y-4">
+
+                    <!-- Personal Interactive 3D Alpine Routes Portal -->
+                    <a href="routes.html" class="trails-portal">
+                        <div class="trails-portal-left">
+                            <svg class="trails-scene" viewBox="0 0 136 58" fill="none" aria-hidden="true">
+                                <!-- Centered Dolomites 3-spire massif spanning frame cleanly -->
+                                <path d="M8 52 L29 25 L47 40 L68 14 L89 34 L107 20 L128 52 Z" fill="var(--amber-soft)" stroke="var(--bark)" stroke-width="1.45" stroke-linejoin="round"/>
+                                <!-- Subtle snow/light facets on peaks -->
+                                <path d="M68 14 L75 26 L64 24 Z" fill="var(--bg-elevated)" opacity="0.72"/>
+                                <path d="M107 20 L113 30 L103 28 Z" fill="var(--bg-elevated)" opacity="0.72"/>
+                                <!-- Winding mountain ridge trail strictly on the mountainside up to the main summit -->
+                                <path d="M16 50 C30 47, 38 39, 49 36 C57 33, 62 23, 68 15" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" class="trail-dash"/>
+                                <!-- Summit beacon seated directly on the central mountain peak -->
+                                <circle cx="68" cy="15" r="3" fill="var(--accent)"/>
+                                <circle cx="68" cy="15" r="6.5" fill="var(--accent)" opacity="0.22"/>
+                                <!-- Animated hiker with backpack & trekking pole climbing toward the summit -->
+                                <g class="hiker-walker">
+                                    <animateMotion dur="6.5s" repeatCount="indefinite" path="M16 50 C30 47, 38 39, 49 36 C57 33, 62 23, 68 15" keyPoints="0.06;0.84;0.06" keyTimes="0;0.5;1" calcMode="linear"/>
+                                    <g transform="translate(0,-13.5)">
+                                        <rect x="-5.2" y="3.5" width="3.3" height="5.6" rx="1.1" fill="var(--bark)"/>
+                                        <circle cx="0" cy="1.8" r="2.1" fill="var(--ink)"/>
+                                        <path d="M0 4 L-0.7 8.9 M-0.7 8.9 L-3.2 13.3 M-0.7 8.9 L2.4 13.3 M-0.1 5.5 L3.2 7.4" stroke="var(--ink)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M3.2 7.4 L5.2 13.5" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
+                                    </g>
+                                </g>
+                            </svg>
                             <div>
-                                <h4 class="font-medium">Master of Computer Science and Engineering</h4>
-                                <p class="text-gray-600">University of Bologna • Sep 2024 - Present</p>
+                                <span class="trails-kicker">Beyond Code &middot; Interactive 3D Map</span>
+                                <span class="trails-title">Alpine Trekking Routes</span>
+                                <span class="trails-meta">195 km &nbsp;&nbsp; +15,249 m gain &nbsp;&nbsp; Tre Cime, Valsesia &amp; Carnic Alps</span>
                             </div>
-                            <div>
-                                <h4 class="font-medium">Bachelor of Computer Science and Engineering</h4>
-                                <p class="text-gray-600">University of Bologna • Sep 2021 - Nov 2024</p>
-                                <p class="text-sm"><span class="font-semibold">Graduated with top honors</span> (110/110 cum laude)</p>
+                        </div>
+                        <span class="trails-cta"><span>Explore in 3D</span><i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 02. Work Experience (Alpine Trail Timeline — Engineering Ownership Focus) -->
+            <section id="experience" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">02</span>
+                        <h2 class="section-title">Experience</h2>
+                    </div>
+                    <span class="section-tag">Trail Log</span>
+                </div>
+
+                <div class="trail-timeline">
+                    <!-- Mobai AS -->
+                    <article class="trail-item">
+                        <span class="trail-marker" aria-hidden="true"></span>
+                        <div class="exp-top">
+                            <h3 class="exp-role">Computer Vision &amp; ML Research Intern (MSc Thesis)</h3>
+                            <span class="exp-date">Mar &ndash; May 2026 &middot; Thesis defended Dec 2026</span>
+                        </div>
+                        <p class="exp-org">Mobai AS &mdash; Gj&oslash;vik, Norway (Erasmus+ Traineeship &amp; Joint UNIBO BioLab MSc Thesis)</p>
+                        <p class="exp-summary">
+                            Engineered the PyTorch/CUDA preprocessing, training, and biometric evaluation stack for <strong>D-DD (Differential Deepfake Detection)</strong> during a 3-month Erasmus+ research traineeship in Norway, continuing as a joint UNIBO&ndash;Mobai MSc thesis.
+                        </p>
+                        <div class="metric-row">
+                            <span class="metric-pill">5.77M Images Pipeline</span>
+                            <span class="metric-pill">16-Worker Linux/CUDA</span>
+                            <span class="metric-pill">18-Module pytest + W&amp;B</span>
+                        </div>
+
+                        <details class="expandable">
+                            <summary>
+                                <span>Engineering &amp; infrastructure details</span>
+                                <i class="fas fa-chevron-down chevron"></i>
+                            </summary>
+                            <div class="expandable-body">
+                                <ul>
+                                    <li><strong>Large-scale data &amp; caching pipeline:</strong> Built a 16-worker Linux/CUDA preprocessing stack over <strong>5.77M raw facial images</strong> (VGGFace2, BUPT-Globalface, Celeb-DF-v2, FaceForensics++ swaps) integrating <strong>ISO/IEC 29794-5 OFIQ</strong> (ONNX) pose filtering, 68-point <strong>Dlib</strong> circular masking, and SHA-256 disk-cached <strong>InsightFace</strong> embeddings.</li>
+                                    <li><strong>Reproducibility &amp; latency profiling:</strong> Guarded the training and biometric evaluation codebase with an <strong>18-module pytest</strong> regression suite, deterministic seeding, Pydantic/YAML configs, Weights &amp; Biases telemetry, and batched FP16/AMP vs. single-pair CPU+GPU latency profiling on RTX 5070.</li>
+                                </ul>
                             </div>
+                        </details>
+
+                        <div class="card-actions">
+                            <a href="#research" class="link-pill">
+                                <i class="fas fa-arrow-down"></i><span>Thesis benchmarks &amp; diagram</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- IN.TRA.M -->
+                    <article class="trail-item">
+                        <span class="trail-marker secondary" aria-hidden="true"></span>
+                        <div class="exp-top">
+                            <h3 class="exp-role">Full-Stack Web Developer Intern</h3>
+                            <span class="exp-date">Sep &ndash; Dec 2023</span>
+                        </div>
+                        <p class="exp-org">IN.TRA.M s.r.o. &mdash; Prague, Czechia (Erasmus+ Internship)</p>
+                        <p class="exp-summary compact">
+                            Assisted the lead developer at a small IT consultancy in building and maintaining client websites and back-office pages using JavaScript, PHP, MySQL, HTML/CSS, WordPress, and Apache.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 03. Education (Academic Ledger — Symmetrical Cards) -->
+            <section id="education" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">03</span>
+                        <h2 class="section-title">Education</h2>
+                    </div>
+                    <span class="section-tag">Academic Record</span>
+                </div>
+
+                <div class="edu-grid">
+                    <article class="edu-card">
+                        <div>
+                            <div class="edu-header">
+                                <span class="honors-badge">110/110 cum laude</span>
+                                <span class="edu-dates">Oct 2024 &ndash; Dec 2026</span>
+                            </div>
+                            <h3 class="edu-degree">MSc in Computer Science and Engineering</h3>
+                            <p class="edu-school">University of Bologna &mdash; Cesena, Italy</p>
+                            <p class="edu-gpa">Weighted GPA: <strong>29.73 / 30</strong> &middot; 120 ECTS</p>
+                            <p class="edu-thesis">
+                                <strong>Thesis:</strong> <em>D-DD: Differential Deepfake Detection</em> (UNIBO BioLab &amp; Mobai AS, Norway)
+                            </p>
+                        </div>
+                        <details class="expandable">
+                            <summary>
+                                <span>Selected MSc coursework</span>
+                                <i class="fas fa-chevron-down chevron"></i>
+                            </summary>
+                            <div class="expandable-body">
+                                Computer Vision &amp; Pattern Recognition, Machine Learning, Data Mining, Operational Analytics, Intelligent Systems Engineering, Distributed Systems, Scala &amp; Concurrent Programming, Compilers &amp; Formal Languages, Web Applications &amp; Services, Big Data.
+                            </div>
+                        </details>
+                    </article>
+
+                    <article class="edu-card">
+                        <div>
+                            <div class="edu-header">
+                                <span class="honors-badge">110/110 cum laude</span>
+                                <span class="edu-dates">Sep 2021 &ndash; Nov 2024</span>
+                            </div>
+                            <h3 class="edu-degree">BSc in Computer Science and Engineering</h3>
+                            <p class="edu-school">University of Bologna &mdash; Cesena, Italy</p>
+                            <p class="edu-gpa">Weighted GPA: <strong>29.31 / 30</strong> &middot; 180 ECTS</p>
+                            <p class="edu-thesis">
+                                <strong>Thesis:</strong>
+                                <a href="https://amslaurea.unibo.it/id/eprint/33743/" target="_blank" rel="noopener noreferrer">
+                                    <em>GenIrCxr: Generative Information Retrieval of Chest X-Rays</em>
+                                </a> (UniboNLP)
+                            </p>
+                        </div>
+                        <details class="expandable">
+                            <summary>
+                                <span>Selected BSc coursework</span>
+                                <i class="fas fa-chevron-down chevron"></i>
+                            </summary>
+                            <div class="expandable-body">
+                                Algorithms &amp; Data Structures, Operating Systems, Computer Architecture, Databases, Telecommunication Networks, Data-Intensive Applications, Object-Oriented Programming, Linear Algebra &amp; Geometry, Web Technologies, Mobile Systems.
+                            </div>
+                        </details>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 04. Research Theses (Monograph Cards + Clickable Inline Visual Previews + Lightbox) -->
+            <section id="research" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">04</span>
+                        <h2 class="section-title">Research Theses</h2>
+                    </div>
+                    <span class="section-tag">Published &amp; Defended Work</span>
+                </div>
+
+                <div class="research-grid">
+                    <!-- D-DD -->
+                    <article class="thesis-card">
+                        <div>
+                            <div class="paper-meta">MSc Thesis &middot; UNIBO BioLab &amp; Mobai AS &middot; Dec 2026</div>
+                            <h3 class="thesis-title">D-DD: Differential Deepfake Detection</h3>
+                            <p class="thesis-abstract">
+                                Reference-based face-swap detection that aligns outer-face and full-face identity embeddings via detached dual contrastive projectors &mdash; bypassing brittle spatial artifact detectors.
+                            </p>
+                            <div class="metric-row">
+                                <span class="metric-pill">1.81% Combined EER</span>
+                                <span class="metric-pill">0.9980 ROC AUC</span>
+                                <span class="metric-pill">0.027 ms/pair GPU (FP16)</span>
+                                <span class="metric-pill">0.84 pp fairness gap</span>
+                            </div>
+
+                            <button type="button" class="fig-preview" data-modal="ddd" aria-label="Expand D-DD proposed architecture diagram">
+                                <img src="assets/ddd-architecture.webp" alt="D-DD proposed architecture preview" loading="lazy">
+                                <span class="fig-preview-badge"><i class="fas fa-expand-alt"></i> Inspect diagram</span>
+                            </button>
+
+                            <details class="expandable">
+                                <summary>
+                                    <span>Methodology &amp; results</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    <ul>
+                                        <li><strong>(1&ndash;2) Preprocessing &amp; OuterFace:</strong> Filters frontal poses with ISO/IEC 29794-5 OFIQ (ONNX), applies 68-point Dlib circular inner-face masking, and trains a lightweight <code>MobileNetV2</code> ArcFace backbone on real faces only.</li>
+                                        <li><strong>(3) Dual-projector pair classification:</strong> Fuses frozen outer-face and full-face ArcFace embeddings via detached contrastive projectors into an MLP head (<code>0.17 GFLOPs</code> incremental pass; <strong>0.027 ms/pair</strong> batched FP16, 28.8&times; faster than batched XceptionNet; 3.54 ms single-pair incl. CPU masking), cutting combined EER across 142,149 held-out pairs from 11.60% / 23.38% (vs. 42.19% best spatial artifact baseline on the same 112&times;112 crops) to <strong>1.81%</strong> (<strong>0.24%</strong> Celeb-DF-v2, <strong>2.40%</strong> FF++ swaps; <strong>0.84 pp</strong> max demographic gap on BUPT-Globalface).</li>
+                                    </ul>
+                                    <div class="tag-row">
+                                        <span class="tag">PyTorch</span>
+                                        <span class="tag">ONNX Runtime</span>
+                                        <span class="tag">ArcFace</span>
+                                        <span class="tag">Dlib / OFIQ</span>
+                                        <span class="tag">FP16 AMP</span>
+                                        <span class="tag">W&amp;B</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="card-actions">
+                            <button type="button" class="visual-btn" data-modal="ddd">
+                                <i class="fas fa-project-diagram"></i><span>Inspect architecture</span>
+                            </button>
+                            <span class="nda-note">
+                                <i class="fas fa-lock"></i><span>Private code (NDA) &middot; AMS Laurea pending</span>
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- GenIrCxr -->
+                    <article class="thesis-card">
+                        <div>
+                            <div class="paper-meta">BSc Thesis &middot; UniboNLP &middot; Nov 2024</div>
+                            <h3 class="thesis-title">GenIrCxr: Generative IR of Chest X-Rays</h3>
+                            <p class="thesis-abstract">
+                                First Generative Information Retrieval framework applied to chest radiology reports (227,827 MIMIC-CXR-JPG records), directly generating hierarchical semantic document IDs with a custom Llama-2 decoder.
+                            </p>
+                            <div class="metric-row">
+                                <span class="metric-pill">91.96% Recall@100</span>
+                                <span class="metric-pill">58.25% Recall@10</span>
+                                <span class="metric-pill">0.2874 MRR@100</span>
+                            </div>
+
+                            <button type="button" class="fig-preview" data-modal="genircxr" aria-label="Expand GenIrCxr generative retrieval pipeline diagram">
+                                <img src="assets/genircxr-method.webp" alt="GenIrCxr pipeline diagram preview" loading="lazy">
+                                <span class="fig-preview-badge"><i class="fas fa-expand-alt"></i> Inspect pipeline</span>
+                            </button>
+
+                            <details class="expandable">
+                                <summary>
+                                    <span>Methodology &amp; results</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    <ul>
+                                        <li>Extracted clinical entities and clustered <strong>PubMedBERT</strong> report embeddings hierarchically into compact semantic doc IDs.</li>
+                                        <li>Trained a custom <strong>16-layer Llama-2</strong> decoder (BF16, 124-token output vocab) with custom <strong>constrained beam search</strong> (200 beams) via Docker &amp; SLURM HPC on RTX 3090, achieving <strong>81.46% ClusterMatch@1</strong> and outperforming zero-shot dense encoders (BGE-large, PubMedBERT) and adapted NeurIPS '22 NCI (3.39% Recall@100).</li>
+                                    </ul>
+                                    <div class="tag-row">
+                                        <span class="tag">PyTorch</span>
+                                        <span class="tag">Llama-2</span>
+                                        <span class="tag">PubMedBERT</span>
+                                        <span class="tag">Constrained Decoding</span>
+                                        <span class="tag">Docker / SLURM</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="card-actions">
+                            <button type="button" class="visual-btn" data-modal="genircxr">
+                                <i class="fas fa-project-diagram"></i><span>Inspect pipeline</span>
+                            </button>
+                            <a href="https://amslaurea.unibo.it/id/eprint/33743/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fas fa-file-alt"></i><span>Read thesis</span><i class="fas fa-external-link-alt ext-icon"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 05. Hackathons (Distinct, Prominent Field Dispatch Cards) -->
+            <section id="hackathons" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">05</span>
+                        <h2 class="section-title">Hackathons</h2>
+                    </div>
+                    <span class="section-tag">24h &ndash; 48h European Sprints</span>
+                </div>
+
+                <div class="hackathon-grid">
+                    <!-- SwissHacks 2025 -->
+                    <article class="hack-card">
+                        <div>
+                            <div class="hack-stamp-row">
+                                <span class="hack-stamp">Zurich &middot; 48h</span>
+                                <span class="hack-date">Apr 2025</span>
+                            </div>
+                            <h3 class="hack-title">Talk to Your Data</h3>
+                            <p class="hack-event">SwissHacks 2025 &middot; Innosuisse &amp; StartupTicker</p>
+                            <p class="hack-desc">
+                                Natural-language analytics app turning plain-English prompts into live interactive charts and PDF benchmarking reports on real Swiss startup funding data.
+                            </p>
+
+                            <details class="expandable">
+                                <summary>
+                                    <span>How we built it</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Ingested <strong>5,210 Swiss startups and 3,902 funding deals</strong> (StartupTicker &amp; Crunchbase) into SQLite via SQLAlchemy, orchestrating <strong>XiYanSQL</strong> (Hugging Face) and <strong>LlamaIndex</strong> behind a <strong>FastAPI</strong> backend serving <strong>React + Chart.js</strong> dashboards.
+                                    <div class="tag-row">
+                                        <span class="tag">FastAPI</span>
+                                        <span class="tag">XiYanSQL</span>
+                                        <span class="tag">LlamaIndex</span>
+                                        <span class="tag">React</span>
+                                        <span class="tag">SQLAlchemy</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="https://www.linkedin.com/posts/telmolinacisoro_a-couple-of-weeks-ago-i-had-the-opportunity-ugcPost-7320477117924761600-KJ3X" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-linkedin"></i><span>Post</span>
+                            </a>
+                            <a href="https://github.com/mRickk/innosuisse-startupticker-gingershots" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-github"></i><span>Code</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- European Healthcare Hackathon 2025 -->
+                    <article class="hack-card">
+                        <div>
+                            <div class="hack-stamp-row">
+                                <span class="hack-stamp">Prague &middot; 48h</span>
+                                <span class="hack-date">Mar 2025</span>
+                            </div>
+                            <h3 class="hack-title">DeepMedScan</h3>
+                            <p class="hack-event">European Healthcare Hackathon 2025</p>
+                            <p class="hack-desc">
+                                Raspberry Pi edge computer-vision pipeline reading live vitals from legacy ICU &amp; ECMO monitors without digital export APIs into a real-time clinical dashboard.
+                            </p>
+
+                            <button type="button" class="fig-preview photo-frame" data-modal="deepmedscan" aria-label="Expand DeepMedScan ICU and ECMO CV frames">
+                                <img src="assets/deepmedscan-icu.webp" alt="DeepMedScan OpenCV 4-point ICU monitor boundary detection" loading="lazy">
+                                <span class="fig-preview-badge"><i class="fas fa-eye"></i> 2 CV frames</span>
+                            </button>
+
+                            <details class="expandable">
+                                <summary>
+                                    <span>How we built it</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Combined <strong>OpenCV</strong> 4-point perspective dewarping, <strong>CLAHE</strong> contrast enhancement, ROI cropping, <strong>CLIP (ViT-B/32)</strong> frame embeddings, and <strong>EasyOCR</strong> across <strong>8 clinical channels</strong> feeding a <strong>Django REST + PostgreSQL + Vue.js</strong> alerting dashboard.
+                                    <div class="tag-row">
+                                        <span class="tag">OpenCV</span>
+                                        <span class="tag">CLIP</span>
+                                        <span class="tag">EasyOCR</span>
+                                        <span class="tag">Django REST</span>
+                                        <span class="tag">Raspberry Pi</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="card-actions">
+                            <button type="button" class="visual-btn" data-modal="deepmedscan">
+                                <i class="fas fa-eye"></i><span>CV Frames (2)</span>
+                            </button>
+                            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7305191346925924352/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-linkedin"></i><span>Post</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- GreenHack 2024 -->
+                    <article class="hack-card">
+                        <div>
+                            <div class="hack-stamp-row">
+                                <span class="hack-stamp">Prague &middot; 24h</span>
+                                <span class="hack-date">May 2024</span>
+                            </div>
+                            <h3 class="hack-title">TescoVita</h3>
+                            <p class="hack-event">GreenHack 2024 &middot; Sustainability Track</p>
+                            <p class="hack-desc">
+                                Mobile grocery companion that scans supermarket items and highlights eco-friendlier Tesco alternatives to nudge sustainable everyday shopping habits.
+                            </p>
+
+                            <details class="expandable">
+                                <summary>
+                                    <span>How we built it</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Built a <strong>React Native / Expo</strong> mobile app with camera scanning, backed by a <strong>Python</strong> server and product scraping pipeline computing category-level sustainability comparisons on real Tesco catalog data.
+                                    <div class="tag-row">
+                                        <span class="tag">React Native</span>
+                                        <span class="tag">Expo</span>
+                                        <span class="tag">Python</span>
+                                        <span class="tag">Web Scraping</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+
+                        <div class="card-actions">
+                            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7201500749757874176/" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-linkedin"></i><span>Post</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 06. Engineering Projects (Technical Blueprint Spec Cards) -->
+            <section id="engineering" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">06</span>
+                        <h2 class="section-title">Engineering Projects</h2>
+                    </div>
+                    <span class="section-tag">Systems &amp; Architecture</span>
+                </div>
+
+                <div class="eng-grid">
+                    <!-- OnTrack -->
+                    <article class="eng-card">
+                        <div>
+                            <div class="eng-header">
+                                <span class="eng-cat">Distributed Web Systems</span>
+                                <span class="eng-year">2026</span>
+                            </div>
+                            <h3 class="eng-title">OnTrack</h3>
+                            <p class="eng-desc">
+                                Containerized real-time train booking platform with atomic Redis Lua seat locking and live expiration broadcasts over Socket.IO.
+                            </p>
+                            <details class="expandable">
+                                <summary>
+                                    <span>Architecture &amp; stack</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Full-stack MEVN platform orchestrated via <strong>Docker Compose</strong> (Vue 3, Node.js/Express, MongoDB, Redis) implementing <strong>atomic Redis Lua scripts</strong> for concurrent seat holds, <strong>Keyspace Expiration listeners</strong> pushing real-time seat releases to Socket.IO rooms, and <strong>JWT (jose) + Argon2</strong> authentication.
+                                    <div class="tag-row">
+                                        <span class="tag">Redis Lua</span>
+                                        <span class="tag">Socket.IO</span>
+                                        <span class="tag">Node.js</span>
+                                        <span class="tag">Vue 3</span>
+                                        <span class="tag">MongoDB</span>
+                                        <span class="tag">Docker</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/NicolasAmadori/OnTrack" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-github"></i><span>Repository</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Spark AWS EMR -->
+                    <article class="eng-card">
+                        <div>
+                            <div class="eng-header">
+                                <span class="eng-cat">Big Data &middot; Cloud</span>
+                                <span class="eng-year">2026</span>
+                            </div>
+                            <h3 class="eng-title">Spark &amp; AWS EMR Match Analytics</h3>
+                            <p class="eng-desc">
+                                Distributed Apache Spark 3.5 (Scala) aggregation pipelines over 9.87 GB / 37.9M matches, cutting cluster runtime by 34.8%.
+                            </p>
+                            <details class="expandable">
+                                <summary>
+                                    <span>Architecture &amp; benchmark</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Engineered and deployed <strong>Apache Spark 3.5 (Scala 2.12, Gradle)</strong> RDD pipelines on a <strong>5-node AWS EMR cluster</strong> (<code>m4.xlarge</code>: 1 master + 4 workers), reducing execution time from <strong>108.7s to 70.9s</strong> (<strong>1.53&times; speedup</strong>) via partition and shuffle tuning with identical verified outputs.
+                                    <div class="tag-row">
+                                        <span class="tag">Apache Spark 3.5</span>
+                                        <span class="tag">Scala</span>
+                                        <span class="tag">AWS EMR</span>
+                                        <span class="tag">Gradle</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="card-actions">
+                            <span class="metric-pill">108.7s &rarr; 70.9s (1.53&times;)</span>
+                            <span class="nda-note">5-node m4.xlarge &middot; 37.9M rows</span>
+                        </div>
+                    </article>
+
+                    <!-- FireSim -->
+                    <article class="eng-card">
+                        <div>
+                            <div class="eng-header">
+                                <span class="eng-cat">Concurrent Scala &middot; TDD</span>
+                                <span class="eng-year">2025</span>
+                            </div>
+                            <h3 class="eng-title">FireSim</h3>
+                            <p class="eng-desc">
+                                Functional/OOP 2D wildfire propagation and multi-agent firefighting simulator built with strict TDD across 17 ScalaTest suites.
+                            </p>
+                            <details class="expandable">
+                                <summary>
+                                    <span>Architecture &amp; stack</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Engineered in <strong>Scala</strong> with clean MVC separation, procedural terrain generation, probabilistic wind/humidity/temperature spread modeling, real-time interactive controls, <strong>17 ScalaTest suites</strong>, Scalafix, Scalafmt, and automated GitHub Actions CI.
+                                    <div class="tag-row">
+                                        <span class="tag">Scala</span>
+                                        <span class="tag">ScalaTest (TDD)</span>
+                                        <span class="tag">MVC</span>
+                                        <span class="tag">GitHub Actions</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/nicolo-mn/PPS-24-FireSim" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-github"></i><span>Repository</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Debate2Rescue -->
+                    <article class="eng-card">
+                        <div>
+                            <div class="eng-header">
+                                <span class="eng-cat">Multi-Agent AI</span>
+                                <span class="eng-year">2026</span>
+                            </div>
+                            <h3 class="eng-title">Debate2Rescue</h3>
+                            <p class="eng-desc">
+                                BDI multi-agent emergency rescue simulation where competing agents resolve resource conflicts through formal argumentation.
+                            </p>
+                            <details class="expandable">
+                                <summary>
+                                    <span>Architecture &amp; stack</span>
+                                    <i class="fas fa-chevron-down chevron"></i>
+                                </summary>
+                                <div class="expandable-body">
+                                    Built with <strong>Java 21</strong>, <strong>Jason (AgentSpeak)</strong>, <strong>2P-Kt / Arg2P-JVM</strong>, and <strong>Prolog</strong> to coordinate rescue assignments via turn-based grounded-semantics argumentation, packaged and tested with Gradle.
+                                    <div class="tag-row">
+                                        <span class="tag">Java 21</span>
+                                        <span class="tag">Jason / AgentSpeak</span>
+                                        <span class="tag">Prolog</span>
+                                        <span class="tag">Gradle</span>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="card-actions">
+                            <a href="https://github.com/NicolasAmadori/Debate2Rescue" target="_blank" rel="noopener noreferrer" class="link-pill">
+                                <i class="fab fa-github"></i><span>Repository</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Earlier BSc Projects (Collapsible) -->
+                <details class="expandable earlier-drawer">
+                    <summary>
+                        <span>Earlier BSc projects (4 repositories)</span>
+                        <i class="fas fa-chevron-down chevron"></i>
+                    </summary>
+                    <div class="earlier-grid">
+                        <a href="https://github.com/mRickk/DailyMacros" target="_blank" rel="noopener noreferrer" class="earlier-link">
+                            <span><strong>DailyMacros</strong> &mdash; Native Android calorie &amp; macro tracker (Kotlin)</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="https://github.com/mRickk/revly" target="_blank" rel="noopener noreferrer" class="earlier-link">
+                            <span><strong>Revly</strong> &mdash; Social review web app focused on WCAG accessibility</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="https://github.com/mRickk/ElaboratoDBErasmusTraineeship" target="_blank" rel="noopener noreferrer" class="earlier-link">
+                            <span><strong>ERASMUS+ Call Platform</strong> &mdash; Desktop app &amp; SQL DB design (C#, MySQL)</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <a href="https://github.com/NicolasAmadori/OOP22-flower-force" target="_blank" rel="noopener noreferrer" class="earlier-link">
+                            <span><strong>Flower Force</strong> &mdash; Tower-defense game in Java &amp; C#</span>
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </details>
+            </section>
+
+            <!-- 07. Technical Skills -->
+            <section id="skills" class="section-block">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">07</span>
+                        <h2 class="section-title">Technical Skills</h2>
+                    </div>
+                    <span class="section-tag">Field Kit</span>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Computer Vision &amp; Deep Learning</h3>
+                        <div class="skill-pills">
+                            <span class="skill-pill primary">PyTorch</span>
+                            <span class="skill-pill">torchvision</span>
+                            <span class="skill-pill primary">OpenCV</span>
+                            <span class="skill-pill">ONNX Runtime (CUDA)</span>
+                            <span class="skill-pill">FP16 / AMP</span>
+                            <span class="skill-pill">InsightFace</span>
+                            <span class="skill-pill">Dlib</span>
+                            <span class="skill-pill">CLIP (ViT)</span>
+                            <span class="skill-pill">EasyOCR</span>
+                            <span class="skill-pill">ArcFace / Metric Learning</span>
+                            <span class="skill-pill">Biometric Eval (EER, AUC, FAR/FRR)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">ML, LLMs &amp; Data</h3>
+                        <div class="skill-pills">
+                            <span class="skill-pill primary">Hugging Face Transformers</span>
+                            <span class="skill-pill">LLMs (Llama-2, XiYanSQL)</span>
+                            <span class="skill-pill">LlamaIndex</span>
+                            <span class="skill-pill">Constrained Decoding</span>
+                            <span class="skill-pill">Scikit-Learn</span>
+                            <span class="skill-pill">Optuna</span>
+                            <span class="skill-pill">NumPy &amp; Pandas</span>
+                            <span class="skill-pill">Weights &amp; Biases (W&amp;B)</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Languages</h3>
+                        <div class="skill-pills">
+                            <span class="skill-pill primary">Python (primary)</span>
+                            <span class="skill-pill">Scala</span>
+                            <span class="skill-pill">Java (21)</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">SQL</span>
+                            <span class="skill-pill">Bash / Shell</span>
+                            <span class="skill-pill secondary">Familiar: C, C#, Kotlin</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <h3 class="skill-group-title">Systems, Backend &amp; Infrastructure</h3>
+                        <div class="skill-pills">
+                            <span class="skill-pill primary">Docker &amp; Compose</span>
+                            <span class="skill-pill">Redis (Lua &amp; Pub/Sub)</span>
+                            <span class="skill-pill">Apache Spark 3.5</span>
+                            <span class="skill-pill">AWS EMR</span>
+                            <span class="skill-pill">FastAPI</span>
+                            <span class="skill-pill">Django REST</span>
+                            <span class="skill-pill">Node.js / Express</span>
+                            <span class="skill-pill">Vue.js &amp; React</span>
+                            <span class="skill-pill">PostgreSQL / MongoDB / MySQL</span>
+                            <span class="skill-pill">Linux &amp; CUDA</span>
+                            <span class="skill-pill">SLURM (HPC)</span>
+                            <span class="skill-pill">pytest &amp; ScalaTest</span>
+                            <span class="skill-pill">Git &amp; GitHub Actions</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Projects Section -->
-            <section id="projects" class="glass-card p-8">
-                <h2 class="text-3xl font-bold mb-6 text-blue-600">Projects</h2>
-                <div class="grid md:grid-cols-2 gap-6">
-                    <!-- Project 1 -->
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 cursor-pointer hover:bg-blue-50"
-                        onclick="window.open('https://www.linkedin.com/posts/telmolinacisoro_a-couple-of-weeks-ago-i-had-the-opportunity-ugcPost-7320477117924761600-KJ3X?utm_source=share&utm_medium=member_desktop&rcm=ACoAAELHM_EBuM1CSIbbQAImXRTWd2u4qPokDcM', '_blank')">
-                        <div class="flex items-center mb-4">
-                           <div class="bg-blue-100 p-3 rounded-full mr-4">
-                              <i class="fas fa-chart-line text-blue-600 text-xl"></i>
-                           </div>
-                           <h3 class="text-xl font-semibold flex items-center gap-2">SwissHacks 2025<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></h3>
-                        </div>
-                        <p class="text-gray-700 mb-3">Web application that converts natural language prompts into interactive charts using real startup data from Startup Ticker.</p>
-                        <div class="flex flex-wrap gap-2">
-                           <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Text-to-SQL</span>
-                           <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Interactive Web App</span>
-                        </div>
+            <!-- 08. Contact -->
+            <section id="contact" class="section-block section-last">
+                <div class="section-header">
+                    <div class="section-heading-group">
+                        <span class="section-num">08</span>
+                        <h2 class="section-title">Contact</h2>
                     </div>
-                    
-                    <!-- Project 2 -->
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 cursor-pointer hover:bg-yellow-50"
-                        onclick="window.open('https://www.linkedin.com/posts/b32-i5sw4zlsmfwcas3fnzxwe2jb_ehh25-activity-7305191346925924352-JlEe?utm_source=share&utm_medium=member_desktop&rcm=ACoAAELHM_EBuM1CSIbbQAImXRTWd2u4qPokDcM', '_blank')">
-                        <div class="flex items-center mb-4">
-                            <div class="bg-yellow-100 p-3 rounded-full mr-4">
-                                <i class="fas fa-heartbeat text-yellow-600 text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-semibold flex items-center gap-2">DeepMedScan<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></h3>
-                        </div>
-                        <p class="text-gray-700 mb-3">Web application for real-time data capture from medical devices using Raspberry Pi and computer vision models.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Computer Vision</span>
-                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Raspberry Pi</span>
-                            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded">Healthcare</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Project 3 -->
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 cursor-pointer hover:bg-purple-50"
-                        onclick="window.open('https://amslaurea.unibo.it/id/eprint/33743/', '_blank')">
-                        <div class="flex items-center mb-4">
-                            <div class="bg-purple-100 p-3 rounded-full mr-4">
-                                <i class="fas fa-brain text-purple-600 text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-semibold flex items-center gap-2">GenIrCxr<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></h3>
-                        </div>
-                        <p class="text-gray-700 mb-3">Bachelor's thesis: Generative AI model for Information Retrieval in the chest X-rays medical domain.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Generative AI</span>
-                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Information Retrieval</span>
-                            <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Research</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Project 4 -->
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 cursor-pointer hover:bg-green-50"
-                        onclick="window.open('https://www.linkedin.com/posts/b32-i5sw4zlsmfwcas3fnzxwe2jb_greenhack-activity-7201500749757874176-h3RU?utm_source=share&utm_medium=member_desktop&rcm=ACoAAELHM_EBuM1CSIbbQAImXRTWd2u4qPokDcM', '_blank')">
-                        <div class="flex items-center mb-4">
-                            <div class="bg-green-100 p-3 rounded-full mr-4">
-                                <i class="fas fa-leaf text-green-600 text-xl"></i>
-                            </div>
-                            <h3 class="text-xl font-semibold flex items-center gap-2">GreenHack 2024<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></h3>
-                        </div>
-                        <p class="text-gray-700 mb-3">Tesco shopping app boosting sustainable products to encourage eco-friendly shopping habits.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Sustainability</span>
-                            <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Mobile App</span>
-                        </div>
-                    </div>
+                    <span class="section-tag">Trailhead</span>
                 </div>
-            
-                <h3 class="text-xl font-semibold mb-4 mt-6 text-indigo-600">Other projects</h3>
-                <div class="space-y-4">
-                   <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 hover:bg-red-50 cursor-pointer flex justify-between items-center"
-                        onclick="window.open('https://github.com/mRickk/DailyMacros', '_blank')">
-                        <p class="text-gray-700 flex items-center"><span class="font-semibold">🍎 DailyMacros</span> &nbsp;&nbsp;&nbsp;a calories tracker app using Android Studio<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></p>
-                    </div>
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 hover:bg-orange-50 cursor-pointer flex justify-between items-center"
-                        onclick="window.open('https://github.com/mRickk/revly', '_blank')">
-                        <p class="text-gray-700 flex items-center"><span class="font-semibold">⭐ Revly</span> &nbsp;&nbsp;&nbsp;a web app for a social network about reviews, focusing on accessibility<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></p>
-                    </div>
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 hover:bg-cyan-50 cursor-pointer flex justify-between items-center"
-                        onclick="window.open('https://github.com/mRickk/ElaboratoDBErasmusTraineeship', '_blank')">
-                        <p class="text-gray-700 flex items-center"><span class="font-semibold">🌍 ERASMUS+ Call Platform</span> &nbsp;&nbsp;&nbsp; Platform developed in C#, focusing on the SQL database design<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></p>
-                    </div>
-                    <div class="project-card bg-white bg-opacity-50 rounded-xl p-6 hover:bg-green-50 cursor-pointer flex justify-between items-center"
-                        onclick="window.open('https://github.com/NicolasAmadori/OOP22-flower-force', '_blank')">
-                        <p class="text-gray-700 flex items-center"><span class="font-semibold">🪴 Flower Force</span> &nbsp;&nbsp;&nbsp;a videogame in Java and C# for the OOP course<i class="fas fa-external-link-alt text-gray-400 text-sm ml-2"></i></p>
-                    </div>
-                </div>
-            </section>
-            
-            <!-- Skills Section -->
-            <section class="glass-card p-8">
-                <h2 class="text-3xl font-bold mb-6 text-blue-600">Technical Skills</h2>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.8;">
-                        <span class="relative z-10">C/C#</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 1;">
-                        <span class="relative z-10">Java</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 1;">
-                        <span class="relative z-10">Python</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.85;">
-                        <span class="relative z-10">SQL/NoSQL</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.8;">
-                        <span class="relative z-10">HTML/CSS/JS</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.6;">
-                        <span class="relative z-10">PHP</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.6;">
-                        <span class="relative z-10">PyTorch</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.75;">
-                        <span class="relative z-10">OpenCV</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.9;">
-                        <span class="relative z-10">Git</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.65;">
-                        <span class="relative z-10">Kotlin</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.8;">
-                        <span class="relative z-10">Scala</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                    <div class="skill-pill bg-white bg-opacity-50 rounded-full px-4 py-2 text-center font-medium relative overflow-hidden group" style="--fill: 0.6;">
-                        <span class="relative z-10">Gradle</span>
-                        <span class="absolute left-0 top-0 h-full transition-all duration-500 z-0 skill-fill-gradient"
-                              style="width:0%;"
-                              data-fill></span>
-                    </div>
-                </div>
-            </section>
 
-            <!-- Contact Section -->
-            <section id="contact" class="glass-card p-8">
-                <h2 class="text-3xl font-bold mb-6 text-blue-600">Get In Touch</h2>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div>
-                        <p class="text-lg mb-6">I'm always open to discussing new projects, creative ideas or exciting opportunities!</p>
+                <div class="contact-card">
+                    <div class="contact-copy">
+                        <p>
+                            Open to full-time <strong>Computer Vision, Machine Learning, and Software Engineering</strong> roles across Europe (Switzerland, Nordics, Central Europe) starting <strong>February 2027</strong>.
+                        </p>
+                        <p class="cv-note">
+                            Tailored PDF CVs (Computer Vision, ML Engineering, or Software Engineering) available upon request.
+                        </p>
+                        <p class="lang-note">
+                            <strong>Languages:</strong> Italian (Native) &middot; English (Full Professional Proficiency &mdash; MSc &amp; BSc theses and Norway research internship completed in English; Cambridge FCE Grade B).
+                        </p>
                     </div>
-                    <div>
-                        <div class="space-y-4">
-                            <div class="flex items-center">
-                                <i class="fas fa-envelope text-blue-500 mr-4 text-xl"></i>
-                                <a href="mailto:riccardo.mazzi@studio.unibo.it" class="text-blue-600 hover:underline">riccardo.mazzi@studio.unibo.it</a>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fas fa-map-marker-alt text-blue-500 mr-4 text-xl"></i>
-                                <span>Cesena, Italy</span>
-                            </div>
-                            <div class="flex items-center">
-                                <i class="fab fa-linkedin text-blue-500 mr-4 text-xl"></i>
-                                <a href="https://www.linkedin.com/in/b32-i5sw4zlsmfwcas3fnzxwe2jb/" class="text-blue-600 hover:underline">in/b32-I5SW4ZLSMFWCAS3FNZXWE2JB/</a>
-                            </div>
+
+                    <div class="contact-list">
+                        <a href="mailto:mriccardo002@gmail.com" class="contact-row">
+                            <i class="fas fa-envelope"></i><span>mriccardo002@gmail.com</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mRickk" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <i class="fab fa-linkedin"></i><span>linkedin.com/in/mRickk</span>
+                        </a>
+                        <a href="https://github.com/mRickk" target="_blank" rel="noopener noreferrer" class="contact-row">
+                            <i class="fab fa-github"></i><span>github.com/mRickk</span>
+                        </a>
+                        <div class="contact-row">
+                            <i class="fas fa-compass"></i><span>Cesena, Italy &middot; Relocation: EU/EEA &amp; CH</span>
                         </div>
                     </div>
                 </div>
@@ -494,211 +845,498 @@
         </main>
 
         <!-- Footer -->
-        <footer class="mt-16 text-center text-gray-600 py-6">
-            <div class="flex justify-center space-x-6 mb-4">
-                <a href="https://github.com/mRickk" class="text-gray-600 hover:text-blue-500"><i class="fab fa-github text-xl"></i></a>
-                <a href="https://www.linkedin.com/in/b32-i5sw4zlsmfwcas3fnzxwe2jb/" class="text-gray-600 hover:text-blue-500"><i class="fab fa-linkedin text-xl"></i></a>
-                <a href="https://www.instagram.com/riccardo.mazzi/" class="text-gray-600 hover:text-blue-500"><i class="fab fa-instagram text-xl"></i></a>
+        <footer class="site-footer">
+            <div class="footer-left">
+                <span>&copy; 2026 Riccardo Mazzi &middot; Procedural alpine contour map</span>
+                <button type="button" id="regen-topo" class="topo-regen-btn" title="Generate a new procedural alpine contour map">
+                    <i class="fas fa-mountain"></i><span>New terrain</span>
+                </button>
             </div>
-            <p>© 2025 Riccardo Mazzi. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="routes.html">Routes 3D</a>
+                <a href="https://github.com/mRickk" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/mRickk" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="mailto:mriccardo002@gmail.com">Email</a>
+                <a href="privacy.html">Privacy &amp; Licenses</a>
+            </div>
         </footer>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-    <script src="https://cdn.jsdelivr.net/npm/d3-contour@4"></script>
+    <!-- Visual Inspection Lightbox Modal -->
+    <div id="visual-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <h3 id="modal-title">Figure Viewer</h3>
+                    <p id="modal-subtitle"></p>
+                </div>
+                <button type="button" id="modal-close" class="modal-close" aria-label="Close viewer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modal-tabs" class="modal-tabs"></div>
+            <div class="modal-stage">
+                <div class="modal-img-frame">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <p id="modal-caption" class="modal-caption"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/d3.min.js"></script>
     <script>
-    // Topographic background using d3-contour
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    const svg = d3.select("#topo-bg")
-        .attr("width", width)
-        .attr("height", height);
+    /* ======================================================================
+       1. Procedural Alpine Topographic Contour Engine
+          - Multi-octave value noise + organic alpine peaks (regenerated per load)
+          - 3-tier cartography: index solid + intermediate solid + dashed half-levels
+          - Tangent-aligned elevation labels (e.g. 2200m, 2400m) + summit markers
+       ====================================================================== */
+    (function () {
+        const svgEl = document.getElementById("topo-bg");
 
-    // Generate random noise for "elevation"
-    function generateElevation(width, height, scale = 120, seed = Math.random()) {
-    // Simple seeded random generator (Mulberry32)
-    function mulberry32(a) {
-        return function() {
-            var t = a += 0x6D2B79F5;
-            t = Math.imul(t ^ t >>> 15, t | 1);
-            t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        function mulberry32(seed) {
+            return function () {
+                let t = (seed += 0x6D2B79F5);
+                t = Math.imul(t ^ (t >>> 15), t | 1);
+                t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
         }
-    }
-    const rand = mulberry32(Math.floor(seed * 1e9));
-    const values = new Float32Array(width * height);
-    // Add a random phase for each sine/cosine to randomize the pattern
-    const phase1 = rand() * Math.PI * 2;
-    const phase2 = rand() * Math.PI * 2;
-    const phase3 = rand() * Math.PI * 2;
-    const phase4 = rand() * Math.PI * 2;
-    for (let y = 0; y < height; ++y) {
-        for (let x = 0; x < width; ++x) {
-            const v = (
-                Math.sin(x / scale + phase1) +
-                Math.cos(y / scale + phase2) +
-                Math.sin((x + y) / (scale * 0.7) + phase3) +
-                Math.cos((x - y) / (scale * 1.3) + phase4)
-            );
-            values[x + y * width] = v;
+
+        function createValueNoise2D(rand) {
+            const SIZE = 64;
+            const table = new Float32Array(SIZE * SIZE);
+            for (let i = 0; i < table.length; i++) table[i] = rand();
+
+            function fade(t) {
+                return t * t * t * (t * (t * 6 - 15) + 10);
+            }
+
+            return function (x, y) {
+                const xi = Math.floor(x);
+                const yi = Math.floor(y);
+                const xf = x - xi;
+                const yf = y - yi;
+                const u = fade(xf);
+                const v = fade(yf);
+
+                const x0 = ((xi % SIZE) + SIZE) % SIZE;
+                const y0 = ((yi % SIZE) + SIZE) % SIZE;
+                const x1 = (x0 + 1) % SIZE;
+                const y1 = (y0 + 1) % SIZE;
+
+                const aa = table[x0 + y0 * SIZE];
+                const ba = table[x1 + y0 * SIZE];
+                const ab = table[x0 + y1 * SIZE];
+                const bb = table[x1 + y1 * SIZE];
+
+                const xLerp1 = aa + u * (ba - aa);
+                const xLerp2 = ab + u * (bb - ab);
+                return xLerp1 + v * (xLerp2 - xLerp1);
+            };
         }
-    }
-    return values;
-}
 
-const values = generateElevation(width, height, 120, Math.random());
+        let currentSeed = Math.floor(Math.random() * 1e9);
+        let parallaxTravel = 0;
 
-// Generate contours
-const contours = d3.contours()
-    .size([width, height])
-    .thresholds(d3.range(-3, 3, 0.3))
-    (values);
+        function updateParallax() {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+            const offset = -(progress * parallaxTravel);
+            svgEl.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
 
-    svg.selectAll("path")
-        .data(contours)
-        .join("path")
-        .attr("d", d3.geoPath())
-        .attr("fill", "none")
-        .attr("stroke", "#bbb")
-        .attr("stroke-width", 1)
-        .attr("opacity", d => 0.5);
+        function renderTopographicMap(seed) {
+            if (typeof d3 === "undefined") return;
 
-    // Responsive redraw on resize
-    window.addEventListener('resize', () => {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        svg.attr("width", w).attr("height", h);
-        // Use a new random seed on each resize for more variety
-        const vals = generateElevation(w, h, 120, Math.random());
-        const conts = d3.contours()
-            .size([w, h])
-            .thresholds(d3.range(-3, 3, 0.3))
-            (vals);
-        svg.selectAll("path")
-            .data(conts)
-            .join("path")
-            .attr("d", d3.geoPath())
-            .attr("fill", "none")
-            .attr("stroke", "#bbb")
-            .attr("stroke-width", 1)
-            .attr("opacity", d => 0.5);
-    });
-    </script>
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+            const w = window.innerWidth;
+            const vh = window.innerHeight;
+            parallaxTravel = Math.round(vh * 0.45);
+            const h = vh + parallaxTravel;
+            svgEl.style.height = `${h}px`;
+
+            const gw = Math.min(180, Math.max(110, Math.round(w / 9)));
+            const gh = Math.max(110, Math.round(gw * (h / w)));
+            const sx = w / gw;
+            const sy = h / gh;
+
+            const rand = mulberry32(seed);
+            const noise = createValueNoise2D(rand);
+
+            const peakCount = 4 + Math.floor(rand() * 2);
+            const peaks = [];
+            for (let p = 0; p < peakCount; p++) {
+                peaks.push({
+                    cx: (0.1 + rand() * 0.8) * gw,
+                    cy: (0.1 + rand() * 0.8) * gh,
+                    rx: (0.16 + rand() * 0.22) * gw,
+                    ry: (0.16 + rand() * 0.22) * gh,
+                    angle: rand() * Math.PI,
+                    amp: 0.55 + rand() * 0.55
                 });
+            }
+
+            const ox = rand() * 30;
+            const oy = rand() * 30;
+            const values = new Float32Array(gw * gh);
+            let minV = Infinity;
+            let maxV = -Infinity;
+
+            for (let y = 0; y < gh; y++) {
+                for (let x = 0; x < gw; x++) {
+                    const nx = x / 34 + ox;
+                    const ny = y / 34 + oy;
+                    let elev =
+                        noise(nx, ny) * 0.58 +
+                        noise(nx * 2.15 + 7.3, ny * 2.15 + 2.9) * 0.28 +
+                        noise(nx * 4.3 + 13.1, ny * 4.3 + 9.7) * 0.14;
+
+                    for (let p = 0; p < peaks.length; p++) {
+                        const pk = peaks[p];
+                        const dx = x - pk.cx;
+                        const dy = y - pk.cy;
+                        const cosA = Math.cos(pk.angle);
+                        const sinA = Math.sin(pk.angle);
+                        const rx = (dx * cosA + dy * sinA) / pk.rx;
+                        const ry = (-dx * sinA + dy * cosA) / pk.ry;
+                        elev += pk.amp * Math.exp(-(rx * rx + ry * ry));
+                    }
+
+                    values[x + y * gw] = elev;
+                    if (elev < minV) minV = elev;
+                    if (elev > maxV) maxV = elev;
+                }
+            }
+
+            const span = maxV - minV || 1;
+            const meters = new Float32Array(gw * gh);
+            for (let i = 0; i < values.length; i++) {
+                meters[i] = 1350 + ((values[i] - minV) / span) * 1600;
+            }
+
+            const thresholds = d3.range(1450, 2925, 50);
+            const contours = d3.contours()
+                .size([gw, gh])
+                .smooth(true)
+                .thresholds(thresholds)(meters);
+
+            const svg = d3.select(svgEl)
+                .attr("width", w)
+                .attr("height", h)
+                .attr("viewBox", `0 0 ${w} ${h}`);
+
+            svg.selectAll("*").remove();
+
+            const lineGroup = svg.append("g");
+            const labelGroup = svg.append("g");
+
+            const transformPoint = d3.geoTransform({
+                point: function (x, y) {
+                    this.stream.point(x * sx, y * sy);
+                }
             });
+            const geoPath = d3.geoPath(transformPoint);
+
+            const placedLabels = [];
+            function canPlaceLabel(x, y, minDist) {
+                if (x < 48 || x > w - 48 || y < 86 || y > h - 54) return false;
+                for (let i = 0; i < placedLabels.length; i++) {
+                    const dx = placedLabels[i].x - x;
+                    const dy = placedLabels[i].y - y;
+                    if (dx * dx + dy * dy < minDist * minDist) return false;
+                }
+                return true;
+            }
+
+            contours.forEach(c => {
+                const v = Math.round(c.value);
+                const isIndex = v % 200 === 0;
+                const isHalf = v % 100 === 50;
+
+                const path = lineGroup.append("path")
+                    .datum(c)
+                    .attr("d", geoPath)
+                    .attr("fill", "none")
+                    .attr("stroke", isIndex ? "var(--topo-major)" : (isHalf ? "var(--topo-dashed)" : "var(--topo-minor)"))
+                    .attr("stroke-width", isIndex ? 1.25 : (isHalf ? 0.8 : 0.75));
+
+                if (isHalf) {
+                    path.attr("stroke-dasharray", "5 4");
+                }
+
+                if (isIndex && c.coordinates) {
+                    c.coordinates.forEach(poly => {
+                        poly.forEach(ring => {
+                            if (ring.length < 28) return;
+                            const stepIdx = Math.max(18, Math.floor(ring.length / 3));
+                            for (let i = 10; i < ring.length - 10; i += stepIdx) {
+                                const pt = ring[i];
+                                const px = pt[0] * sx;
+                                const py = pt[1] * sy;
+                                if (!canPlaceLabel(px, py, 190)) continue;
+
+                                const prev = ring[Math.max(0, i - 3)];
+                                const next = ring[Math.min(ring.length - 1, i + 3)];
+                                let angle = Math.atan2((next[1] - prev[1]) * sy, (next[0] - prev[0]) * sx) * (180 / Math.PI);
+                                if (angle > 90) angle -= 180;
+                                if (angle < -90) angle += 180;
+
+                                labelGroup.append("text")
+                                    .attr("class", "topo-label")
+                                    .attr("x", px)
+                                    .attr("y", py)
+                                    .attr("text-anchor", "middle")
+                                    .attr("dominant-baseline", "central")
+                                    .attr("transform", `rotate(${angle.toFixed(1)}, ${px.toFixed(1)}, ${py.toFixed(1)})`)
+                                    .text(`${v}m`);
+
+                                placedLabels.push({ x: px, y: py });
+                            }
+                        });
+                    });
+                }
+            });
+
+            const maxima = [];
+            for (let y = 3; y < gh - 3; y++) {
+                for (let x = 3; x < gw - 3; x++) {
+                    const val = meters[x + y * gw];
+                    if (val < 2520) continue;
+                    let isMax = true;
+                    for (let dy = -2; dy <= 2 && isMax; dy++) {
+                        for (let dx = -2; dx <= 2; dx++) {
+                            if (dx === 0 && dy === 0) continue;
+                            if (meters[(x + dx) + (y + dy) * gw] > val) {
+                                isMax = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (isMax) maxima.push({ x: x * sx, y: y * sy, elev: Math.round(val) });
+                }
+            }
+            maxima.sort((a, b) => b.elev - a.elev);
+
+            let peaksDrawn = 0;
+            for (const m of maxima) {
+                if (peaksDrawn >= 3) break;
+                if (!canPlaceLabel(m.x, m.y, 240)) continue;
+                labelGroup.append("text")
+                    .attr("class", "topo-peak-label")
+                    .attr("x", m.x)
+                    .attr("y", m.y)
+                    .attr("text-anchor", "middle")
+                    .text(`\u25B3 ${m.elev}m`);
+                placedLabels.push({ x: m.x, y: m.y });
+                peaksDrawn++;
+            }
+        }
+
+        renderTopographicMap(currentSeed);
+        updateParallax();
+
+        let scrollTicking = false;
+        window.addEventListener("scroll", () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                updateParallax();
+                scrollTicking = false;
+            });
+        }, { passive: true });
+
+        let resizeTimer;
+        let lastW = window.innerWidth;
+        window.addEventListener("resize", () => {
+            if (Math.abs(window.innerWidth - lastW) < 20) return;
+            lastW = window.innerWidth;
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                renderTopographicMap(currentSeed);
+                updateParallax();
+            }, 220);
         });
-        
-        // Animation on scroll
-        const observerOptions = {
-            threshold: 0.1
+
+        document.getElementById("regen-topo").addEventListener("click", () => {
+            currentSeed = Math.floor(Math.random() * 1e9);
+            renderTopographicMap(currentSeed);
+            updateParallax();
+        });
+    })();
+
+    /* ======================================================================
+       2. Theme Toggle (Warm Alpine Day Map <-> Bivouac Dusk Dark Mode)
+       ====================================================================== */
+    (function () {
+        const themeBtn = document.getElementById("theme-btn");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeLabel = document.getElementById("theme-label");
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle("dark", isDark);
+            themeIcon.className = isDark ? "fas fa-sun" : "fas fa-moon";
+            themeLabel.textContent = isDark ? "Day" : "Dusk";
+        }
+
+        const saved = localStorage.getItem("theme");
+        applyTheme(saved === "dark");
+
+        themeBtn.addEventListener("click", () => {
+            const nextDark = !document.body.classList.contains("dark");
+            applyTheme(nextDark);
+            localStorage.setItem("theme", nextDark ? "dark" : "light");
+        });
+    })();
+
+    /* ======================================================================
+       3. Interactive Lightbox Modal (Accessible Focus Management)
+       ====================================================================== */
+    (function () {
+        const GALLERIES = {
+            ddd: {
+                title: "D-DD — Differential Deepfake Detection",
+                subtitle: "MSc Thesis · UNIBO BioLab & Mobai AS (Norway) · Dec 2026",
+                items: [
+                    {
+                        tab: "Proposed Method",
+                        src: "assets/ddd-architecture.webp",
+                        alt: "D-DD Proposed Method Architecture: Preprocessing, OuterFace ArcFace Training, and OuterFaceCLF_proj2 Dual-Projector Pair Classifier",
+                        caption: "Proposed D-DD architecture: (1) Offline/online preprocessing with ISO/IEC 29794-5 OFIQ pose filtering and 68-pt Dlib inner-face masking; (2) OuterFace representation learning (MobileNetV2 + ArcFace on real faces); (3) OuterFaceCLF_proj2 detached dual contrastive projectors feeding an MLP head (1.81% combined EER, 0.9980 ROC AUC, 0.027 ms/pair batched FP16 incremental GPU pass; 3.54 ms single-pair incl. CPU masking)."
+                    }
+                ]
+            },
+            genircxr: {
+                title: "GenIrCxr — Generative IR of Chest X-Rays",
+                subtitle: "BSc Thesis · UniboNLP · Nov 2024 · 227,827 MIMIC-CXR Reports",
+                items: [
+                    {
+                        tab: "Pipeline & Constrained Decoding",
+                        src: "assets/genircxr-method.webp",
+                        alt: "GenIrCxr Data Preparation and Constrained Beam Search Generative Retrieval Pipeline",
+                        caption: "(a) Clinical NER, term weighting, PubMedBERT encoding, and hierarchical clustering into semantic DocIDs; (b) Custom 16-layer Llama-2 LLM generating DocIDs via constrained beam search (91.96% Recall@100, 0.2874 MRR@100)."
+                    }
+                ]
+            },
+            deepmedscan: {
+                title: "DeepMedScan — Edge CV Medical Telemetry",
+                subtitle: "European Healthcare Hackathon 2025 · 48h, Prague",
+                items: [
+                    {
+                        tab: "ICU 4-Point Detection",
+                        src: "assets/deepmedscan-icu.webp",
+                        alt: "OpenCV 4-point screen boundary detection on legacy ICU monitor",
+                        caption: "Real-time OpenCV screen boundary detection on an angled legacy ICU patient monitor prior to homography perspective correction and ROI digit parsing."
+                    },
+                    {
+                        tab: "ECMO Dewarped + CLAHE",
+                        src: "assets/deepmedscan-ecmo.webp",
+                        alt: "Dewarped and CLAHE-enhanced ECMO clinical telemetry display",
+                        caption: "Perspective-rectified and CLAHE contrast-enhanced ECMO monitor output ready for EasyOCR numeric extraction across 8 live clinical telemetry channels."
+                    }
+                ]
+            }
         };
-        
+
+        const modal = document.getElementById("visual-modal");
+        const titleEl = document.getElementById("modal-title");
+        const subEl = document.getElementById("modal-subtitle");
+        const tabsEl = document.getElementById("modal-tabs");
+        const imgEl = document.getElementById("modal-img");
+        const capEl = document.getElementById("modal-caption");
+        const closeBtn = document.getElementById("modal-close");
+
+        let activeGallery = null;
+        let activeIdx = 0;
+        let lastFocusedEl = null;
+
+        function renderSlide(idx) {
+            if (!activeGallery) return;
+            activeIdx = idx;
+            const item = activeGallery.items[idx];
+            imgEl.src = item.src;
+            imgEl.alt = item.alt;
+            capEl.textContent = item.caption;
+            tabsEl.querySelectorAll(".modal-tab").forEach((btn, i) => {
+                btn.classList.toggle("active", i === idx);
+            });
+        }
+
+        function openGallery(key) {
+            const g = GALLERIES[key];
+            if (!g) return;
+            lastFocusedEl = document.activeElement;
+            activeGallery = g;
+            titleEl.textContent = g.title;
+            subEl.textContent = g.subtitle;
+            tabsEl.innerHTML = "";
+            if (g.items.length > 1) {
+                tabsEl.style.display = "flex";
+                g.items.forEach((item, i) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "modal-tab";
+                    btn.textContent = item.tab;
+                    btn.addEventListener("click", () => renderSlide(i));
+                    tabsEl.appendChild(btn);
+                });
+            } else {
+                tabsEl.style.display = "none";
+            }
+            renderSlide(0);
+            modal.classList.add("open");
+            document.body.style.overflow = "hidden";
+            closeBtn.focus();
+        }
+
+        function closeGallery() {
+            modal.classList.remove("open");
+            document.body.style.overflow = "";
+            if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+                lastFocusedEl.focus();
+            }
+        }
+
+        document.querySelectorAll("[data-modal]").forEach(btn => {
+            btn.addEventListener("click", () => openGallery(btn.dataset.modal));
+        });
+
+        closeBtn.addEventListener("click", closeGallery);
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) closeGallery();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (!modal.classList.contains("open")) return;
+            if (e.key === "Escape") closeGallery();
+            if (e.key === "ArrowRight" && activeGallery && activeGallery.items.length > 1) {
+                renderSlide((activeIdx + 1) % activeGallery.items.length);
+            }
+            if (e.key === "ArrowLeft" && activeGallery && activeGallery.items.length > 1) {
+                renderSlide((activeIdx - 1 + activeGallery.items.length) % activeGallery.items.length);
+            }
+        });
+    })();
+
+    /* ======================================================================
+       4. Active Navigation Section Highlighting
+       ====================================================================== */
+    (function () {
+        const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+        const sections = navLinks
+            .map(a => document.querySelector(a.getAttribute("href")))
+            .filter(Boolean);
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-fadeIn');
+                    const id = "#" + entry.target.id;
+                    navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
                 }
             });
-        }, observerOptions);
-        
-        document.querySelectorAll('.glass-card, .project-card').forEach(card => {
-            observer.observe(card);
-            card.classList.add('opacity-0', 'transition-opacity', 'duration-500');
-        });
-        
-        // Add fade-in class when element is in viewport
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                document.querySelectorAll('.glass-card, .project-card').forEach(card => {
-                    if (card.getBoundingClientRect().top < window.innerHeight) {
-                        card.classList.add('opacity-100');
-                    }
-                });
-            }, 100);
-        });
-        
-        window.addEventListener('scroll', () => {
-            document.querySelectorAll('.glass-card, .project-card').forEach(card => {
-                if (card.getBoundingClientRect().top < window.innerHeight * 0.8) {
-                    card.classList.add('opacity-100');
-                }
-            });
-        });
+        }, { rootMargin: "-25% 0px -65% 0px" });
 
-        document.querySelectorAll('.skill-pill.group').forEach(pill => {
-            const fill = pill.querySelector('[data-fill]');
-            const percent = parseFloat(pill.style.getPropertyValue('--fill')) || 0.8;
-            fill.style.background = `linear-gradient(90deg, #3b82f6 0%, #22c55e 100%)`;
-            pill.addEventListener('mouseenter', () => {
-                fill.style.width = (percent * 100) + '%';
-            });
-            pill.addEventListener('mouseleave', () => {
-                fill.style.width = '0%';
-            });
-        });
-
-        // Theme toggle functionality
-        document.addEventListener('DOMContentLoaded', () => {
-            const themeToggle = document.getElementById('theme-toggle');
-            const body = document.body;
-            
-            // Check for saved theme preference or default to light
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                body.classList.add('dark');
-                themeToggle.checked = true;
-            }
-            
-            themeToggle.addEventListener('change', () => {
-                body.classList.toggle('dark');
-                const isDark = body.classList.contains('dark');
-                localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            });
-        });
-
-        // Typewriter effect for Pure HTML button
-        const pureBtn = document.getElementById('pure-btn');
-        const btnText = pureBtn.querySelector('.btn-text');
-        const originalText = "Retro view";
-        let typeInterval;
-        let isAnimating = false;
-
-        pureBtn.addEventListener('mouseenter', () => {
-            if (isAnimating) return;
-            isAnimating = true;
-            btnText.textContent = '';
-            
-            let i = 0;
-            clearInterval(typeInterval);
-            
-            typeInterval = setInterval(() => {
-                btnText.textContent += originalText.charAt(i);
-                i++;
-                
-                if (i > originalText.length) {
-                    clearInterval(typeInterval);
-                    isAnimating = false;
-                }
-            }, 50);
-        });
+        sections.forEach(sec => observer.observe(sec));
+    })();
     </script>
-
-    <!-- Theme Toggle Slider -->
-    <div class="theme-toggle-wrapper">
-        <input type="checkbox" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light theme">
-        <label for="theme-toggle" class="theme-toggle-label">
-            <i class="fas fa-sun icon"></i>
-            <i class="fas fa-moon icon"></i>
-            <span class="slider-ball"></span>
-        </label>
-    </div>
 </body>
 </html>

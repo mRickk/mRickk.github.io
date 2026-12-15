@@ -3,170 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riccardo Mazzi | Portfolio</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Riccardo Mazzi | Retro View</title>
     <style>
         body {
             font-family: monospace;
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
             padding: 20px;
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(248, 244, 236, 0.94);
             background-image: url("./pixel_map.png");
             background-blend-mode: lighten;
-            background-repeat: repeat;  
-            color: #111;
+            background-repeat: repeat;
+            color: #1d1610;
+            line-height: 1.5;
         }
         section {
-            border: 1px solid #111;
-            padding: 15px;
+            border: 1px solid #3d2c1e;
+            padding: 18px;
             margin-bottom: 20px;
-            background-color: #fff;
+            background-color: #fffdf8;
         }
         h1, h2, h3, h4 {
             margin-top: 0;
         }
         .nav-button {
             display: inline-block;
-            border: 1px solid #111;
+            border: 1px solid #3d2c1e;
             padding: 5px 10px;
             text-decoration: none;
-            color: #111;
-            background-color: #eee;
+            color: #1d1610;
+            background-color: #f2e8d8;
             margin-top: 10px;
             font-family: monospace;
             cursor: pointer;
         }
         .nav-button:hover {
-            background-color: #ddd;
+            background-color: #e6d5bc;
         }
         hr {
-            border: 1px dashed #111;
-            margin: 20px 0;
+            border: 1px dashed #3d2c1e;
+            margin: 18px 0;
         }
         p, li {
-            font-family:'Times New Roman', Times, serif;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .meta {
+            font-family: monospace;
+            font-size: 0.88em;
+            color: #5b4a3a;
+        }
+        .project-box {
+            border: 1px dashed #3d2c1e;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        a {
+            color: #a54310;
         }
     </style>
 </head>
 <body>
     <header style="text-align: center; margin-bottom: 30px;">
-        <img src="avatar.JPG" alt="Riccardo Mazzi" width="160" height="auto" style="border: 1px solid #111;">
+        <img src="avatar.JPG" alt="Riccardo Mazzi hiking in the Dolomites" width="160" height="160" style="border: 1px solid #3d2c1e; object-fit: cover;">
         <h1>Riccardo Mazzi</h1>
-        <p>MSc CSE @ UniBo</p>
-        
+        <p class="meta">Computer Vision, ML &amp; Software Engineer &middot; MSc CSE (110/110 cum laude, University of Bologna)</p>
+        <p class="meta">Cesena, Italy &middot; EU/EEA &amp; Switzerland Work Auth &middot; Open to Relocation (Feb 2027)</p>
+
         <nav>
+            <a href="#about">About</a> |
             <a href="#experience">Experience</a> |
-            <a href="#projects">Projects</a> |
+            <a href="#education">Education</a> |
+            <a href="#research">Research</a> |
+            <a href="#hackathons">Hackathons</a> |
+            <a href="#engineering">Engineering</a> |
+            <a href="#skills">Skills</a> |
             <a href="#contact">Contact</a>
         </nav>
-        
+
         <br>
         <a href="index.html" class="nav-button">Modern view</a>
     </header>
 
     <main>
         <section id="about">
-            <h2>About Me</h2>
-            <p>Hey there! I'm Riccardo, a <strong>software engineer</strong> from Italy who is looking forward to work around Europe in cool tech hubs!</p>
-            <p>I'm currently attending <strong>Master's degree in Computer Science and Engineering</strong> at the University of Bologna, after graduating with a Bachelor's degree in the same field.</p>
-            <p>I'm always looking for new challenges to tackle, new stuff to learn, and new exciting things to do! I love going to the gym and hiking in the mountains :)</p>
+            <h2>About</h2>
+            <p>Computer Science &amp; Engineering MSc graduate from the <strong>University of Bologna</strong> (<strong>110/110 cum laude</strong> in both BSc and MSc), focused on <strong>Computer Vision, Machine Learning, and Software Engineering</strong>.</p>
+            <p>Recently completed my joint MSc thesis in Norway with <strong>Mobai AS</strong> and UNIBO BioLab on identity-driven deepfake detection (<code>D-DD</code>). Available for relocation across Europe starting February 2027. Outside of engineering, I spend time hiking in the Dolomites, skiing, and training at the gym.</p>
         </section>
 
         <section id="experience">
             <h2>Experience</h2>
-            
+
             <div style="margin-bottom: 20px;">
-                <h3>> Teaching Block Coding for Primary Schools</h3>
-                <p>I.C. Vallesavio, Cesena • February - May 2025</p>
+                <h3>&gt; Computer Vision &amp; ML Research Intern (MSc Thesis)</h3>
+                <p class="meta">Mobai AS, Gj&oslash;vik, Norway &bull; Mar &ndash; May 2026 (Erasmus+ Traineeship; continued as joint UNIBO&ndash;Mobai MSc thesis, defended Dec 2026)</p>
                 <ul>
-                    <li>Had a lot of fun and tried my best to transmit the passion for coding to the kids!</li>
+                    <li>Engineered <strong>D-DD (Differential Deepfake Detection)</strong>, a two-stage identity-driven PyTorch framework for reference-based face-swap detection.</li>
+                    <li>Built a 16-worker Linux/CUDA stack over <strong>5.77M facial images</strong> integrating ISO/IEC 29794-5 OFIQ (ONNX) pose filtering, 68-point Dlib circular masking, ArcFace metric learning, and SHA-256 cached InsightFace embeddings.</li>
+                    <li>Designed relational pair classifiers (<code>OuterFaceCLF_proj2</code>) with detached dual contrastive projectors, cutting combined EER across <strong>142,149 held-out pairs</strong> from 11.60% (OuterFace) and 23.38% (whole-face ArcFace) to <strong>1.81%</strong> (<strong>0.9980 ROC AUC</strong>, 0.24% Celeb-DF-v2, 2.40% FF++ swaps; vs. 42.19% best spatial baseline on 112&times;112 crops), with a 0.84 pp max demographic gap on BUPT-Globalface.</li>
+                    <li>Profiled the incremental GPU forward pass (0.17 GFLOPs, 99.1&times; fewer MACs than XceptionNet) at <strong>0.027 ms/pair</strong> in batched FP16/AMP (<strong>28.8&times; faster</strong> than batched XceptionNet; 3.54 ms single-pair incl. CPU masking on RTX 5070), backed by an 18-module pytest suite and W&amp;B tracking.</li>
                 </ul>
             </div>
-            
-            <div style="margin-bottom: 20px;">
-                <h3>> Full Stack Engineer</h3>
-                <p>IN.TRA.M s.r.o, Prague • Sep - Dec 2023 (ERASMUS+ traineeship)</p>
-                <ul>
-                    <li>Developed front-end applications using HTML, CSS, JavaScript, Bootstrap, and WordPress</li>
-                    <li>Built back-end systems with PHP, MySQL, phpMyAdmin, and Apache</li>
-                </ul>
-            </div>
-            
-            <hr>
-            
-            <h2>Education</h2>
-            <div style="margin-bottom: 20px;">
-                <h3>> Master of Computer Science and Engineering</h3>
-                <p>University of Bologna • Sep 2024 - Present</p>
-            </div>
+
             <div>
-                <h3>> Bachelor of Computer Science and Engineering</h3>
-                <p>University of Bologna • Sep 2021 - Nov 2024</p>
-                <p><strong>Graduated with top honors</strong> (110/110 cum laude)</p>
+                <h3>&gt; Full-Stack Web Developer Intern</h3>
+                <p class="meta">IN.TRA.M s.r.o., Prague, Czechia &bull; Sep &ndash; Dec 2023 (Erasmus+ Internship)</p>
+                <ul>
+                    <li>Assisted the lead developer at a small IT consultancy in building and maintaining client websites and back-office pages using JavaScript, PHP, MySQL, HTML/CSS, WordPress, and Apache.</li>
+                </ul>
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Projects</h2>
-            
-            <div style="border: 1px dashed black; padding: 10px; margin-bottom: 15px;">
-                <h3><a href="https://www.linkedin.com/posts/telmolinacisoro_a-couple-of-weeks-ago-i-had-the-opportunity-ugcPost-7320477117924761600-KJ3X?utm_source=share&utm_medium=member_desktop&rcm=ACoAAELHM_EBuM1CSIbbQAImXRTWd2u4qPokDcM" target="_blank">SwissHacks 2025</a></h3>
-                <p>Web application that converts natural language prompts into interactive charts using real startup data from Startup Ticker.</p>
-                <p><small>[Text-to-SQL] [Interactive Web App]</small></p>
+        <section id="education">
+            <h2>Education</h2>
+            <div style="margin-bottom: 18px;">
+                <h3>&gt; MSc in Computer Science and Engineering</h3>
+                <p class="meta">University of Bologna, Cesena, Italy &bull; Oct 2024 &ndash; Dec 2026</p>
+                <ul>
+                    <li><strong>110/110 cum laude</strong> (Weighted GPA: <strong>29.73/30</strong>, 120 ECTS) &middot; <strong>Thesis:</strong> <em>D-DD: Differential Deepfake Detection</em> (UNIBO BioLab &amp; Mobai AS, Norway)</li>
+                    <li><strong>Coursework:</strong> Computer Vision &amp; Pattern Recognition, Machine Learning, Data Mining, Operational Analytics, Intelligent Systems Engineering, Distributed Systems, Scala &amp; Concurrent Programming, Compilers &amp; Formal Languages, Web Applications &amp; Services, Big Data</li>
+                </ul>
             </div>
-            
-            <div style="border: 1px dashed black; padding: 10px; margin-bottom: 15px;">
-                <h3><a href="https://www.linkedin.com/posts/b32-i5sw4zlsmfwcas3fnzxwe2jb_ehh25-activity-7305191346925924352-JlEe?utm_source=share&utm_medium=member_desktop&rcm=ACoAAELHM_EBuM1CSIbbQAImXRTWd2u4qPokDcM" target="_blank">DeepMedScan</a></h3>
-                <p>Web application for real-time data capture from medical devices using Raspberry Pi and computer vision models.</p>
-                <p><small>[Computer Vision] [Raspberry Pi] [Healthcare]</small></p>
+            <div>
+                <h3>&gt; BSc in Computer Science and Engineering</h3>
+                <p class="meta">University of Bologna, Cesena, Italy &bull; Sep 2021 &ndash; Nov 2024</p>
+                <ul>
+                    <li><strong>110/110 cum laude</strong> (Weighted GPA: <strong>29.31/30</strong>, 180 ECTS) &middot; <strong>Thesis:</strong> <a href="https://amslaurea.unibo.it/id/eprint/33743/" target="_blank" rel="noopener noreferrer"><em>GenIrCxr: Generative Information Retrieval of Chest X-Rays</em></a> (UniboNLP)</li>
+                </ul>
             </div>
-            
-            <div style="border: 1px dashed black; padding: 10px; margin-bottom: 15px;">
-                <h3><a href="https://amslaurea.unibo.it/id/eprint/33743/" target="_blank">GenIrCxr</a></h3>
-                <p>Bachelor's thesis: Generative AI model for Information Retrieval in the chest X-rays medical domain.</p>
-                <p><small>[Generative AI] [Information Retrieval] [Research]</small></p>
-            </div>
-            
-            <div style="border: 1px dashed black; padding: 10px; margin-bottom: 15px;">
-                <h3><a href="https://www.linkedin.com/posts/b32-i5sw4zlsmfwcas3fnzxwe2jb_greenhack-activity-7201500749757874176-h3RU?utm_source=share&utm_medium=member_desktop&rcm=ACoAAELHM_EBuM1CSIbbQAImXRTWd2u4qPokDcM" target="_blank">GreenHack 2024</a></h3>
-                <p>Tesco shopping app boosting sustainable products to encourage eco-friendly shopping habits.</p>
-                <p><small>[Sustainability] [Mobile App]</small></p>
+        </section>
+
+        <section id="research">
+            <h2>Research Theses</h2>
+
+            <div class="project-box">
+                <h3>D-DD &mdash; Differential Deepfake Detection (MSc Thesis, 2026)</h3>
+                <p>Two-stage identity-driven PyTorch framework for reference-based face-swap detection (UNIBO BioLab &amp; Mobai AS). Cuts combined EER on 142,149 held-out pairs to <strong>1.81%</strong> (<strong>0.9980 ROC AUC</strong>) with <strong>0.027 ms/pair</strong> batched FP16 incremental GPU inference.</p>
+                <p class="meta">[PyTorch] [ONNX Runtime] [ArcFace] [Dlib/OFIQ] &mdash; Private codebase (Mobai NDA); UNIBO AMS Laurea archive pending</p>
             </div>
 
-            <h3>Other projects</h3>
+            <div class="project-box">
+                <h3><a href="https://amslaurea.unibo.it/id/eprint/33743/" target="_blank" rel="noopener noreferrer">GenIrCxr &mdash; Generative IR of Chest X-Rays (BSc Thesis, 2024)</a></h3>
+                <p>First Generative IR pipeline over 227,827 MIMIC-CXR-JPG radiology reports using PubMedBERT semantic doc IDs and a custom 16-layer Llama-2 LLM (BF16) with constrained beam search on Docker/SLURM HPC: <strong>91.96% Recall@100</strong>, <strong>58.25% Recall@10</strong>, <strong>0.2874 MRR@100</strong>.</p>
+                <p class="meta">[PyTorch] [Llama-2] [PubMedBERT] [Docker/SLURM]</p>
+            </div>
+        </section>
+
+        <section id="hackathons">
+            <h2>Hackathons</h2>
+
+            <div class="project-box">
+                <h3>Talk to Your Data &mdash; SwissHacks 2025 (48h, Zurich &middot; Apr 2025)</h3>
+                <p>Full-stack NL-to-SQL analytics platform ingesting 5,210 Swiss startups and 3,902 funding deals into SQLite via SQLAlchemy, orchestrating XiYanSQL and LlamaIndex behind FastAPI for interactive React + Chart.js dashboards and PDF reports.</p>
+                <p class="meta">
+                    <a href="https://www.linkedin.com/posts/telmolinacisoro_a-couple-of-weeks-ago-i-had-the-opportunity-ugcPost-7320477117924761600-KJ3X" target="_blank" rel="noopener noreferrer">LinkedIn Post</a> |
+                    <a href="https://github.com/mRickk/innosuisse-startupticker-gingershots" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+                </p>
+            </div>
+
+            <div class="project-box">
+                <h3>DeepMedScan &mdash; European Healthcare Hackathon 2025 (48h, Prague &middot; Mar 2025)</h3>
+                <p>Raspberry Pi edge-to-web monitoring pipeline capturing 8 live clinical channels from legacy ICU/ECMO displays via OpenCV 4-point perspective dewarping, CLAHE, CLIP (ViT-B/32), and EasyOCR into a Django REST + PostgreSQL alerting dashboard.</p>
+                <p class="meta">
+                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7305191346925924352/" target="_blank" rel="noopener noreferrer">LinkedIn Post</a>
+                </p>
+            </div>
+
+            <div class="project-box">
+                <h3>TescoVita &mdash; GreenHack 2024 (24h, Prague &middot; May 2024)</h3>
+                <p>Mobile grocery companion built with React Native / Expo and a Python backend + product scraper to surface eco-friendlier Tesco alternatives and encourage sustainable shopping habits.</p>
+                <p class="meta">
+                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7201500749757874176/" target="_blank" rel="noopener noreferrer">LinkedIn Post</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="engineering">
+            <h2>Engineering Projects</h2>
+
+            <div class="project-box">
+                <h3><a href="https://github.com/NicolasAmadori/OnTrack" target="_blank" rel="noopener noreferrer">OnTrack &mdash; Distributed Real-Time Train Booking Platform (2026)</a></h3>
+                <p>Containerized MEVN platform (Docker Compose: Vue 3, Node.js/Express, MongoDB, Redis) with atomic Redis Lua seat-locking scripts, Keyspace Expiration listeners broadcasting live unlocks over Socket.IO, and JWT (jose) + Argon2 authentication.</p>
+                <p class="meta">[Redis Lua] [Socket.IO] [Node.js] [Vue 3] [Docker]</p>
+            </div>
+
+            <div class="project-box">
+                <h3>Distributed Match Analytics Engine &mdash; Apache Spark &amp; AWS EMR (2026)</h3>
+                <p>Apache Spark 3.5 (Scala, Gradle) RDD pipelines deployed on a 5-node AWS EMR cluster (m4.xlarge) over 9.87 GB / 37.9M matches, cutting runtime by <strong>34.8%</strong> (108.7s &rarr; 70.9s, 1.53&times; speedup) via shuffle/partition tuning.</p>
+                <p class="meta">[Apache Spark 3.5] [Scala] [AWS EMR] [Gradle]</p>
+            </div>
+
+            <div class="project-box">
+                <h3><a href="https://github.com/nicolo-mn/PPS-24-FireSim" target="_blank" rel="noopener noreferrer">FireSim &mdash; Concurrent 2D Wildfire Simulator (2025)</a></h3>
+                <p>Functional/OOP wildfire propagation and multi-agent firefighting simulator in Scala (MVC, procedural terrain, probabilistic spread) built with TDD across 17 ScalaTest suites, Scalafix, and GitHub Actions CI.</p>
+                <p class="meta">[Scala] [ScalaTest] [TDD] [GitHub Actions]</p>
+            </div>
+
+            <div class="project-box">
+                <h3><a href="https://github.com/NicolasAmadori/Debate2Rescue" target="_blank" rel="noopener noreferrer">Debate2Rescue &mdash; Multi-Agent Emergency Coordination (2026)</a></h3>
+                <p>BDI multi-agent rescue simulation in Java 21, Jason (AgentSpeak), 2P-Kt / Arg2P-JVM, and Prolog resolving resource conflicts via formal argumentation (grounded semantics).</p>
+                <p class="meta">[Java 21] [Jason] [Prolog] [Gradle]</p>
+            </div>
+
+            <h3>Earlier BSc Projects</h3>
             <ul>
-                <li><strong><a href="https://github.com/mRickk/DailyMacros" target="_blank">DailyMacros</a></strong> - a calories tracker app using Android Studio</li>
-                <li><strong><a href="https://github.com/mRickk/revly" target="_blank">Revly</a></strong> - a web app for a social network about reviews, focusing on accessibility</li>
-                <li><strong><a href="https://github.com/mRickk/ElaboratoDBErasmusTraineeship" target="_blank">ERASMUS+ Call Platform</a></strong> - Platform developed in C#, focusing on the SQL database design</li>
-                <li><strong><a href="https://github.com/NicolasAmadori/OOP22-flower-force" target="_blank">Flower Force</a></strong> - a videogame in Java and C# for the OOP course</li>
+                <li><strong><a href="https://github.com/mRickk/DailyMacros" target="_blank" rel="noopener noreferrer">DailyMacros</a></strong> &mdash; Native Android calorie &amp; macro tracker (Kotlin)</li>
+                <li><strong><a href="https://github.com/mRickk/revly" target="_blank" rel="noopener noreferrer">Revly</a></strong> &mdash; Social review web app focused on WCAG accessibility</li>
+                <li><strong><a href="https://github.com/mRickk/ElaboratoDBErasmusTraineeship" target="_blank" rel="noopener noreferrer">ERASMUS+ Call Platform</a></strong> &mdash; Desktop platform and relational DB design (C#, MySQL)</li>
+                <li><strong><a href="https://github.com/NicolasAmadori/OOP22-flower-force" target="_blank" rel="noopener noreferrer">Flower Force</a></strong> &mdash; Tower-defense game in Java &amp; C#</li>
             </ul>
         </section>
 
-        <section>
+        <section id="skills">
             <h2>Technical Skills</h2>
-            <p>
-                [C/C#] [Java] [Python] [SQL/NoSQL] [HTML/CSS/JS] [PHP] [PyTorch] [OpenCV] [Git] [Kotlin] [Scala] [Gradle]
-            </p>
+            <ul>
+                <li><strong>Computer Vision &amp; DL:</strong> PyTorch, torchvision, OpenCV, ONNX Runtime (CUDA), FP16/AMP Inference, InsightFace, Dlib, CLIP (ViT), EasyOCR, ArcFace &amp; Metric Learning, Biometric Evaluation (EER, ROC AUC, FAR/FRR)</li>
+                <li><strong>ML, LLMs &amp; Data:</strong> Hugging Face Transformers, LLMs (Llama-2, XiYanSQL, LlamaIndex), Constrained Decoding, Scikit-Learn, Optuna, NumPy, Pandas, Weights &amp; Biases (W&amp;B)</li>
+                <li><strong>Languages:</strong> Python (primary), Scala, Java (21), JavaScript, SQL, Bash / Shell (familiar with C, C#, Kotlin)</li>
+                <li><strong>Systems, Backend &amp; Infra:</strong> Docker &amp; Docker Compose, Redis (Lua Locking &amp; Pub/Sub), Apache Spark 3.5, AWS EMR, FastAPI, Django REST, Node.js / Express, Vue.js, React, PostgreSQL, MongoDB, MySQL, Linux (Ubuntu), CUDA, SLURM (HPC), pytest, ScalaTest, Gradle, Git &amp; GitHub Actions CI</li>
+            </ul>
         </section>
 
         <section id="contact">
-            <h2>Get In Touch</h2>
-            <p>I'm always open to discussing new projects, creative ideas or exciting opportunities!</p>
+            <h2>Contact</h2>
+            <p>Open to full-time Computer Vision, ML, and Software Engineering roles across Europe starting February 2027.</p>
+            <p><strong>Languages:</strong> Italian (Native) &middot; English (Full Professional Proficiency &mdash; MSc &amp; BSc theses and Norway research internship completed in English; Cambridge FCE Grade B).</p>
             <ul>
-                <li>Email: <a href="mailto:riccardo.mazzi@studio.unibo.it">riccardo.mazzi@studio.unibo.it</a></li>
-                <li>Location: Cesena, Italy</li>
-                <li>LinkedIn: <a href="https://www.linkedin.com/in/b32-i5sw4zlsmfwcas3fnzxwe2jb/">in/b32-I5SW4ZLSMFWCAS3FNZXWE2JB/</a></li>
+                <li>Email: <a href="mailto:mriccardo002@gmail.com">mriccardo002@gmail.com</a></li>
+                <li>LinkedIn: <a href="https://www.linkedin.com/in/mRickk" target="_blank" rel="noopener noreferrer">linkedin.com/in/mRickk</a></li>
+                <li>GitHub: <a href="https://github.com/mRickk" target="_blank" rel="noopener noreferrer">github.com/mRickk</a></li>
+                <li>Location: Cesena, Italy (Open to Relocation &mdash; EU/EEA &amp; Switzerland)</li>
             </ul>
         </section>
     </main>
 
-    <footer style="text-align: center; margin-top: 40px; border-top: 1px solid #111; padding-top: 20px;">
-        <p>
-            <a href="https://github.com/mRickk">GitHub</a> | 
-            <a href="https://www.linkedin.com/in/b32-i5sw4zlsmfwcas3fnzxwe2jb/">LinkedIn</a> | 
-            <a href="https://www.instagram.com/riccardo.mazzi/">Instagram</a>
+    <footer style="text-align: center; margin-top: 40px; border-top: 1px solid #3d2c1e; padding-top: 18px;">
+        <p class="meta">
+            <a href="https://github.com/mRickk" target="_blank" rel="noopener noreferrer">GitHub</a> |
+            <a href="https://www.linkedin.com/in/mRickk" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+            <a href="mailto:mriccardo002@gmail.com">Email</a>
         </p>
-        <p>© 2025 Riccardo Mazzi. All rights reserved.</p>
+        <p class="meta">&copy; 2026 Riccardo Mazzi.</p>
     </footer>
 </body>
 </html>

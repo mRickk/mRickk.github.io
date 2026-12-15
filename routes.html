@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpine Routes 3D | Riccardo Mazzi</title>
+    <meta name="description" content="Interactive 3D topographic map of Riccardo Mazzi's multi-day alpine trekking routes across the Italian Alps (Tre Cime di Lavaredo, Valsesia, Carnic Alps) with elevation profiles, ascent/descent stats, and backcountry waypoints.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6F1E7' stroke='%23B84B12' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23241C16'%3ERM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+    <style>
+        :root {
+            --bg: #F6F1E7;
+            --bg-elevated: #FFFDF8;
+            --bg-subtle: #EDE4D3;
+            --bg-glass: rgba(255, 253, 248, 0.92);
+            --ink: #241C16;
+            --ink-muted: #56483C;
+            --ink-soft: #6B5B4D;
+            --accent: #B84B12;
+            --accent-hover: #963B0C;
+            --on-accent: #FFFDF8;
+            --accent-soft: rgba(184, 75, 18, 0.12);
+            --amber: #C98916;
+            --amber-soft: rgba(201, 137, 22, 0.16);
+            --bark: #5B3E2A;
+            --pine: #2F563D;
+            --descent: #3C6E71;
+            --water: #1565C0;
+            --on-water: #FFFDF8;
+            --spring: #00A8E8;
+            --water-soft: rgba(21, 101, 192, 0.14);
+            --border: rgba(91, 62, 42, 0.18);
+            --border-strong: rgba(91, 62, 42, 0.34);
+            --shadow: 0 8px 26px rgba(32, 21, 12, 0.15);
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        body.dark {
+            --bg: #16120F;
+            --bg-elevated: #211B16;
+            --bg-subtle: #2A221B;
+            --bg-glass: rgba(33, 27, 22, 0.92);
+            --ink: #F3EBE0;
+            --ink-muted: #CBBBA8;
+            --ink-soft: #B2A18E;
+            --accent: #E87D38;
+            --accent-hover: #F59654;
+            --on-accent: #18110C;
+            --accent-soft: rgba(232, 125, 56, 0.18);
+            --amber: #E8B13A;
+            --amber-soft: rgba(232, 177, 58, 0.18);
+            --bark: #C79A73;
+            --pine: #7CB88E;
+            --descent: #72B7BC;
+            --water: #52B0F2;
+            --on-water: #0D1821;
+            --spring: #4FD1F8;
+            --water-soft: rgba(82, 176, 242, 0.18);
+            --border: rgba(220, 182, 140, 0.16);
+            --border-strong: rgba(220, 182, 140, 0.32);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            overflow: hidden;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+
+        button:focus-visible, a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ---------- Top Bar ---------- */
+        .topbar {
+            height: 58px;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 30;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-width: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.78rem;
+            border-radius: 7px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+
+        .back-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .page-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .page-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.76rem;
+            border-radius: 7px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.77rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .ctrl-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .ctrl-btn.active {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: var(--on-accent);
+            font-weight: 700;
+        }
+
+        /* ---------- Main Workspace ---------- */
+        .workspace {
+            display: grid;
+            grid-template-columns: 416px minmax(0, 1fr);
+            height: calc(100vh - 58px);
+            position: relative;
+        }
+
+        /* ---------- Airy, Legible Left Sidebar ---------- */
+        .sidebar {
+            background: var(--bg-elevated);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 20;
+        }
+
+        .sidebar-top {
+            padding: 0.9rem 1.2rem 0.85rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-elevated);
+        }
+
+        .routes-intro {
+            font-size: 0.77rem;
+            line-height: 1.44;
+            color: var(--ink-muted);
+            margin: 0 0 0.75rem;
+            padding: 0.5rem 0.72rem;
+            border-radius: 8px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        .routes-intro i {
+            color: var(--accent);
+            margin-right: 0.35rem;
+        }
+
+        .route-switcher {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .route-tab {
+            padding: 0.55rem 0.45rem;
+            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink-muted);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            line-height: 1.25;
+        }
+
+        .route-tab small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 500;
+            opacity: 0.85;
+            margin-top: 0.18rem;
+        }
+
+        .route-tab:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+
+        .route-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
+        }
+
+        .route-header-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+        }
+
+        .route-region {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .route-title {
+            font-family: var(--font-display);
+            font-size: 1.38rem;
+            margin: 0.22rem 0 0.45rem;
+            line-height: 1.2;
+        }
+
+        .route-summary {
+            font-size: 0.88rem;
+            color: var(--ink-muted);
+            margin: 0 0 0.9rem;
+            line-height: 1.52;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .stat-box {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 0.5rem 0.68rem;
+        }
+
+        .stat-val {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-up { color: var(--accent); }
+        .stat-down { color: var(--descent); }
+
+        .stat-lbl {
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 0.14rem;
+            display: block;
+        }
+
+        .route-file-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Clean Segmented Switcher for Legs vs Waypoints */
+        .side-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.35rem;
+            padding: 0.75rem 1.2rem 0.65rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .side-tab-btn {
+            padding: 0.5rem 0.65rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-muted);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .side-tab-btn:hover {
+            color: var(--ink);
+            background: var(--bg-elevated);
+        }
+
+        .side-tab-btn.active {
+            background: var(--bg-elevated);
+            color: var(--accent);
+            border-color: var(--border-strong);
+            box-shadow: 0 2px 6px rgba(32, 21, 12, 0.06);
+        }
+
+        .sidebar-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.9rem 1.2rem 1.4rem;
+        }
+
+        .leg-list, .stop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .leg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.55rem;
+            width: 100%;
+            padding: 0.62rem 0.78rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.16s ease;
+        }
+
+        .leg-btn:hover { border-color: var(--accent); }
+
+        .leg-btn.active {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            font-weight: 600;
+        }
+
+        .leg-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+            font-weight: 600;
+        }
+
+        .leg-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+        }
+
+        .leg-metrics {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.62rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-muted);
+            white-space: nowrap;
+        }
+
+        .leg-ascent { color: var(--accent); font-weight: 600; }
+        .leg-descent { color: var(--descent); font-weight: 600; }
+
+        .stop-subhead {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            margin: 0.15rem 0 0.45rem;
+        }
+
+        .stop-subhead.spaced { margin-top: 1.05rem; }
+
+        .photo-stop-card {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            width: 100%;
+            padding: 0.52rem 0.68rem;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--pin-color, #6C757D);
+            background: var(--bg);
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .photo-stop-card:hover {
+            border-color: var(--pin-color, var(--accent));
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .photo-stop-cat-chip {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--pin-color, #6C757D);
+            color: #FFFDF8;
+            font-size: 0.7rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+        }
+
+        .photo-stop-thumb {
+            width: 48px;
+            height: 48px;
+            border-radius: 7px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .stop-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            width: 100%;
+            padding: 0.6rem 0.78rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 0.86rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.16s ease;
+        }
+
+        .stop-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .stop-icon {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.74rem;
+            flex-shrink: 0;
+            color: #FFFDF8;
+        }
+
+        .stop-icon.shelter { background: #B84B12; }
+        .stop-icon.supply { background: #B87B10; }
+        .stop-icon.parking { background: #4C5D6C; }
+        .stop-icon.poi { background: #2F563D; }
+
+        .stop-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        .stop-name {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+        }
+
+        .stop-ele {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .water-legend {
+            margin-top: 0.9rem;
+            padding: 0.62rem 0.8rem;
+            border-radius: 8px;
+            border: 1px dashed var(--border-strong);
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            color: var(--ink-soft);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .legend-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.3rem;
+        }
+
+        .trail-disclaimer {
+            margin-top: 1.05rem;
+            padding: 0.72rem 0.85rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            font-size: 0.74rem;
+            line-height: 1.5;
+            color: var(--ink-soft);
+        }
+
+        .trail-disclaimer strong {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        /* ---------- Map & Grouped Control Clusters ---------- */
+        .map-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            height: 100%;
+        }
+
+        #map {
+            flex: 1;
+            width: 100%;
+            min-height: 0;
+        }
+
+        .map-controls-bar {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 15;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.65rem;
+            max-width: calc(100% - 28px);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 4px;
+            gap: 3px;
+            box-shadow: var(--shadow);
+        }
+
+        .ctrl-group-label {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            padding: 0 0.45rem 0 0.5rem;
+            user-select: none;
+        }
+
+        .seg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.36rem 0.68rem;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+
+        .seg-btn:hover {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+
+        .seg-btn.active {
+            background: var(--accent);
+            color: var(--on-accent);
+            font-weight: 700;
+        }
+
+        .seg-btn.water-toggle:hover {
+            background: var(--water-soft);
+            color: var(--water);
+        }
+
+        .seg-btn.water-toggle.active {
+            background: var(--water);
+            color: var(--on-water);
+            font-weight: 700;
+        }
+
+        /* ---------- Docked Interactive Elevation Profile ---------- */
+        .elev-panel {
+            height: 158px;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border);
+            padding: 0.6rem 1.15rem 0.55rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 18;
+        }
+
+        .elev-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            margin-bottom: 0.3rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-soft);
+        }
+
+        .elev-readout {
+            color: var(--ink);
+            font-weight: 600;
+            display: inline-flex;
+            gap: 0.85rem;
+        }
+
+        .elev-chart-wrap {
+            flex: 1;
+            position: relative;
+            min-height: 0;
+        }
+
+        #elev-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+        }
+
+        /* ---------- MapLibre Popup ---------- */
+        .maplibregl-popup-content {
+            background: var(--bg-elevated) !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px !important;
+            padding: 0.8rem 0.95rem !important;
+            box-shadow: var(--shadow) !important;
+            font-family: var(--font-sans) !important;
+            max-width: 280px;
+        }
+
+        .maplibregl-popup-tip {
+            border-top-color: var(--bg-elevated) !important;
+        }
+
+        .popup-cat {
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--accent);
+        }
+
+        .popup-cat.water { color: var(--water); }
+        .popup-cat.spring { color: var(--spring); }
+
+        .popup-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            margin: 0.2rem 0 0.22rem;
+        }
+
+        .popup-meta {
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- In-Map Floating Photo Preview Cards & Dynamic Clusters ---------- */
+        .maplibregl-marker.pmc-marker-wrap {
+            z-index: 12;
+            cursor: pointer;
+        }
+        .maplibregl-marker.pmc-marker-wrap:hover {
+            z-index: 95 !important;
+        }
+        .maplibregl-marker.pmc-expanded-wrap {
+            z-index: 240 !important;
+        }
+
+        .pmc-root {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding-bottom: 4px;
+            transform-origin: center bottom;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+            user-select: none;
+        }
+
+        .pmc-root:hover {
+            transform: translateY(-4px) scale(1.24);
+        }
+
+        .pmc-stack-a, .pmc-stack-b {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 108px;
+            height: 82px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--border-strong);
+            box-shadow: 0 4px 12px rgba(18, 13, 9, 0.3);
+            pointer-events: none;
+            transition: transform 0.24s ease;
+        }
+
+        .pmc-stack-a { transform: rotate(-5deg) translate(-4px, -2px); z-index: 1; }
+        .pmc-stack-b { transform: rotate(4.5deg) translate(4px, -1px); z-index: 2; }
+        .pmc-root:hover .pmc-stack-a { transform: rotate(-7.5deg) translate(-7px, -3px); }
+        .pmc-root:hover .pmc-stack-b { transform: rotate(7deg) translate(7px, -2px); }
+
+        .pmc-card {
+            position: relative;
+            z-index: 3;
+            width: 108px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            border: 2.2px solid var(--pin-color, #6C757D);
+            box-shadow: 0 8px 20px rgba(18, 13, 9, 0.38);
+            overflow: hidden;
+        }
+
+        .pmc-media {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            background: #1c1612;
+            overflow: hidden;
+        }
+
+        .pmc-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.28s ease;
+        }
+
+        .pmc-media img.fading { opacity: 0.25; }
+
+        .pmc-cat-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 1.8px solid #FFFDF8;
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .pmc-count {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(18, 13, 9, 0.78);
+            border: 1px solid rgba(255, 253, 248, 0.35);
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            backdrop-filter: blur(4px);
+        }
+
+        .pmc-title {
+            padding: 4px 6px 5px;
+            font-size: 0.69rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            background: var(--bg-elevated);
+        }
+
+        .pmc-tip {
+            position: relative;
+            z-index: 4;
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 8px solid var(--pin-color, #6C757D);
+            margin-top: -1px;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+        }
+
+        .pmc-anchor-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 2px solid #FFFDF8;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+            margin-top: 2px;
+        }
+
+        /* ---------- In-Map Expanded Photo Story Card (No Separate Modal Page) ---------- */
+        @keyframes pmcPopIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.92); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .pmc-expanded {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: center bottom;
+            animation: pmcPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: default;
+        }
+
+        .pmc-exp-card {
+            width: min(334px, calc(100vw - 32px));
+            background: var(--bg-elevated);
+            border: 2.5px solid var(--pin-color, #6C757D);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 18px 46px rgba(18, 13, 9, 0.5);
+            color: var(--ink);
+        }
+
+        .pmc-exp-media {
+            position: relative;
+            width: 100%;
+            background: #17120E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+            max-height: 205px;
+            overflow: hidden;
+        }
+
+        .pmc-exp-media img {
+            display: block;
+            width: 100%;
+            max-height: 205px;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+
+        .pmc-exp-zoom-hint {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 253, 248, 0.36);
+            background: rgba(18, 13, 9, 0.68);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+            font-size: 0.72rem;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .pmc-exp-zoom-hint:hover {
+            background: var(--pin-color, var(--accent));
+            transform: scale(1.06);
+        }
+
+        .pmc-exp-head-plain {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.62rem 0.82rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pmc-exp-head-plain .pmc-exp-badge {
+            position: static;
+            box-shadow: none;
+            max-width: calc(100% - 40px);
+        }
+
+        .pmc-exp-head-plain .pmc-exp-close {
+            position: static;
+            border-color: var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--ink);
+        }
+
+        .pmc-exp-head-plain .pmc-exp-close:hover {
+            background: var(--pin-color, var(--accent));
+            color: #FFFDF8;
+        }
+
+        .pmc-media-empty {
+            width: 100%;
+            height: 46px;
+            background: var(--bg-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--pin-color, #6C757D);
+            font-size: 1.05rem;
+        }
+
+        .local-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.24rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .local-flag.pt {
+            background: #b3261e;
+            color: #FFFDF8;
+        }
+
+        .local-flag.ph {
+            background: #B84B12;
+            color: #FFFDF8;
+        }
+
+        .local-flag.dual {
+            background: #5C3D2E;
+            color: #FFFDF8;
+        }
+
+        .pmc-card.local-hidden-pt {
+            border-style: dashed;
+            border-color: #b3261e;
+        }
+
+        .pmc-card.local-hidden-ph {
+            border-style: dashed;
+        }
+
+        .pmc-local-bar {
+            background: #b3261e;
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.56rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 2px 4px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .pmc-local-bar.ph {
+            background: #9E4712;
+        }
+
+        .pmc-local-bar.dual {
+            background: #5C3D2E;
+        }
+
+        .pmc-dual-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 6px 8px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pmc-dual-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.28rem 0.45rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--ink-muted);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .pmc-dual-btn:hover {
+            border-color: var(--accent);
+            color: var(--ink);
+        }
+
+        .pmc-dual-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
+        }
+
+        .pmc-dual-btn.priv.active {
+            background: #5C3D2E;
+            border-color: #5C3D2E;
+            color: #FFFDF8;
+        }
+
+        .local-mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.36rem 0.72rem;
+            border-radius: 7px;
+            border: 1px dashed #b3261e;
+            background: rgba(179, 38, 30, 0.12);
+            color: #9c1c15;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        body.dark .local-mode-pill {
+            color: #ff9c94;
+            border-color: rgba(255, 156, 148, 0.55);
+            background: rgba(179, 38, 30, 0.24);
+        }
+
+        .pmc-exp-badge {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.36rem;
+            padding: 0.24rem 0.56rem;
+            border-radius: 999px;
+            background: var(--pin-color, #6C757D);
+            color: #FFFDF8;
+            border: 1.5px solid rgba(255, 253, 248, 0.78);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+            max-width: calc(100% - 56px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pmc-exp-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 253, 248, 0.38);
+            background: rgba(18, 13, 9, 0.72);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.78rem;
+            transition: background 0.15s ease;
+        }
+
+        .pmc-exp-close:hover { background: var(--pin-color, var(--accent)); }
+
+        .pmc-exp-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 253, 248, 0.35);
+            background: rgba(18, 13, 9, 0.65);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.15s ease;
+        }
+
+        .pmc-exp-nav-btn:hover { background: var(--pin-color, var(--accent)); }
+        .pmc-exp-nav-btn.prev { left: 8px; }
+        .pmc-exp-nav-btn.next { right: 8px; }
+
+        .pmc-exp-body {
+            padding: 0.78rem 0.92rem 0.85rem;
+        }
+
+        .pmc-exp-title {
+            font-family: var(--font-display);
+            font-size: 1.06rem;
+            font-weight: 700;
+            line-height: 1.24;
+            margin: 0 0 0.22rem;
+            color: var(--ink);
+        }
+
+        .pmc-exp-meta {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--ink-soft);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            align-items: center;
+        }
+
+        .pmc-exp-note {
+            margin: 0.5rem 0 0;
+            font-size: 0.84rem;
+            line-height: 1.48;
+            color: var(--ink-muted);
+            white-space: pre-line;
+        }
+
+        .pmc-exp-cluster-bar {
+            margin-top: 0.68rem;
+            padding-top: 0.58rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .pmc-exp-cluster-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.42rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--ink-soft);
+        }
+
+        .pmc-spread-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.48rem;
+            border-radius: 5px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pmc-spread-btn:hover {
+            border-color: var(--pin-color, var(--accent));
+            color: var(--accent);
+        }
+
+        .pmc-strip {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+        }
+
+        .pmc-strip-thumb {
+            width: 44px;
+            height: 33px;
+            border-radius: 5px;
+            object-fit: cover;
+            flex-shrink: 0;
+            cursor: pointer;
+            opacity: 0.6;
+            border: 2px solid transparent;
+            transition: all 0.14s ease;
+        }
+
+        .pmc-strip-thumb:hover { opacity: 0.9; }
+        .pmc-strip-thumb.active {
+            opacity: 1;
+            border-color: var(--thumb-color, var(--accent));
+            transform: scale(1.04);
+        }
+
+        .pmc-exp-tip {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 11px solid var(--pin-color, #6C757D);
+            margin-top: -1px;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+        }
+
+        .pmc-exp-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 2.5px solid #FFFDF8;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.5);
+            margin-top: 2px;
+        }
+
+        /* ---------- Full-Size Floating Photo Lightbox (Level 3 — tap/click expanded photo) ---------- */
+        .photo-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(18, 13, 9, 0.84);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .photo-modal.open { display: flex; }
+
+        .photo-dialog {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-top: 4px solid var(--pin-color, var(--accent));
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+            animation: pmcPopIn 0.18s ease;
+        }
+
+        .photo-dialog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.9rem 1.2rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .photo-dialog-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: var(--pin-color, #6C757D);
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .photo-dialog-head h3 {
+            font-family: var(--font-display);
+            font-size: 1.26rem;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .photo-dialog-meta {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-soft);
+            margin-top: 0.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .photo-dialog-body {
+            position: relative;
+            padding: 1rem 1.2rem 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+            background: var(--bg-subtle);
+        }
+
+        .photo-dialog-stage {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-dialog-body img {
+            max-width: 100%;
+            max-height: 64vh;
+            border-radius: 10px;
+            object-fit: contain;
+            box-shadow: var(--shadow);
+            background: #17120E;
+        }
+
+        .photo-dialog-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 253, 248, 0.38);
+            background: rgba(18, 13, 9, 0.72);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.15s ease;
+        }
+
+        .photo-dialog-nav:hover { background: var(--pin-color, var(--accent)); }
+        .photo-dialog-nav.prev { left: 8px; }
+        .photo-dialog-nav.next { right: 8px; }
+
+        .photo-dialog-note {
+            font-size: 0.95rem;
+            color: var(--ink);
+            text-align: center;
+            max-width: 700px;
+            margin: 0;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .mobile-drawer-btn { display: none; }
+
+        @media (max-width: 980px) {
+            .page-subtitle { display: none; }
+            .workspace { grid-template-columns: 1fr; }
+            .sidebar {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                width: min(390px, 92vw);
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                box-shadow: var(--shadow);
+            }
+            .sidebar.open { transform: translateX(0); }
+            .mobile-drawer-btn { display: inline-flex; }
+            .elev-panel { height: 140px; }
+            .ctrl-group-label { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <button type="button" id="mobile-drawer-btn" class="ctrl-btn mobile-drawer-btn" aria-label="Toggle routes sidebar">
+                <i class="fas fa-bars"></i><span>Routes</span>
+            </button>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Portfolio</span></a>
+            <div class="page-title-group">
+                <h1 class="page-title">Alpine Routes 3D</h1>
+                <span class="page-subtitle">195.2 km across 3 Italian Alps traverses</span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button type="button" id="theme-btn" class="ctrl-btn" aria-label="Toggle Day / Dusk theme">
+                <i id="theme-icon" class="fas fa-moon"></i><span id="theme-label">Dusk</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- Left Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <p class="routes-intro">
+                    <i class="fas fa-compass"></i>Self-supported multi-day loops inspired by scout-style trekking routes &mdash; carrying everything on our backs to experience the Alps slowly and in full respect of the mountain environment.
+                </p>
+
+                <div id="route-switcher" class="route-switcher" role="tablist" aria-label="Select alpine route"></div>
+
+                <div class="route-header-card">
+                    <span id="r-region" class="route-region"></span>
+                    <h2 id="r-title" class="route-title"></h2>
+                    <p id="r-summary" class="route-summary"></p>
+
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <span id="s-dist" class="stat-val">&mdash;</span>
+                            <span class="stat-lbl">Distance</span>
+                        </div>
+                        <div class="stat-box">
+                            <span id="s-elev-diff" class="stat-val">&mdash;</span>
+                            <span class="stat-lbl">Ascent / Descent</span>
+                        </div>
+                        <div class="stat-box">
+                            <span id="s-ele" class="stat-val">&mdash;</span>
+                            <span class="stat-lbl">Altitude Range</span>
+                        </div>
+                        <div class="stat-box">
+                            <span id="s-legs" class="stat-val">&mdash;</span>
+                            <span class="stat-lbl">Closed Loop</span>
+                        </div>
+                    </div>
+
+                    <div class="route-file-actions">
+                        <a id="download-gpx" href="#" download class="ctrl-btn">
+                            <i class="fas fa-download"></i><span>Download GPX</span>
+                        </a>
+                        <button type="button" id="fit-btn-side" class="ctrl-btn">
+                            <i class="fas fa-expand-arrows-alt"></i><span>Reset View</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segmented Sidebar Sub-Tabs -->
+            <div class="side-tabs" role="tablist" aria-label="Route breakdown view">
+                <button type="button" id="tab-legs" class="side-tab-btn active" role="tab" aria-selected="true">Route Legs</button>
+                <button type="button" id="tab-stops" class="side-tab-btn" role="tab" aria-selected="false">Waypoints</button>
+            </div>
+
+            <div class="sidebar-scroll">
+                <div id="panel-legs">
+                    <div id="leg-list" class="leg-list"></div>
+                </div>
+
+                <div id="panel-stops" hidden>
+                    <div id="photo-stops-wrap"></div>
+                    <div class="stop-subhead" id="gpx-stops-heading">Shelters &amp; Supply Points</div>
+                    <div id="stop-list" class="stop-list"></div>
+                    <div class="water-legend">
+                        <span><span class="legend-dot" style="background:var(--spring);"></span>Natural spring</span>
+                        <span><span class="legend-dot" style="background:var(--water);"></span>Drinking fountain</span>
+                    </div>
+                </div>
+
+                <div class="trail-disclaimer" role="note" aria-label="Trail archive and park regulations note">
+                    <strong><i class="fas fa-shield-alt" style="color:var(--accent);margin-right:0.35rem;"></i>Trail Archive &amp; Local Regulations</strong>
+                    Personal hiking tracks shared for route planning and alpine photography. Overnight stays in alpine regions and natural parks are strictly regulated — rely on authorized mountain huts, official fixed bivouacs, or designated campsites, and always check local park and municipal rules before heading out.
+                    <div style="margin-top:0.55rem;padding-top:0.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:0.68rem;">
+                        <span>Zero tracking cookies &middot; Map tiles by OSM/Esri/AWS</span>
+                        <a href="privacy.html" style="font-weight:700;text-decoration:underline;">Privacy &amp; Licenses</a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Map & Elevation Stage -->
+        <section class="map-stage">
+            <!-- Grouped Map Controls -->
+            <div class="map-controls-bar">
+                <div class="ctrl-group" role="group" aria-label="Base map style">
+                    <span class="ctrl-group-label">Map</span>
+                    <button type="button" class="seg-btn active" data-basemap="topo" title="OpenTopoMap hiking trails & contours">
+                        <i class="fas fa-map"></i><span>Topo</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-basemap="satellite" title="Esri World Imagery in 3D">
+                        <i class="fas fa-satellite"></i><span>Satellite</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-basemap="relief" title="Esri World Topographic clean relief & contours">
+                        <i class="fas fa-layer-group"></i><span>Relief</span>
+                    </button>
+                </div>
+
+                <div class="ctrl-group" role="group" aria-label="3D terrain and camera controls">
+                    <span class="ctrl-group-label">View</span>
+                    <button type="button" id="toggle-3d" class="seg-btn active" title="Toggle 3D terrain vs 2D top-down">
+                        <i class="fas fa-cube"></i><span>3D</span>
+                    </button>
+                    <button type="button" id="exag-btn" class="seg-btn" title="Cycle 3D relief exaggeration">
+                        <i class="fas fa-mountain"></i><span id="exag-label">1.35&times;</span>
+                    </button>
+                    <button type="button" id="orbit-btn" class="seg-btn" title="Gentle 360-degree camera orbit">
+                        <i class="fas fa-sync-alt"></i><span>Orbit</span>
+                    </button>
+                </div>
+
+                <div class="ctrl-group" role="group" aria-label="Map overlays">
+                    <button type="button" id="toggle-photos" class="seg-btn active" title="Show/hide floating trail photo previews">
+                        <i class="fas fa-camera"></i><span id="photos-label">Photos</span>
+                    </button>
+                    <button type="button" id="toggle-water" class="seg-btn water-toggle active" title="Show/hide backcountry water springs & fountains">
+                        <i class="fas fa-tint"></i><span id="water-label">Water</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="map"></div>
+
+            <!-- Docked Interactive Elevation Profile -->
+            <div class="elev-panel">
+                <div class="elev-head">
+                    <span id="elev-title">Elevation Profile — Hover to scrub position on the 3D ridge</span>
+                    <span id="elev-readout" class="elev-readout"></span>
+                </div>
+                <div class="elev-chart-wrap">
+                    <svg id="elev-svg" preserveAspectRatio="none"></svg>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Full-Size Floating Photo Modal (opens when clicking the photo inside an expanded map card) -->
+    <div id="photo-modal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div id="photo-dialog" class="photo-dialog">
+            <div class="photo-dialog-head">
+                <div>
+                    <span id="pm-cat" class="photo-dialog-cat"></span>
+                    <h3 id="pm-title">Trail Highlight</h3>
+                    <div id="pm-meta" class="photo-dialog-meta"></div>
+                </div>
+                <button type="button" id="pm-close" class="ctrl-btn" aria-label="Close full-size photo">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="pm-dual-switch" class="pmc-dual-switch" style="display:none;"></div>
+            <div class="photo-dialog-body">
+                <div class="photo-dialog-stage">
+                    <button type="button" id="pm-prev" class="photo-dialog-nav prev" aria-label="Previous photo" style="display:none;"><i class="fas fa-chevron-left"></i></button>
+                    <img id="pm-img" src="" alt="" style="display:none;">
+                    <button type="button" id="pm-next" class="photo-dialog-nav next" aria-label="Next photo" style="display:none;"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <p id="pm-note" class="photo-dialog-note"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/maplibre-gl.js"></script>
+    <script src="routes-data/routes-data.js"></script>
+    <script src="routes-data/photo-stops.js"></script>
+    <script>
+    (function () {
+        /* ---------- Persistent User Preferences ---------- */
+        const PREFS_KEY = "alpine_routes_prefs_v1";
+        const EXAG_LEVELS = [1.0, 1.35, 1.75];
+
+        function loadPrefs() {
+            try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); }
+            catch (_) { return {}; }
+        }
+
+        function savePrefs() {
+            try {
+                localStorage.setItem(PREFS_KEY, JSON.stringify({
+                    routeId: activeRoute ? activeRoute.id : null,
+                    basemap: activeBasemap,
+                    is3D,
+                    exagIdx,
+                    showWater,
+                    showPhotos,
+                    sidebarTab
+                }));
+            } catch (_) {}
+        }
+
+        const savedPrefs = loadPrefs();
+
+        /* ---------- Theme Sync ---------- */
+        const themeBtn = document.getElementById("theme-btn");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeLabel = document.getElementById("theme-label");
+
+        function applyTheme(isDark) {
+            document.body.classList.toggle("dark", isDark);
+            themeIcon.className = isDark ? "fas fa-sun" : "fas fa-moon";
+            themeLabel.textContent = isDark ? "Day" : "Dusk";
+        }
+        applyTheme(localStorage.getItem("theme") === "dark");
+        themeBtn.addEventListener("click", () => {
+            const next = !document.body.classList.contains("dark");
+            applyTheme(next);
+            localStorage.setItem("theme", next ? "dark" : "light");
+            if (activeRoute) renderElevationChart();
+        });
+
+        /* ---------- Mobile Sidebar Drawer ---------- */
+        const sidebar = document.getElementById("sidebar");
+        document.getElementById("mobile-drawer-btn").addEventListener("click", () => {
+            sidebar.classList.toggle("open");
+        });
+
+        /* ---------- State Restored from Preferences ---------- */
+        const routes = (window.ALPINE_ROUTES || []).slice();
+        const photoStopsByRoute = window.ALPINE_PHOTO_STOPS || {};
+        let activeRoute = routes.find(r => r.id === savedPrefs.routeId) || routes[0];
+        let activeLegIndex = null;
+        const normalizedBasemap = savedPrefs.basemap === "streets" ? "relief" : savedPrefs.basemap;
+        let activeBasemap = ["topo", "satellite", "relief"].includes(normalizedBasemap) ? normalizedBasemap : "topo";
+        let is3D = typeof savedPrefs.is3D === "boolean" ? savedPrefs.is3D : true;
+        let exagIdx = Number.isInteger(savedPrefs.exagIdx) && savedPrefs.exagIdx >= 0 && savedPrefs.exagIdx < EXAG_LEVELS.length ? savedPrefs.exagIdx : 1;
+        let showWater = typeof savedPrefs.showWater === "boolean" ? savedPrefs.showWater : true;
+        let showPhotos = typeof savedPrefs.showPhotos === "boolean" ? savedPrefs.showPhotos : true;
+        let sidebarTab = savedPrefs.sidebarTab === "stops" ? "stops" : "legs";
+        let orbitActive = false;
+        let orbitFrame = null;
+
+        const DEFAULT_PIN_COLOR = "#6C757D";
+        const PHOTO_CAT_META = {
+            viewpoint: { label: "Scenic Viewpoint", icon: "fa-mountain" },
+            summit:    { label: "Pass / Summit", icon: "fa-flag" },
+            highlight: { label: "Trail Highlight", icon: "fa-star" },
+            shelter:   { label: "Mountain Hut / Fixed Bivouac", icon: "fa-home" },
+            water:     { label: "Spring / Water Stop", icon: "fa-tint" }
+        };
+
+        function escHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function getLegColor(item) {
+            if (!item || !item.leg || !activeRoute) return DEFAULT_PIN_COLOR;
+            const leg = activeRoute.legs.find(l => l.name === item.leg);
+            return leg ? leg.color : DEFAULT_PIN_COLOR;
+        }
+
+        function getCategoryMeta(cat) {
+            return PHOTO_CAT_META[cat] || { label: "Trail Highlight", icon: "fa-star" };
+        }
+
+        function getActivePhotoStops() {
+            return photoStopsByRoute[activeRoute.id] || [];
+        }
+
+        function getFilteredPhotoStops() {
+            const all = getActivePhotoStops();
+            if (activeLegIndex === null) return all;
+            const leg = activeRoute.legs.find(l => l.index === activeLegIndex);
+            if (!leg) return all;
+            return all.filter(it => it.leg === leg.name);
+        }
+
+        function syncControlStatesUI() {
+            document.querySelectorAll("[data-basemap]").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.basemap === activeBasemap);
+            });
+            document.getElementById("toggle-3d").classList.toggle("active", is3D);
+            document.getElementById("exag-label").textContent = `${EXAG_LEVELS[exagIdx]}×`;
+            document.getElementById("toggle-photos").classList.toggle("active", showPhotos);
+            document.getElementById("toggle-water").classList.toggle("active", showWater);
+            applySidebarTab(sidebarTab, false);
+        }
+
+        function applySidebarTab(tab, persist = true) {
+            sidebarTab = tab;
+            const isLegs = tab === "legs";
+            document.getElementById("tab-legs").classList.toggle("active", isLegs);
+            document.getElementById("tab-legs").setAttribute("aria-selected", String(isLegs));
+            document.getElementById("tab-stops").classList.toggle("active", !isLegs);
+            document.getElementById("tab-stops").setAttribute("aria-selected", String(!isLegs));
+            document.getElementById("panel-legs").hidden = !isLegs;
+            document.getElementById("panel-stops").hidden = isLegs;
+            if (persist) savePrefs();
+        }
+
+        document.getElementById("tab-legs").addEventListener("click", () => applySidebarTab("legs"));
+        document.getElementById("tab-stops").addEventListener("click", () => applySidebarTab("stops"));
+
+        /* ---------- In-Map Floating Photo Previews, Anti-Overlap Clustering & Inline Expansion ---------- */
+        const CLUSTER_X_PX = 114;
+        const CLUSTER_Y_PX = 94;
+        let clusterEntries = [];     // [{ marker, el, items, activeIdx, hovered, imgEl, titleEl, badgeEl, countEl }]
+        let lastClusterSig = "";
+        let expandedMarker = null;
+        let expandedInnerEl = null;
+        let expandedState = null;    // { items, activeIdx }
+        let rebuildTimer = null;
+
+        function clearClusterMarkers() {
+            clusterEntries.forEach(c => c.marker.remove());
+            clusterEntries = [];
+            lastClusterSig = "";
+        }
+
+        const photoModal = document.getElementById("photo-modal");
+        const photoDialog = document.getElementById("photo-dialog");
+        let modalOpen = false;
+        let expandedShowLocalPhoto = false;
+
+        /* ---------- Localhost Preview Mode Switcher (never shown on public GitHub Pages) ---------- */
+        (function initLocalPreviewBanner() {
+            const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+            const isPublicParam = new URLSearchParams(location.search).get("view") === "public";
+            if (!window.ALPINE_LOCAL_PREVIEW && !(isLocalHost && isPublicParam)) return;
+            const topRight = document.querySelector(".topbar-right");
+            if (!topRight) return;
+            const a = document.createElement("a");
+            a.className = "local-mode-pill";
+            if (window.ALPINE_LOCAL_PREVIEW) {
+                a.href = "/routes.html?view=public";
+                a.title = "Showing local-only hidden points & photos — click to preview exact public GitHub site";
+                a.innerHTML = `<i class="fas fa-lock"></i><span>Local View · Switch to Public</span>`;
+            } else {
+                a.href = "/routes.html";
+                a.title = "Previewing exact public GitHub site — click to return to Local View with hidden items";
+                a.innerHTML = `<i class="fas fa-globe"></i><span>Public Preview · Show Local</span>`;
+            }
+            topRight.insertBefore(a, topRight.firstChild);
+        })();
+
+        function localFlagHtml(flag) {
+            if (flag === "hidden-point") return `<span class="local-flag pt"><i class="fas fa-lock"></i>Local Only · Point Hidden</span>`;
+            if (flag === "hidden-photo") return `<span class="local-flag ph"><i class="fas fa-lock"></i>Local Only · Photo Hidden</span>`;
+            return "";
+        }
+
+        function syncPhotoModalContent() {
+            if (!expandedState) return;
+            const { items, activeIdx } = expandedState;
+            const item = items[activeIdx];
+            const color = getLegColor(item);
+            const cat = getCategoryMeta(item.category);
+            const multi = items.length > 1;
+            const hasDual = Boolean(item.photo && item._localPhoto);
+            const activePhotoUrl = (expandedShowLocalPhoto && item._localPhoto) ? item._localPhoto : item.photo;
+
+            photoDialog.style.setProperty("--pin-color", color);
+            const badgeText = item.leg ? `${cat.label} · ${item.leg}` : cat.label;
+            document.getElementById("pm-cat").innerHTML = `<i class="fas ${cat.icon}"></i><span>${escHtml(badgeText)}</span>`;
+            document.getElementById("pm-title").textContent = item.title;
+
+            const metaParts = [];
+            if (item._localFlag) metaParts.push(localFlagHtml(item._localFlag));
+            if (hasDual) {
+                metaParts.push(expandedShowLocalPhoto
+                    ? `<span class="local-flag dual"><i class="fas fa-lock"></i>Viewing Local-Only Photo</span>`
+                    : `<span class="local-flag dual"><i class="fas fa-lock"></i>+Local Backup Photo</span>`);
+            }
+            if (multi) metaParts.push(`<span>${activeIdx + 1} / ${items.length}</span>`);
+            if (item.ele) metaParts.push(`<span>${item.ele.toLocaleString()} m</span>`);
+            metaParts.push(`<span>${Number(item.lat).toFixed(4)}°N, ${Number(item.lon).toFixed(4)}°E</span>`);
+            document.getElementById("pm-meta").innerHTML = metaParts.join("");
+
+            const dualSwitchEl = document.getElementById("pm-dual-switch");
+            if (hasDual) {
+                dualSwitchEl.style.display = "grid";
+                dualSwitchEl.innerHTML = `
+                    <button type="button" class="pmc-dual-btn ${!expandedShowLocalPhoto ? "active" : ""}" data-pm-src="public"><i class="fas fa-globe"></i> Public Photo</button>
+                    <button type="button" class="pmc-dual-btn priv ${expandedShowLocalPhoto ? "active" : ""}" data-pm-src="local"><i class="fas fa-lock"></i> Local-Only Photo</button>
+                `;
+                dualSwitchEl.querySelectorAll("[data-pm-src]").forEach(btn => {
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        expandedShowLocalPhoto = btn.dataset.pmSrc === "local";
+                        if (expandedInnerEl) renderExpandedCardContent(expandedInnerEl);
+                        syncPhotoModalContent();
+                    });
+                });
+            } else {
+                dualSwitchEl.style.display = "none";
+                dualSwitchEl.innerHTML = "";
+            }
+
+            const imgEl = document.getElementById("pm-img");
+            if (activePhotoUrl) {
+                imgEl.src = activePhotoUrl;
+                imgEl.alt = item.title;
+                imgEl.style.display = "block";
+            } else {
+                imgEl.style.display = "none";
+            }
+            const noteEl = document.getElementById("pm-note");
+            noteEl.textContent = item.note || "";
+            noteEl.style.display = item.note ? "block" : "none";
+
+            document.getElementById("pm-prev").style.display = multi ? "inline-flex" : "none";
+            document.getElementById("pm-next").style.display = multi ? "inline-flex" : "none";
+        }
+
+        function openPhotoModalFromExpanded() {
+            if (!expandedState) return;
+            syncPhotoModalContent();
+            modalOpen = true;
+            photoModal.classList.add("open");
+        }
+
+        function closePhotoModal() {
+            modalOpen = false;
+            photoModal.classList.remove("open");
+        }
+
+        document.getElementById("pm-close").addEventListener("click", closePhotoModal);
+        photoModal.addEventListener("click", (e) => { if (e.target === photoModal) closePhotoModal(); });
+        document.getElementById("pm-prev").addEventListener("click", () => stepExpandedPhoto(-1));
+        document.getElementById("pm-next").addEventListener("click", () => stepExpandedPhoto(1));
+
+        function closeExpandedPhoto(rebuild = true) {
+            closePhotoModal();
+            if (expandedMarker) {
+                expandedMarker.remove();
+                expandedMarker = null;
+            }
+            expandedInnerEl = null;
+            expandedState = null;
+            if (rebuild) rebuildPhotoOverlay(true);
+        }
+
+        function panExpandedIntoView(lon, lat) {
+            try {
+                const pt = map.project([lon, lat]);
+                const cont = map.getContainer();
+                const cw = cont.clientWidth;
+                const ch = cont.clientHeight;
+                const measuredH = expandedInnerEl ? Math.max(360, expandedInnerEl.offsetHeight) : 410;
+                const toolbarClearance = 66;
+                let panX = 0, panY = 0;
+                const neededTop = Math.min(measuredH + toolbarClearance, ch - 26);
+                if (pt.y < neededTop) panY = -(neededTop - pt.y);
+                else if (pt.y > ch - 24) panY = pt.y - (ch - 24);
+                const sideMargin = Math.min(185, cw * 0.45);
+                if (pt.x < sideMargin) panX = -(sideMargin - pt.x);
+                else if (pt.x > cw - sideMargin) panX = pt.x - (cw - sideMargin);
+                if (Math.abs(panX) > 6 || Math.abs(panY) > 6) {
+                    map.panBy([panX, panY], { duration: 360 });
+                }
+            } catch (_) {}
+        }
+
+        function renderExpandedCardContent(rootEl) {
+            if (!expandedState) return;
+            const { items, activeIdx } = expandedState;
+            const item = items[activeIdx];
+            const color = getLegColor(item);
+            const cat = getCategoryMeta(item.category);
+            const multi = items.length > 1;
+
+            rootEl.style.setProperty("--pin-color", color);
+            const badgeText = item.leg ? `${cat.label} · ${item.leg}` : cat.label;
+            const elePart = item.ele ? `<span><i class="fas fa-mountain" style="opacity:.7"></i> ${item.ele} m</span>` : "";
+            const coordPart = `<span>${Number(item.lat).toFixed(4)}°N, ${Number(item.lon).toFixed(4)}°E</span>`;
+
+            const stripHtml = multi ? `
+                <div class="pmc-exp-cluster-bar">
+                    <div class="pmc-exp-cluster-head">
+                        <span>${activeIdx + 1} / ${items.length} nearby highlights</span>
+                        <div style="display:flex;gap:.28rem;align-items:center;">
+                            ${!item.photo ? `
+                                <button type="button" class="pmc-spread-btn" data-action="prev"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="pmc-spread-btn" data-action="next"><i class="fas fa-chevron-right"></i></button>
+                            ` : ""}
+                            <button type="button" class="pmc-spread-btn" data-action="spread" title="Zoom in to separate all preview cards">
+                                <i class="fas fa-search-plus"></i><span>Spread on map</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pmc-strip">
+                        ${items.map((it, i) => it.photo ? `
+                            <img class="pmc-strip-thumb ${i === activeIdx ? "active" : ""}"
+                                 style="--thumb-color:${getLegColor(it)}"
+                                 src="${escHtml(it.photo)}"
+                                 alt="${escHtml(it.title)}"
+                                 title="${escHtml(it.title)}"
+                                 data-jump="${i}">
+                        ` : `
+                            <button type="button" class="pmc-spread-btn" style="flex-shrink:0;${i === activeIdx ? "border-color:"+getLegColor(it)+";font-weight:700;" : ""}" data-jump="${i}" title="${escHtml(it.title)}">${escHtml(it.title.slice(0, 14))}</button>
+                        `).join("")}
+                    </div>
+                </div>
+            ` : "";
+
+            const hasDual = Boolean(item.photo && item._localPhoto);
+            const activePhotoUrl = (expandedShowLocalPhoto && item._localPhoto) ? item._localPhoto : item.photo;
+            const dualSwitchHtml = hasDual ? `
+                <div class="pmc-dual-switch">
+                    <button type="button" class="pmc-dual-btn ${!expandedShowLocalPhoto ? "active" : ""}" data-photo-src="public"><i class="fas fa-globe"></i> Public Photo</button>
+                    <button type="button" class="pmc-dual-btn priv ${expandedShowLocalPhoto ? "active" : ""}" data-photo-src="local"><i class="fas fa-lock"></i> Local-Only Photo</button>
+                </div>
+            ` : "";
+
+            const mediaOrHeadHtml = activePhotoUrl ? `
+                <div class="pmc-exp-media">
+                    <img src="${escHtml(activePhotoUrl)}" alt="${escHtml(item.title)}" data-action="fullscreen" title="Click to open full-size photo">
+                    <span class="pmc-exp-badge"><i class="fas ${cat.icon}"></i><span>${escHtml(badgeText)}</span></span>
+                    <button type="button" class="pmc-exp-close" data-action="close" aria-label="Close highlight">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <button type="button" class="pmc-exp-zoom-hint" data-action="fullscreen" aria-label="Open full-size view" title="Full-size view">
+                        <i class="fas fa-expand-alt"></i>
+                    </button>
+                    ${multi ? `
+                        <button type="button" class="pmc-exp-nav-btn prev" data-action="prev" aria-label="Previous highlight"><i class="fas fa-chevron-left"></i></button>
+                        <button type="button" class="pmc-exp-nav-btn next" data-action="next" aria-label="Next highlight"><i class="fas fa-chevron-right"></i></button>
+                    ` : ""}
+                </div>
+            ` : `
+                <div class="pmc-exp-head-plain">
+                    <span class="pmc-exp-badge"><i class="fas ${cat.icon}"></i><span>${escHtml(badgeText)}</span></span>
+                    <button type="button" class="pmc-exp-close" data-action="close" aria-label="Close highlight">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+
+            const flagBanner = item._localFlag
+                ? `<div class="pmc-local-bar ${item._localFlag === "hidden-photo" ? "ph" : ""}" style="padding:4px 8px;font-size:.63rem;"><i class="fas fa-lock" style="margin-right:.3rem;"></i>${item._localFlag === "hidden-point" ? "LOCAL ONLY · Entire waypoint hidden from public site" : "LOCAL ONLY · Photo hidden (waypoint stays public without photo)"}</div>`
+                : "";
+
+            rootEl.innerHTML = `
+                <div class="pmc-exp-card">
+                    ${flagBanner}
+                    ${dualSwitchHtml}
+                    ${mediaOrHeadHtml}
+                    <div class="pmc-exp-body">
+                        <h3 class="pmc-exp-title">${escHtml(item.title)}</h3>
+                        <div class="pmc-exp-meta">${elePart}${coordPart}</div>
+                        ${item.note ? `<p class="pmc-exp-note">${escHtml(item.note)}</p>` : ""}
+                        ${stripHtml}
+                    </div>
+                </div>
+                <div class="pmc-exp-tip"></div>
+                <div class="pmc-exp-dot"></div>
+            `;
+
+            rootEl.querySelectorAll("[data-photo-src]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    expandedShowLocalPhoto = btn.dataset.photoSrc === "local";
+                    renderExpandedCardContent(rootEl);
+                    if (modalOpen) syncPhotoModalContent();
+                });
+            });
+
+            rootEl.querySelector('[data-action="close"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                closeExpandedPhoto(true);
+            });
+
+            rootEl.querySelectorAll('[data-action="fullscreen"]').forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    openPhotoModalFromExpanded();
+                });
+            });
+
+            if (multi) {
+                rootEl.querySelectorAll('[data-action="prev"]').forEach(b => b.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    stepExpandedPhoto(-1);
+                }));
+                rootEl.querySelectorAll('[data-action="next"]').forEach(b => b.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    stepExpandedPhoto(1);
+                }));
+                rootEl.querySelector('[data-action="spread"]').addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const pts = items.map(it => [it.lon, it.lat]);
+                    let b = computeBounds(pts);
+                    const minPad = 0.0022;
+                    if (b[1][0] - b[0][0] < minPad) { b[0][0] -= minPad / 2; b[1][0] += minPad / 2; }
+                    if (b[1][1] - b[0][1] < minPad) { b[0][1] -= minPad / 2; b[1][1] += minPad / 2; }
+                    closeExpandedPhoto(false);
+                    stopOrbit();
+                    map.fitBounds(b, {
+                        padding: { top: 96, bottom: 72, left: 72, right: 72 },
+                        maxZoom: 16.3,
+                        pitch: is3D ? activeRoute.defaultPitch : 0,
+                        duration: 850
+                    });
+                });
+                rootEl.querySelectorAll("[data-jump]").forEach(thumb => {
+                    thumb.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        const nextIdx = Number(thumb.dataset.jump);
+                        if (!Number.isNaN(nextIdx)) {
+                            expandedShowLocalPhoto = false;
+                            expandedState.activeIdx = nextIdx;
+                            syncExpandedMarkerPositionAndRender(true);
+                        }
+                    });
+                });
+            }
+        }
+
+        function syncExpandedMarkerPositionAndRender(autoPan = false) {
+            if (!expandedState || !expandedMarker || !expandedInnerEl) return;
+            const item = expandedState.items[expandedState.activeIdx];
+            expandedMarker.setLngLat([item.lon, item.lat]);
+            renderExpandedCardContent(expandedInnerEl);
+            if (modalOpen) syncPhotoModalContent();
+            if (autoPan) panExpandedIntoView(item.lon, item.lat);
+        }
+
+        function stepExpandedPhoto(delta) {
+            if (!expandedState || expandedState.items.length < 2) return;
+            const n = expandedState.items.length;
+            expandedShowLocalPhoto = false;
+            expandedState.activeIdx = (expandedState.activeIdx + delta + n) % n;
+            syncExpandedMarkerPositionAndRender(true);
+        }
+
+        function openExpandedPhoto(items, startIdx = 0, autoPan = true) {
+            if (!items || !items.length) return;
+            stopOrbit();
+            popup.remove();
+            if (expandedMarker) {
+                expandedMarker.remove();
+                expandedMarker = null;
+            }
+            expandedShowLocalPhoto = false;
+            expandedState = { items, activeIdx: Math.max(0, Math.min(items.length - 1, startIdx)) };
+            const item = items[expandedState.activeIdx];
+
+            // Outer wrapper is owned exclusively by MapLibre (position:absolute + transform)
+            const wrap = document.createElement("div");
+            wrap.className = "pmc-expanded-wrap";
+            const el = document.createElement("div");
+            el.className = "pmc-expanded";
+            el.addEventListener("click", (e) => e.stopPropagation());
+            el.addEventListener("mousedown", (e) => e.stopPropagation());
+            el.addEventListener("wheel", (e) => e.stopPropagation(), { passive: true });
+            renderExpandedCardContent(el);
+            wrap.appendChild(el);
+            expandedInnerEl = el;
+
+            expandedMarker = new maplibregl.Marker({ element: wrap, anchor: "bottom", opacityWhenCovered: "1" })
+                .setLngLat([item.lon, item.lat])
+                .addTo(map);
+
+            rebuildPhotoOverlay(true);
+            if (autoPan) {
+                requestAnimationFrame(() => panExpandedIntoView(item.lon, item.lat));
+                const expImg = el.querySelector(".pmc-exp-media img");
+                if (expImg && !expImg.complete) {
+                    expImg.addEventListener("load", () => {
+                        if (expandedState && expandedState.items[expandedState.activeIdx].id === item.id) {
+                            panExpandedIntoView(item.lon, item.lat);
+                        }
+                    }, { once: true });
+                }
+            }
+        }
+
+        function updateCompactCardVisual(entry, animateFade = false) {
+            const item = entry.items[entry.activeIdx];
+            const color = getLegColor(item);
+            const cat = getCategoryMeta(item.category);
+            entry.el.style.setProperty("--pin-color", color);
+            entry.titleEl.textContent = item.title;
+            entry.badgeEl.innerHTML = `<i class="fas ${cat.icon}"></i>`;
+            entry.badgeEl.title = item.leg ? `${cat.label} (${item.leg})` : cat.label;
+            if (entry.countEl) {
+                entry.countEl.textContent = `${entry.activeIdx + 1}/${entry.items.length}`;
+            }
+            entry.cardEl.classList.toggle("local-hidden-pt", item._localFlag === "hidden-point");
+            entry.cardEl.classList.toggle("local-hidden-ph", item._localFlag === "hidden-photo");
+            if (entry.localBarEl) {
+                if (item._localFlag === "hidden-point") {
+                    entry.localBarEl.className = "pmc-local-bar";
+                    entry.localBarEl.innerHTML = `<i class="fas fa-lock"></i> LOCAL ONLY`;
+                    entry.localBarEl.style.display = "block";
+                } else if (item._localFlag === "hidden-photo") {
+                    entry.localBarEl.className = "pmc-local-bar ph";
+                    entry.localBarEl.innerHTML = `<i class="fas fa-lock"></i> PHOTO LOCAL`;
+                    entry.localBarEl.style.display = "block";
+                } else if (item._localPhoto) {
+                    entry.localBarEl.className = "pmc-local-bar dual";
+                    entry.localBarEl.innerHTML = `<i class="fas fa-lock"></i> +LOCAL PHOTO`;
+                    entry.localBarEl.style.display = "block";
+                } else {
+                    entry.localBarEl.style.display = "none";
+                }
+            }
+            if (item.photo) {
+                entry.imgEl.style.display = "block";
+                entry.emptyEl.style.display = "none";
+                if (animateFade) {
+                    entry.imgEl.classList.add("fading");
+                    setTimeout(() => {
+                        entry.imgEl.src = item.photo;
+                        entry.imgEl.alt = item.title;
+                        entry.imgEl.classList.remove("fading");
+                    }, 150);
+                } else {
+                    entry.imgEl.src = item.photo;
+                    entry.imgEl.alt = item.title;
+                }
+            } else {
+                entry.imgEl.style.display = "none";
+                entry.emptyEl.style.display = "flex";
+                entry.emptyEl.innerHTML = `<i class="fas ${cat.icon}"></i>`;
+            }
+        }
+
+        function createCompactClusterMarker(items, anchorItem) {
+            // Outer wrapper is owned exclusively by MapLibre (never override position/transform on wrap!)
+            const wrap = document.createElement("div");
+            wrap.className = "pmc-marker-wrap";
+
+            const el = document.createElement("div");
+            el.className = "pmc-root";
+            const multi = items.length > 1;
+            el.innerHTML = `
+                ${multi ? `<div class="pmc-stack-a"></div>` : ""}
+                ${items.length > 2 ? `<div class="pmc-stack-b"></div>` : ""}
+                <div class="pmc-card">
+                    <div class="pmc-local-bar" style="display:none;"></div>
+                    <div class="pmc-media">
+                        <img alt="">
+                        <div class="pmc-media-empty" style="display:none;"></div>
+                        <span class="pmc-cat-badge"></span>
+                        ${multi ? `<span class="pmc-count"></span>` : ""}
+                    </div>
+                    <div class="pmc-title"></div>
+                </div>
+                <div class="pmc-tip"></div>
+                <div class="pmc-anchor-dot"></div>
+            `;
+            wrap.appendChild(el);
+
+            const entry = {
+                items,
+                activeIdx: 0,
+                hovered: false,
+                el,
+                cardEl: el.querySelector(".pmc-card"),
+                localBarEl: el.querySelector(".pmc-local-bar"),
+                imgEl: el.querySelector(".pmc-media img"),
+                emptyEl: el.querySelector(".pmc-media-empty"),
+                badgeEl: el.querySelector(".pmc-cat-badge"),
+                countEl: el.querySelector(".pmc-count"),
+                titleEl: el.querySelector(".pmc-title"),
+                marker: null
+            };
+            updateCompactCardVisual(entry, false);
+
+            el.addEventListener("mouseenter", () => { entry.hovered = true; });
+            el.addEventListener("mouseleave", () => { entry.hovered = false; });
+            el.addEventListener("click", (e) => {
+                e.stopPropagation();
+                openExpandedPhoto(entry.items, entry.activeIdx, true);
+            });
+
+            entry.marker = new maplibregl.Marker({ element: wrap, anchor: "bottom", opacityWhenCovered: "1" })
+                .setLngLat([anchorItem.lon, anchorItem.lat])
+                .addTo(map);
+            return entry;
+        }
+
+        function rebuildPhotoOverlay(force = false) {
+            if (!layersReady) return;
+            if (!showPhotos) {
+                clearClusterMarkers();
+                return;
+            }
+            const stops = getFilteredPhotoStops();
+            if (!stops.length) {
+                clearClusterMarkers();
+                return;
+            }
+
+            const expandedIds = new Set(expandedState ? expandedState.items.map(i => i.id) : []);
+            const cont = map.getContainer();
+            const cw = cont.clientWidth || 1000;
+            const ch = cont.clientHeight || 700;
+            const margin = 150;
+
+            // Project visible stops to screen pixels (accounts for 3D terrain + pitch + bearing!)
+            const projected = [];
+            stops.forEach((item, routeOrder) => {
+                if (expandedIds.has(item.id)) return;
+                const pt = map.project([item.lon, item.lat]);
+                if (!pt || Number.isNaN(pt.x) || Number.isNaN(pt.y)) return;
+                if (pt.x < -margin || pt.x > cw + margin || pt.y < -margin || pt.y > ch + margin) return;
+                projected.push({ item, routeOrder, x: pt.x, y: pt.y });
+            });
+
+            // Non-chaining screen-space clustering: keeps fixed seed centers so clusters stay tight & local
+            const clusters = [];
+            for (const p of projected) {
+                let target = null;
+                let bestScore = Infinity;
+                for (const c of clusters) {
+                    const dx = Math.abs(p.x - c.sx);
+                    const dy = Math.abs(p.y - c.sy);
+                    if (dx < CLUSTER_X_PX && dy < CLUSTER_Y_PX) {
+                        const score = dx * dx + dy * dy;
+                        if (score < bestScore) { bestScore = score; target = c; }
+                    }
+                }
+                if (target) {
+                    target.members.push(p);
+                } else {
+                    clusters.push({ members: [p], sx: p.x, sy: p.y });
+                }
+            }
+
+            // Compute medoid anchor for each cluster, then do a strict anti-overlap merge pass on final anchors
+            let finalClusters = clusters.map(c => {
+                const sorted = c.members.slice().sort((a, b) => a.routeOrder - b.routeOrder);
+                const avgX = sorted.reduce((s, m) => s + m.x, 0) / sorted.length;
+                const avgY = sorted.reduce((s, m) => s + m.y, 0) / sorted.length;
+                let medoid = sorted[0];
+                let bestD = Infinity;
+                sorted.forEach(m => {
+                    const d = (m.x - avgX) ** 2 + (m.y - avgY) ** 2;
+                    if (d < bestD) { bestD = d; medoid = m; }
+                });
+                return { members: sorted, anchor: medoid };
+            });
+
+            const merged = [];
+            for (const fc of finalClusters) {
+                const collide = merged.find(m =>
+                    Math.abs(fc.anchor.x - m.anchor.x) < CLUSTER_X_PX &&
+                    Math.abs(fc.anchor.y - m.anchor.y) < CLUSTER_Y_PX
+                );
+                if (collide) {
+                    collide.members = collide.members.concat(fc.members).sort((a, b) => a.routeOrder - b.routeOrder);
+                } else {
+                    merged.push(fc);
+                }
+            }
+
+            finalClusters = merged.map(c => ({
+                items: c.members.map(m => m.item),
+                anchor: c.anchor.item
+            }));
+
+            const sig = finalClusters.map(c => c.anchor.id + ":" + c.items.map(i => i.id).join(",")).join("|");
+            if (!force && sig === lastClusterSig) return;
+
+            clearClusterMarkers();
+            lastClusterSig = sig;
+            finalClusters.forEach(c => {
+                clusterEntries.push(createCompactClusterMarker(c.items, c.anchor));
+            });
+        }
+
+        function schedulePhotoRebuild(delay = 140) {
+            if (orbitActive) return;
+            if (rebuildTimer) clearTimeout(rebuildTimer);
+            rebuildTimer = setTimeout(() => {
+                rebuildTimer = null;
+                rebuildPhotoOverlay(false);
+            }, delay);
+        }
+
+        // Gentle staggered auto-cycle for multi-photo clusters (paused on hover or while expanded)
+        let cycleStep = 0;
+        setInterval(() => {
+            if (!showPhotos || !clusterEntries.length) return;
+            cycleStep += 1;
+            clusterEntries.forEach((entry, idx) => {
+                if (entry.items.length < 2 || entry.hovered) return;
+                // Stagger transitions slightly so clusters breathe organically
+                setTimeout(() => {
+                    if (entry.hovered || !entry.el.isConnected) return;
+                    entry.activeIdx = (entry.activeIdx + 1) % entry.items.length;
+                    updateCompactCardVisual(entry, true);
+                }, (idx % 5) * 260);
+            });
+        }, 3800);
+
+        document.addEventListener("keydown", (e) => {
+            if (!expandedState) return;
+            if (e.key === "Escape") {
+                if (modalOpen) closePhotoModal();
+                else closeExpandedPhoto(true);
+            } else if (e.key === "ArrowLeft") {
+                stepExpandedPhoto(-1);
+            } else if (e.key === "ArrowRight") {
+                stepExpandedPhoto(1);
+            }
+        });
+
+        /* ---------- MapLibre GL 3D Setup ---------- */
+        const map = new maplibregl.Map({
+            container: "map",
+            style: {
+                version: 8,
+                sources: {
+                    topo: {
+                        type: "raster",
+                        tiles: [
+                            "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+                            "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
+                            "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"
+                        ],
+                        tileSize: 256,
+                        maxzoom: 17,
+                        attribution: "&copy; OpenTopoMap (CC-BY-SA) · OpenStreetMap"
+                    },
+                    satellite: {
+                        type: "raster",
+                        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+                        tileSize: 256,
+                        maxzoom: 18,
+                        attribution: "&copy; Esri World Imagery"
+                    },
+                    relief: {
+                        type: "raster",
+                        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"],
+                        tileSize: 256,
+                        maxzoom: 18,
+                        attribution: "&copy; Esri World Topographic Map"
+                    },
+                    "terrain-dem": {
+                        type: "raster-dem",
+                        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+                        encoding: "terrarium",
+                        tileSize: 256,
+                        maxzoom: 15,
+                        attribution: "Elevation &copy; AWS Open Data / Mapzen / SRTM / Copernicus"
+                    },
+                    "hillshade-dem": {
+                        type: "raster-dem",
+                        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+                        encoding: "terrarium",
+                        tileSize: 256,
+                        maxzoom: 15
+                    }
+                },
+                layers: [
+                    { id: "layer-topo", type: "raster", source: "topo", layout: { visibility: activeBasemap === "topo" ? "visible" : "none" } },
+                    { id: "layer-satellite", type: "raster", source: "satellite", layout: { visibility: activeBasemap === "satellite" ? "visible" : "none" } },
+                    { id: "layer-relief", type: "raster", source: "relief", layout: { visibility: activeBasemap === "relief" ? "visible" : "none" } },
+                    {
+                        id: "layer-hillshade",
+                        type: "hillshade",
+                        source: "hillshade-dem",
+                        paint: {
+                            "hillshade-exaggeration": 0.28,
+                            "hillshade-shadow-color": "#2b1d12",
+                            "hillshade-highlight-color": "#fff4e0"
+                        }
+                    }
+                ],
+                terrain: is3D ? { source: "terrain-dem", exaggeration: EXAG_LEVELS[exagIdx] } : undefined
+            },
+            center: [12.31, 46.63],
+            zoom: 12,
+            pitch: is3D ? activeRoute.defaultPitch : 0,
+            bearing: is3D ? activeRoute.defaultBearing : 0,
+            maxPitch: 80,
+            antialias: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+        map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+
+        let popup = new maplibregl.Popup({ offset: 14, closeButton: true });
+
+        function buildLegsGeoJSON(route) {
+            return {
+                type: "FeatureCollection",
+                features: route.legs.map(leg => ({
+                    type: "Feature",
+                    properties: {
+                        index: leg.index,
+                        name: leg.name,
+                        color: leg.color,
+                        active: activeLegIndex === null || activeLegIndex === leg.index ? 1 : 0
+                    },
+                    geometry: { type: "LineString", coordinates: leg.points.map(p => [p[0], p[1]]) }
+                }))
+            };
+        }
+
+        function buildPointsGeoJSON(items) {
+            return {
+                type: "FeatureCollection",
+                features: items.map(it => ({
+                    type: "Feature",
+                    properties: {
+                        id: it.id,
+                        name: it.name || it.title || "",
+                        category: it.category || "poi",
+                        subtype: it.subtype || "",
+                        leg: it.leg || "",
+                        legColor: getLegColor(it),
+                        ele: it.ele || "",
+                        note: it.note || "",
+                        photo: it.photo || ""
+                    },
+                    geometry: { type: "Point", coordinates: [it.lon, it.lat] }
+                }))
+            };
+        }
+
+        function setScrubMarker(lon, lat) {
+            const src = map.getSource("scrub-point");
+            if (!src) return;
+            src.setData(lon == null || lat == null
+                ? { type: "FeatureCollection", features: [] }
+                : { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [lon, lat] } }] });
+        }
+
+        function openStopPopup(it) {
+            const isSpring = it.category === "water" && it.subtype === "spring";
+            const catLabels = {
+                shelter: "Bivouac / Shelter",
+                supply: "Food / Resupply",
+                parking: "Trailhead Parking",
+                water: isSpring ? "Natural Spring (OSM)" : "Drinking Fountain (OSM)",
+                poi: "Trail Waypoint"
+            };
+            const eleTxt = it.ele ? `${it.ele} m   ` : "";
+            const noteHtml = it.note ? `<div style="margin-top:0.35rem;font-size:0.82rem;">${it.note}</div>` : "";
+            popup
+                .setLngLat([it.lon, it.lat])
+                .setHTML(`
+                    <div class="popup-cat ${isSpring ? "spring" : (it.category === "water" ? "water" : "")}">${catLabels[it.category] || "Waypoint"}</div>
+                    <div class="popup-title">${it.name}</div>
+                    <div class="popup-meta">${eleTxt}${Number(it.lat).toFixed(4)}&deg;N, ${Number(it.lon).toFixed(4)}&deg;E</div>
+                    ${noteHtml}
+                `)
+                .addTo(map);
+        }
+
+        function initRouteLayers() {
+            map.addSource("route-legs", { type: "geojson", data: buildLegsGeoJSON(activeRoute) });
+            map.addSource("route-stops", { type: "geojson", data: buildPointsGeoJSON(activeRoute.stops) });
+            map.addSource("route-water", { type: "geojson", data: buildPointsGeoJSON(activeRoute.waterSources) });
+            map.addSource("photo-stops", { type: "geojson", data: buildPointsGeoJSON(getActivePhotoStops()) });
+            map.addSource("scrub-point", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+
+            map.addLayer({
+                id: "legs-casing",
+                type: "line",
+                source: "route-legs",
+                layout: { "line-join": "round", "line-cap": "round" },
+                paint: {
+                    "line-color": "#1A120C",
+                    "line-width": ["case", ["==", ["get", "active"], 1], 6.5, 3.5],
+                    "line-opacity": ["case", ["==", ["get", "active"], 1], 0.72, 0.22]
+                }
+            });
+
+            map.addLayer({
+                id: "legs-line",
+                type: "line",
+                source: "route-legs",
+                layout: { "line-join": "round", "line-cap": "round" },
+                paint: {
+                    "line-color": ["get", "color"],
+                    "line-width": ["case", ["==", ["get", "active"], 1], 4.2, 2.2],
+                    "line-opacity": ["case", ["==", ["get", "active"], 1], 0.98, 0.30]
+                }
+            });
+
+            // Compact Water Markers (2-tone matching Overpass spring vs drinking fountain!)
+            map.addLayer({
+                id: "water-dots",
+                type: "circle",
+                source: "route-water",
+                layout: { visibility: showWater ? "visible" : "none" },
+                paint: {
+                    "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2.6, 13, 4.2, 16, 5.8],
+                    "circle-color": ["match", ["get", "subtype"], "spring", "#00A8E8", "#1565C0"],
+                    "circle-stroke-color": "#FFFFFF",
+                    "circle-stroke-width": 1.3,
+                    "circle-opacity": 0.90
+                }
+            });
+
+            map.addLayer({
+                id: "stop-pins",
+                type: "circle",
+                source: "route-stops",
+                paint: {
+                    "circle-radius": 6.5,
+                    "circle-color": [
+                        "match", ["get", "category"],
+                        "shelter", "#B84B12",
+                        "supply", "#C98916",
+                        "parking", "#4C5D6C",
+                        "#2F563D"
+                    ],
+                    "circle-stroke-color": "#FFFDF8",
+                    "circle-stroke-width": 2
+                }
+            });
+
+            // Trail Photo Highlight Anchor Dots (Colored by Leg, Neutral Gray if Untagged)
+            map.addLayer({
+                id: "photo-stop-halo",
+                type: "circle",
+                source: "photo-stops",
+                paint: {
+                    "circle-radius": 11,
+                    "circle-color": ["get", "legColor"],
+                    "circle-opacity": 0.26
+                }
+            });
+
+            map.addLayer({
+                id: "photo-stop-pins",
+                type: "circle",
+                source: "photo-stops",
+                paint: {
+                    "circle-radius": 5.5,
+                    "circle-color": ["get", "legColor"],
+                    "circle-stroke-color": "#FFFDF8",
+                    "circle-stroke-width": 2
+                }
+            });
+
+            map.addLayer({
+                id: "scrub-halo",
+                type: "circle",
+                source: "scrub-point",
+                paint: { "circle-radius": 13, "circle-color": "#E87D38", "circle-opacity": 0.28 }
+            });
+
+            map.addLayer({
+                id: "scrub-dot",
+                type: "circle",
+                source: "scrub-point",
+                paint: { "circle-radius": 6, "circle-color": "#FFFDF8", "circle-stroke-color": "#B84B12", "circle-stroke-width": 3 }
+            });
+
+            ["stop-pins", "water-dots"].forEach(layerId => {
+                map.on("mouseenter", layerId, () => { map.getCanvas().style.cursor = "pointer"; });
+                map.on("mouseleave", layerId, () => { map.getCanvas().style.cursor = ""; });
+                map.on("click", layerId, (e) => {
+                    const f = e.features && e.features[0];
+                    if (!f) return;
+                    const coords = f.geometry.coordinates;
+                    openStopPopup({
+                        name: f.properties.name,
+                        category: f.properties.category,
+                        subtype: f.properties.subtype,
+                        ele: f.properties.ele,
+                        note: f.properties.note,
+                        lon: coords[0],
+                        lat: coords[1]
+                    });
+                });
+            });
+
+            map.on("mouseenter", "photo-stop-pins", () => { map.getCanvas().style.cursor = "pointer"; });
+            map.on("mouseleave", "photo-stop-pins", () => { map.getCanvas().style.cursor = ""; });
+            map.on("click", "photo-stop-pins", (e) => {
+                const f = e.features && e.features[0];
+                if (!f) return;
+                const all = getActivePhotoStops();
+                const found = all.find(it => it.id === f.properties.id);
+                if (found) {
+                    openExpandedPhoto([found], 0, true);
+                }
+            });
+
+            map.on("click", (e) => {
+                if (!expandedState) return;
+                const hit = map.queryRenderedFeatures(e.point, { layers: ["photo-stop-pins"] });
+                if (!hit || !hit.length) closeExpandedPhoto(true);
+            });
+
+            map.on("moveend", () => rebuildPhotoOverlay(false));
+            map.on("zoom", () => schedulePhotoRebuild(120));
+
+            map.on("mouseenter", "legs-line", () => { map.getCanvas().style.cursor = "pointer"; });
+            map.on("mouseleave", "legs-line", () => { map.getCanvas().style.cursor = ""; });
+            map.on("click", "legs-line", (e) => {
+                const f = e.features && e.features[0];
+                if (!f) return;
+                const idx = Number(f.properties.index);
+                selectLeg(activeLegIndex === idx ? null : idx);
+            });
+        }
+
+        function fitToBounds(bounds, pitch, bearing) {
+            stopOrbit();
+            map.fitBounds(bounds, {
+                padding: { top: 70, bottom: 56, left: 48, right: 48 },
+                pitch: is3D ? (pitch != null ? pitch : activeRoute.defaultPitch) : 0,
+                bearing: is3D ? (bearing != null ? bearing : activeRoute.defaultBearing) : 0,
+                duration: 1050
+            });
+        }
+
+        function computeBounds(pts) {
+            let minLon = 180, minLat = 90, maxLon = -180, maxLat = -90;
+            pts.forEach(p => {
+                if (p[0] < minLon) minLon = p[0];
+                if (p[0] > maxLon) maxLon = p[0];
+                if (p[1] < minLat) minLat = p[1];
+                if (p[1] > maxLat) maxLat = p[1];
+            });
+            return [[minLon, minLat], [maxLon, maxLat]];
+        }
+
+        /* ---------- Interactive Elevation Profile ---------- */
+        function renderElevationChart() {
+            const svg = document.getElementById("elev-svg");
+            const titleEl = document.getElementById("elev-title");
+            const readoutEl = document.getElementById("elev-readout");
+
+            let pts = [];
+            let segs = [];
+            if (activeLegIndex === null) {
+                titleEl.textContent = `${activeRoute.title} — All ${activeRoute.legs.length} legs (hover to scrub 3D ridge)`;
+                activeRoute.legs.forEach(leg => {
+                    const startIdx = pts.length;
+                    leg.points.forEach(p => pts.push({ lon: p[0], lat: p[1], ele: p[2], dist: p[3], leg: leg.name, color: leg.color }));
+                    segs.push({ color: leg.color, start: startIdx, end: pts.length - 1 });
+                });
+            } else {
+                const leg = activeRoute.legs.find(l => l.index === activeLegIndex);
+                if (!leg) return;
+                titleEl.textContent = `${activeRoute.title} — ${leg.name} (${leg.distanceKm} km, \u2197 ${leg.ascentM} m, \u2198 ${leg.descentM} m)`;
+                const baseD = leg.points.length ? leg.points[0][3] : 0;
+                leg.points.forEach(p => pts.push({ lon: p[0], lat: p[1], ele: p[2], dist: +(p[3] - baseD).toFixed(2), leg: leg.name, color: leg.color }));
+                segs.push({ color: leg.color, start: 0, end: pts.length - 1 });
+            }
+
+            if (pts.length < 2) return;
+
+            const rect = svg.getBoundingClientRect();
+            const W = Math.max(320, Math.round(rect.width || 700));
+            const H = Math.max(82, Math.round(rect.height || 105));
+            const padL = 48, padR = 14, padT = 10, padB = 22;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            const maxDist = Math.max(0.01, pts[pts.length - 1].dist);
+            let minE = Infinity, maxE = -Infinity;
+            pts.forEach(p => { if (p.ele < minE) minE = p.ele; if (p.ele > maxE) maxE = p.ele; });
+            const ePad = Math.max(40, (maxE - minE) * 0.08);
+            const yMin = Math.floor((minE - ePad) / 100) * 100;
+            const yMax = Math.ceil((maxE + ePad) / 100) * 100;
+            const ySpan = Math.max(100, yMax - yMin);
+
+            const xAt = d => padL + (d / maxDist) * plotW;
+            const yAt = e => padT + plotH - ((e - yMin) / ySpan) * plotH;
+
+            const dark = document.body.classList.contains("dark");
+            const gridStroke = dark ? "rgba(220,182,140,0.14)" : "rgba(91,62,42,0.14)";
+            const textColor = dark ? "#B2A18E" : "#6B5B4D";
+            const fillColor = dark ? "rgba(232,125,56,0.16)" : "rgba(184,75,18,0.12)";
+
+            let html = "";
+            for (let i = 0; i <= 3; i++) {
+                const val = Math.round(yMin + (ySpan * i) / 3);
+                const y = yAt(val).toFixed(1);
+                html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gridStroke}" stroke-dasharray="3 3" />`;
+                html += `<text x="${padL - 7}" y="${+y + 3}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="${textColor}">${val} m</text>`;
+            }
+
+            for (let i = 0; i <= 4; i++) {
+                const dVal = ((maxDist * i) / 4).toFixed(1);
+                const x = xAt((maxDist * i) / 4).toFixed(1);
+                html += `<text x="${x}" y="${H - 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="${textColor}">${dVal} km</text>`;
+            }
+
+            const areaCoords = pts.map(p => `${xAt(p.dist).toFixed(1)},${yAt(p.ele).toFixed(1)}`).join(" ");
+            html += `<polygon points="${padL},${padT + plotH} ${areaCoords} ${xAt(maxDist).toFixed(1)},${padT + plotH}" fill="${fillColor}" />`;
+
+            segs.forEach(seg => {
+                if (seg.end <= seg.start) return;
+                const d = pts.slice(seg.start, seg.end + 1)
+                    .map((p, i) => `${i === 0 ? "M" : "L"}${xAt(p.dist).toFixed(1)},${yAt(p.ele).toFixed(1)}`)
+                    .join(" ");
+                html += `<path d="${d}" fill="none" stroke="${seg.color}" stroke-width="2.4" stroke-linejoin="round" />`;
+            });
+
+            html += `<line id="elev-cursor-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 2" visibility="hidden" />`;
+            html += `<circle id="elev-cursor-dot" cx="0" cy="0" r="4.8" fill="#FFFDF8" stroke="var(--accent)" stroke-width="2.5" visibility="hidden" />`;
+
+            svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+            svg.innerHTML = html;
+
+            const cursorLine = svg.querySelector("#elev-cursor-line");
+            const cursorDot = svg.querySelector("#elev-cursor-dot");
+
+            function findClosestPt(clientX) {
+                const r = svg.getBoundingClientRect();
+                const relX = ((clientX - r.left) / r.width) * W;
+                const targetDist = Math.max(0, Math.min(maxDist, ((relX - padL) / plotW) * maxDist));
+                let lo = 0, hi = pts.length - 1;
+                while (lo < hi) {
+                    const mid = (lo + hi) >> 1;
+                    if (pts[mid].dist < targetDist) lo = mid + 1;
+                    else hi = mid;
+                }
+                return pts[lo];
+            }
+
+            function setDefaultReadout() {
+                readoutEl.innerHTML = `<span>Min ${Math.round(minE)} m</span><span>Max ${Math.round(maxE)} m</span>`;
+            }
+
+            svg.onmousemove = (e) => {
+                const pt = findClosestPt(e.clientX);
+                if (!pt) return;
+                const cx = xAt(pt.dist).toFixed(1);
+                const cy = yAt(pt.ele).toFixed(1);
+                cursorLine.setAttribute("x1", cx);
+                cursorLine.setAttribute("x2", cx);
+                cursorLine.setAttribute("visibility", "visible");
+                cursorDot.setAttribute("cx", cx);
+                cursorDot.setAttribute("cy", cy);
+                cursorDot.setAttribute("visibility", "visible");
+                readoutEl.innerHTML = `<span>${pt.leg}</span><span>${pt.dist.toFixed(1)} km</span><span>${Math.round(pt.ele)} m</span>`;
+                setScrubMarker(pt.lon, pt.lat);
+            };
+
+            svg.onmouseleave = () => {
+                cursorLine.setAttribute("visibility", "hidden");
+                cursorDot.setAttribute("visibility", "hidden");
+                setDefaultReadout();
+                setScrubMarker(null, null);
+            };
+
+            svg.onclick = (e) => {
+                const pt = findClosestPt(e.clientX);
+                if (!pt) return;
+                stopOrbit();
+                map.easeTo({ center: [pt.lon, pt.lat], zoom: Math.max(map.getZoom(), 14), duration: 700 });
+            };
+
+            setDefaultReadout();
+        }
+
+        /* ---------- Sidebar & Route Rendering ---------- */
+        function renderRouteTabs() {
+            const wrap = document.getElementById("route-switcher");
+            wrap.innerHTML = "";
+            routes.forEach(r => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "route-tab" + (r.id === activeRoute.id ? " active" : "");
+                btn.innerHTML = `${r.shortTitle}<small>${r.year} (${r.stats.distanceKm} km)</small>`;
+                btn.addEventListener("click", () => selectRoute(r.id));
+                wrap.appendChild(btn);
+            });
+        }
+
+        function renderSidebarDetails() {
+            const r = activeRoute;
+            const pStops = getActivePhotoStops();
+            document.getElementById("r-region").textContent = `${r.region} — ${r.year}`;
+            document.getElementById("r-title").textContent = r.title;
+            document.getElementById("r-summary").textContent = r.summary;
+            document.getElementById("s-dist").textContent = `${r.stats.distanceKm} km`;
+            const loopElev = Math.max(r.stats.ascentM, r.stats.descentM);
+            document.getElementById("s-elev-diff").textContent = `± ${loopElev.toLocaleString()} m`;
+            document.getElementById("s-ele").textContent = `${r.stats.minEleM.toLocaleString()}–${r.stats.maxEleM.toLocaleString()} m`;
+            document.getElementById("s-legs").textContent = `${r.legs.length} legs`;
+            document.getElementById("photos-label").textContent = `Photos (${pStops.length})`;
+            document.getElementById("water-label").textContent = `Water (${r.stats.waterSources})`;
+
+            document.getElementById("tab-legs").textContent = `Route Legs (${r.legs.length})`;
+            document.getElementById("tab-stops").textContent = `Waypoints (${r.stops.length + pStops.length})`;
+            document.getElementById("download-gpx").href = r.gpxFile;
+
+            // Legs list with BOTH Ascent (↗) and Descent (↘)!
+            const legWrap = document.getElementById("leg-list");
+            legWrap.innerHTML = "";
+
+            const allBtn = document.createElement("button");
+            allBtn.type = "button";
+            allBtn.className = "leg-btn" + (activeLegIndex === null ? " active" : "");
+            allBtn.innerHTML = `
+                <span class="leg-left"><span class="leg-dot" style="background:var(--accent);"></span><span>All legs combined</span></span>
+                <span class="leg-metrics"><span>${r.stats.distanceKm} km</span></span>
+            `;
+            allBtn.addEventListener("click", () => selectLeg(null));
+            legWrap.appendChild(allBtn);
+
+            r.legs.forEach(leg => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "leg-btn" + (activeLegIndex === leg.index ? " active" : "");
+                btn.innerHTML = `
+                    <span class="leg-left"><span class="leg-dot" style="background:${leg.color};"></span><span>${leg.name}</span></span>
+                    <span class="leg-metrics">
+                        <span>${leg.distanceKm} km</span>
+                        <span class="leg-ascent">\u2197 ${leg.ascentM}m</span>
+                        <span class="leg-descent">\u2198 ${leg.descentM}m</span>
+                    </span>
+                `;
+                btn.addEventListener("click", () => selectLeg(leg.index));
+                legWrap.appendChild(btn);
+            });
+
+            // Curated Trail Photo Highlights (highlighted at top of Waypoints tab)
+            const photoWrap = document.getElementById("photo-stops-wrap");
+            photoWrap.innerHTML = "";
+            if (pStops.length) {
+                const heading = document.createElement("div");
+                heading.className = "stop-subhead";
+                heading.textContent = `Trail Photo Highlights (${pStops.length})`;
+                photoWrap.appendChild(heading);
+
+                const pList = document.createElement("div");
+                pList.className = "stop-list";
+                pStops.forEach(item => {
+                    const pinColor = getLegColor(item);
+                    const cat = getCategoryMeta(item.category);
+                    const card = document.createElement("button");
+                    card.type = "button";
+                    card.className = "photo-stop-card";
+                    card.style.setProperty("--pin-color", pinColor);
+                    card.innerHTML = `
+                        ${item.photo
+                            ? `<img class="photo-stop-thumb" src="${escHtml(item.photo)}" alt="${escHtml(item.title)}" loading="lazy">`
+                            : `<div class="photo-stop-thumb"><i class="fas ${cat.icon}"></i></div>`}
+                        <div style="min-width:0;flex:1;">
+                            <div style="font-weight:700;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.title)}</div>
+                            <div style="font-family:var(--font-mono);font-size:0.71rem;color:var(--ink-muted);margin-top:0.12rem;display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;">
+                                <span>${item.leg ? escHtml(item.leg) + "   " : ""}${item.ele ? item.ele + " m" : ""}</span>
+                                ${item._localFlag ? localFlagHtml(item._localFlag) : ""}
+                                ${item._localPhoto ? `<span class="local-flag dual"><i class="fas fa-lock"></i>+Local Photo</span>` : ""}
+                            </div>
+                        </div>
+                        <span class="photo-stop-cat-chip" title="${escHtml(cat.label)}"><i class="fas ${cat.icon}"></i></span>
+                    `;
+                    card.addEventListener("click", () => {
+                        stopOrbit();
+                        sidebar.classList.remove("open");
+                        if (!showPhotos) {
+                            showPhotos = true;
+                            savePrefs();
+                            syncControlStatesUI();
+                        }
+                        if (activeLegIndex !== null) {
+                            const curLeg = activeRoute.legs.find(l => l.index === activeLegIndex);
+                            if (!curLeg || item.leg !== curLeg.name) {
+                                activeLegIndex = null;
+                                renderSidebarDetails();
+                                if (map.getSource("route-legs")) map.getSource("route-legs").setData(buildLegsGeoJSON(activeRoute));
+                                if (map.getSource("photo-stops")) map.getSource("photo-stops").setData(buildPointsGeoJSON(getFilteredPhotoStops()));
+                                renderElevationChart();
+                            }
+                        }
+                        map.flyTo({ center: [item.lon, item.lat], zoom: Math.max(map.getZoom(), 14.5), pitch: is3D ? 62 : 0, duration: 850 });
+                        openExpandedPhoto([item], 0, false);
+                    });
+                    pList.appendChild(card);
+                });
+                photoWrap.appendChild(pList);
+                document.getElementById("gpx-stops-heading").className = "stop-subhead spaced";
+            } else {
+                document.getElementById("gpx-stops-heading").className = "stop-subhead";
+            }
+
+            // Regular GPX Shelters & Supply Points
+            const stopWrap = document.getElementById("stop-list");
+            stopWrap.innerHTML = "";
+            const iconMap = {
+                shelter: "fa-home",
+                supply: "fa-shopping-basket",
+                parking: "fa-parking",
+                poi: "fa-map-pin"
+            };
+
+            r.stops.forEach(st => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "stop-btn";
+                btn.innerHTML = `
+                    <span class="stop-name-wrap">
+                        <span class="stop-icon ${st.category}"><i class="fas ${iconMap[st.category] || "fa-map-pin"}"></i></span>
+                        <span class="stop-name">${st.name}</span>
+                    </span>
+                    <span class="stop-ele">${st.ele ? st.ele + " m" : ""}</span>
+                `;
+                btn.addEventListener("click", () => {
+                    stopOrbit();
+                    sidebar.classList.remove("open");
+                    map.flyTo({ center: [st.lon, st.lat], zoom: 14.5, pitch: is3D ? 64 : 0, duration: 950 });
+                    openStopPopup(st);
+                });
+                stopWrap.appendChild(btn);
+            });
+        }
+
+        function updateMapSources() {
+            if (!map.getSource("route-legs")) return;
+            closeExpandedPhoto(false);
+            map.getSource("route-legs").setData(buildLegsGeoJSON(activeRoute));
+            map.getSource("route-stops").setData(buildPointsGeoJSON(activeRoute.stops));
+            map.getSource("route-water").setData(buildPointsGeoJSON(activeRoute.waterSources));
+            map.getSource("photo-stops").setData(buildPointsGeoJSON(getFilteredPhotoStops()));
+            setScrubMarker(null, null);
+            popup.remove();
+            rebuildPhotoOverlay(true);
+        }
+
+        function selectRoute(id) {
+            const found = routes.find(r => r.id === id);
+            if (!found) return;
+            activeRoute = found;
+            activeLegIndex = null;
+            savePrefs();
+            renderRouteTabs();
+            renderSidebarDetails();
+            updateMapSources();
+            renderElevationChart();
+            fitToBounds(activeRoute.bounds, activeRoute.defaultPitch, activeRoute.defaultBearing);
+        }
+
+        function selectLeg(legIdx) {
+            activeLegIndex = legIdx;
+            closeExpandedPhoto(false);
+            renderSidebarDetails();
+            if (map.getSource("route-legs")) {
+                map.getSource("route-legs").setData(buildLegsGeoJSON(activeRoute));
+            }
+            if (map.getSource("photo-stops")) {
+                map.getSource("photo-stops").setData(buildPointsGeoJSON(getFilteredPhotoStops()));
+            }
+            renderElevationChart();
+            if (legIdx === null) {
+                fitToBounds(activeRoute.bounds);
+            } else {
+                const leg = activeRoute.legs.find(l => l.index === legIdx);
+                if (leg && leg.points.length) {
+                    fitToBounds(computeBounds(leg.points), activeRoute.defaultPitch, map.getBearing());
+                }
+            }
+            rebuildPhotoOverlay(true);
+        }
+
+        /* ---------- Grouped Controls (Persisted) ---------- */
+        document.querySelectorAll("[data-basemap]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeBasemap = btn.dataset.basemap;
+                savePrefs();
+                syncControlStatesUI();
+                ["topo", "satellite", "relief"].forEach(k => {
+                    if (map.getLayer("layer-" + k)) {
+                        map.setLayoutProperty("layer-" + k, "visibility", k === activeBasemap ? "visible" : "none");
+                    }
+                });
+            });
+        });
+
+        document.getElementById("toggle-3d").addEventListener("click", () => {
+            is3D = !is3D;
+            savePrefs();
+            syncControlStatesUI();
+            if (is3D) {
+                map.setTerrain({ source: "terrain-dem", exaggeration: EXAG_LEVELS[exagIdx] });
+                map.easeTo({ pitch: activeRoute.defaultPitch, bearing: activeRoute.defaultBearing, duration: 750 });
+            } else {
+                stopOrbit();
+                map.setTerrain(null);
+                map.easeTo({ pitch: 0, bearing: 0, duration: 750 });
+            }
+        });
+
+        document.getElementById("exag-btn").addEventListener("click", () => {
+            exagIdx = (exagIdx + 1) % EXAG_LEVELS.length;
+            savePrefs();
+            syncControlStatesUI();
+            if (is3D) map.setTerrain({ source: "terrain-dem", exaggeration: EXAG_LEVELS[exagIdx] });
+        });
+
+        document.getElementById("toggle-photos").addEventListener("click", () => {
+            showPhotos = !showPhotos;
+            savePrefs();
+            syncControlStatesUI();
+            if (!showPhotos) {
+                closeExpandedPhoto(false);
+                clearClusterMarkers();
+            } else {
+                rebuildPhotoOverlay(true);
+            }
+        });
+
+        document.getElementById("toggle-water").addEventListener("click", () => {
+            showWater = !showWater;
+            savePrefs();
+            syncControlStatesUI();
+            if (map.getLayer("water-dots")) {
+                map.setLayoutProperty("water-dots", "visibility", showWater ? "visible" : "none");
+            }
+        });
+
+        function stopOrbit() {
+            orbitActive = false;
+            document.getElementById("orbit-btn").classList.remove("active");
+            if (orbitFrame) { cancelAnimationFrame(orbitFrame); orbitFrame = null; }
+        }
+
+        function tickOrbit() {
+            if (!orbitActive) return;
+            map.setBearing((map.getBearing() + 0.14) % 360);
+            orbitFrame = requestAnimationFrame(tickOrbit);
+        }
+
+        document.getElementById("orbit-btn").addEventListener("click", function () {
+            if (orbitActive) {
+                stopOrbit();
+            } else {
+                if (!is3D) document.getElementById("toggle-3d").click();
+                orbitActive = true;
+                this.classList.add("active");
+                orbitFrame = requestAnimationFrame(tickOrbit);
+            }
+        });
+
+        map.on("mousedown", stopOrbit);
+        map.on("touchstart", stopOrbit);
+
+        document.getElementById("fit-btn-side").addEventListener("click", () => {
+            selectLeg(null);
+            sidebar.classList.remove("open");
+        });
+
+        /* ---------- Boot ---------- */
+        syncControlStatesUI();
+        renderRouteTabs();
+        renderSidebarDetails();
+        renderElevationChart();
+
+        let layersReady = false;
+        function bootMapLayers() {
+            if (layersReady) return;
+            layersReady = true;
+            try {
+                map.setSky({
+                    "sky-color": "#d6c8b4",
+                    "sky-horizon-blend": 0.45,
+                    "horizon-color": "#f6ede0",
+                    "fog-color": "#ece3d5",
+                    "fog-ground-blend": 0.4
+                });
+            } catch (_) {}
+
+            initRouteLayers();
+            fitToBounds(activeRoute.bounds, activeRoute.defaultPitch, activeRoute.defaultBearing);
+            setTimeout(() => rebuildPhotoOverlay(true), 250);
+            setTimeout(() => rebuildPhotoOverlay(false), 1150);
+        }
+
+        map.on("style.load", bootMapLayers);
+        map.on("load", bootMapLayers);
+
+        window.addEventListener("resize", () => {
+            if (activeRoute) renderElevationChart();
+        });
+    })();
+    </script>
+</body>
+</html>
