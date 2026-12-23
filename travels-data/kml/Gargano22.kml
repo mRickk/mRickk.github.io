@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Gargano22 — Gargano Peninsula</name>
+  <description>White-cliff beaches, coastal sea caves, traditional wooden trabucchi, Vieste &amp; Peschici old towns, and the ancient Foresta Umbra beech woods.</description>
+  <Folder><name>Towns &amp; Nature Reserves</name>
+    <Placemark>
+      <name>Abbey of Monte Sacro Ruins</name>
+      <Point><coordinates>16.04302,41.75826,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vieste</name>
+      <Point><coordinates>16.17675,41.88248,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Peschici</name>
+      <Point><coordinates>16.01278,41.9469,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Monte Sant'Angelo</name>
+      <Point><coordinates>15.9677,41.70456,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vico del Gargano</name>
+      <Point><coordinates>15.95962,41.896,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Foresta Umbra Nature Reserve</name>
+      <Point><coordinates>15.99822,41.81486,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sfilzi Nature Reserve</name>
+      <Point><coordinates>16.01657,41.85598,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Historic Landmarks &amp; Trabucchi</name>
+    <Placemark>
+      <name>Cave of St. Michael</name>
+      <Point><coordinates>15.74257,41.84036,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Monte Pucci Coastal Tower</name>
+      <Point><coordinates>15.99065,41.94543,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ondine Coastal Park</name>
+      <Point><coordinates>15.99733,41.94539,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Peschici Castle</name>
+      <Point><coordinates>16.01175,41.94988,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vieste Cathedral (Santa Maria Assunta)</name>
+      <Point><coordinates>16.18062,41.88159,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Staircase of Love (Cristalda &amp; Pizzomunno)</name>
+      <Point><coordinates>16.18011,41.88241,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Church of San Francesco</name>
+      <Point><coordinates>16.18479,41.88308,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Punta San Francesco Trabucco</name>
+      <Point><coordinates>16.18577,41.88296,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Punta Santa Croce Trabucco</name>
+      <Point><coordinates>16.18025,41.88836,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Beaches</name>
+    <Placemark>
+      <name>Vignanotica Beach</name>
+      <Point><coordinates>16.1648,41.76159,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Baia di Campi</name>
+      <Point><coordinates>16.19495,41.81511,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Colombi Beach (Spiaggia dei Colombi)</name>
+      <Point><coordinates>16.15476,41.89869,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Portogreco Beach</name>
+      <Point><coordinates>16.19269,41.79973,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Sea Caves</name>
+    <Placemark>
+      <name>Campana Grande Sea Cave</name>
+      <Point><coordinates>16.16424,41.75702,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Marmi Sea Cave (Grotta dei Marmi)</name>
+      <Point><coordinates>16.19479,41.79689,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sfondata Sea Cave (Grotta Sfondata)</name>
+      <Point><coordinates>16.19441,41.82,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Two Eyes Sea Cave (Grotta dei Due Occhi)</name>
+      <Point><coordinates>16.1938,41.81938,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

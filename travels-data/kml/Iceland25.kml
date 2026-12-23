@@ -1,0 +1,885 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Iceland25 — Iceland Ring Road &amp; Hot Springs</name>
+  <description>14-day self-drive road trip around Iceland combining waterfalls, volcanic canyons, basalt sea cliffs, geothermal hot springs, and official campsites.</description>
+  <Folder><name>Highlights &amp; Nature</name>
+    <Placemark>
+      <name>Hveragerði Geothermal Park</name>
+      <Point><coordinates>-21.18729,64.00073,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykjavík</name>
+      <Point><coordinates>-21.94264,64.14658,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fagradalsfjall</name>
+      <description>Active volcanic area — ~3 km scenic hike (~2h round trip) from trailhead parking.</description>
+      <Point><coordinates>-22.26972,63.89333,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Selfoss</name>
+      <description>Riverside town framed by purple lupine fields in summer.</description>
+      <Point><coordinates>-21.00138,63.93346,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vík í Mýrdal</name>
+      <description>Coastal village beneath sea cliffs and black-sand beaches.</description>
+      <Point><coordinates>-19.00605,63.41863,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Höfn</name>
+      <description>Harbor town on the southeastern coast facing Vatnajökull glaciers.</description>
+      <Point><coordinates>-15.20201,64.2497,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Jökulsárlón</name>
+      <description>Iconic glacial lagoon filled with drifting icebergs from Vatnajökull.</description>
+      <Point><coordinates>-16.23055,64.07845,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Þingvellir National Park</name>
+      <description>Historic parliament site and Mid-Atlantic Ridge tectonic rift valley on the Golden Circle.</description>
+      <Point><coordinates>-21.1304,64.25585,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Geysir</name>
+      <Point><coordinates>-20.30236,64.31037,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gullfoss</name>
+      <description>Massive two-tiered glacial waterfall on the Golden Circle.</description>
+      <Point><coordinates>-20.11995,64.32707,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Seljalandsfoss</name>
+      <description>Scenic waterfall stop.</description>
+      <Point><coordinates>-19.98857,63.61562,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mývatn</name>
+      <description>Volcanic lake surrounded by geothermal fields and pseudocraters.</description>
+      <Point><coordinates>-16.99611,65.60386,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Húsavík</name>
+      <description>Northern whale-watching harbor town with geothermal sea baths.</description>
+      <Point><coordinates>-17.33834,66.04497,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Akureyri</name>
+      <description>Capital of North Iceland nestled at the head of Eyjafjörður.</description>
+      <Point><coordinates>-18.09069,65.68255,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Snæfellsnes</name>
+      <description>Volcanic western peninsula famed for basalt cliffs, lava fields, and coastal villages.</description>
+      <Point><coordinates>-22.64236,64.85073,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dettifoss</name>
+      <description>Europe's most powerful waterfall by discharge volume.</description>
+      <Point><coordinates>-16.38458,65.81467,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ásbyrgi</name>
+      <description>Horseshoe-shaped glacial canyon carpeted in birch woods and moss.</description>
+      <Point><coordinates>-16.50554,66.01777,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vesturdalur</name>
+      <description>Scenic valley trailhead in Vatnajökull National Park.</description>
+      <Point><coordinates>-16.55778,65.93556,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hljóðaklettar</name>
+      <description>Echoing basalt rock formations inside Jökulsárgljúfur.</description>
+      <Point><coordinates>-16.53733,65.93592,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Blönduós</name>
+      <description>Coastal town along northern Route 1.</description>
+      <Point><coordinates>-20.27966,65.66009,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Seyðisfjörður</name>
+      <description>Colorful artsy harbor village tucked deep inside an eastern fjord.</description>
+      <Point><coordinates>-14.01012,65.25985,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kollafjörður</name>
+      <description>Scenic coastal fjord landscape near Reykjavík.</description>
+      <Point><coordinates>-21.79575,64.19978,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fáskrúðsfjörður</name>
+      <description>Quiet Eastfjords fishing village.</description>
+      <Point><coordinates>-14.01211,64.92929,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kálfafellsstaður</name>
+      <description>Scenic glacier-fed coastal plain and lagoon views.</description>
+      <Point><coordinates>-15.87204,64.18291,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dalvík</name>
+      <description>Mountain-ringed northern fjord village.</description>
+      <Point><coordinates>-18.52171,65.9707,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kirkjufell Mountain &amp; Kirkjufellsfoss</name>
+      <description>Iconic arrowhead-shaped peak paired with Kirkjufellsfoss waterfall.</description>
+      <Point><coordinates>-23.30694,64.94167,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Brimketill Lava Rock Pool</name>
+      <Point><coordinates>-22.60597,63.81919,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grænavatn (Green Crater Lake)</name>
+      <Point><coordinates>-22.05483,63.88456,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Brúarárfoss</name>
+      <Point><coordinates>-20.51575,64.2643,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Strokkur Geyser</name>
+      <Point><coordinates>-20.30072,64.31271,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Langjökull</name>
+      <description>Iceland's second-largest ice cap.</description>
+      <Point><coordinates>-20.15315,64.65619,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gljúfrabúi</name>
+      <description>Hidden canyon waterfall tucked inside a mossy cliff alcove right beside Seljalandsfoss.</description>
+      <Point><coordinates>-19.98645,63.62086,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skógar</name>
+      <description>Tiny settlement nestled beneath dramatic mossy cliffs.</description>
+      <Point><coordinates>-19.5002,63.52684,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skógafoss</name>
+      <Point><coordinates>-19.51137,63.53205,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kvernufoss</name>
+      <Point><coordinates>-19.48023,63.52894,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Katla Ice Cave</name>
+      <description>Subglacial volcano ice cave (guided tour required).</description>
+      <Point><coordinates>-18.81961,63.54699,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vík Black Sand Beach (Reynisfjara)</name>
+      <Point><coordinates>-19.01041,63.41426,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dyrhólaey</name>
+      <Point><coordinates>-19.11855,63.40468,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fjaðrárgljúfur</name>
+      <description>Dramatic moss-covered canyon with a 30-minute panoramic rim walk.</description>
+      <Point><coordinates>-18.17182,63.77128,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hjörleifshöfði</name>
+      <description>Promontory rising above the black-sand outwash plain.</description>
+      <Point><coordinates>-18.76667,63.41667,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gígjagjá</name>
+      <description>Sea-eroded rock cavern whose entrance resembles Yoda's silhouette.</description>
+      <Point><coordinates>-18.76456,63.41698,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skaftafell / Vatnajökull National Park</name>
+      <description>Glacier tongue and scenic trails inside Vatnajökull National Park.</description>
+      <Point><coordinates>-16.99989,64.07401,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Svartifoss</name>
+      <description>Waterfall framed by dark hexagonal basalt columns (40–60 min hike).</description>
+      <Point><coordinates>-16.97531,64.02753,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Breiðamerkurjökull</name>
+      <description>Outlet glacier feeding Jökulsárlón (guided glacier hikes only).</description>
+      <Point><coordinates>-16.4,64.15306,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Diamond Beach</name>
+      <description>Black volcanic sand beach scattered with washed-up glacial ice.</description>
+      <Point><coordinates>-16.17766,64.04433,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Múlagljúfur Canyon</name>
+      <description>Hidden mossy highland canyon with dramatic viewpoints.</description>
+      <Point><coordinates>-16.46389,63.98906,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fjallsjökull</name>
+      <description>Glacier tongue spilling into Fjallsárlón glacial lagoon beneath Öræfajökull.</description>
+      <Point><coordinates>-16.40879,64.02005,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Folaldafoss</name>
+      <description>Easy short walk to a scenic Eastfjords waterfall.</description>
+      <Point><coordinates>-14.55944,64.80367,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hallormsstaðaskógur Forest</name>
+      <description>Iceland's largest forest — pleasant lunch stop by Lake Lagarfljót.</description>
+      <Point><coordinates>-14.72083,65.09889,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Snæfellsjökull</name>
+      <description>Glacier-capped stratovolcano at the tip of the Snæfellsnes peninsula.</description>
+      <Point><coordinates>-23.7731,64.8057,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hengifoss</name>
+      <description>One of Iceland's tallest waterfalls, banded with red clay strata (~1h+ hike).</description>
+      <Point><coordinates>-14.88921,65.09514,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Klifbrekku Waterfall</name>
+      <description>Multi-tiered staircase waterfall descending into the fjord.</description>
+      <Point><coordinates>-14.0813,65.17946,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>WWII US Navy Shipwreck</name>
+      <description>Rusted WWII US Navy landing craft wreck on the fjord shore.</description>
+      <Point><coordinates>-14.01091,65.19134,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vestdalsfossar</name>
+      <Point><coordinates>-13.97769,65.28586,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Borgarfjarðarhöfn</name>
+      <description>Prime coastal cliff boardwalk for spotting Atlantic puffins in summer.</description>
+      <Point><coordinates>-13.75452,65.54213,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stuðlafoss Waterfall</name>
+      <description>Basalt-framed waterfall along the scenic trail approaching Stuðlagil Canyon.</description>
+      <Point><coordinates>-15.27404,65.17451,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stuðlagil</name>
+      <description>Turquoise glacial river flowing between towering basalt columns.</description>
+      <Point><coordinates>-15.30718,65.16339,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Námaskarð</name>
+      <description>Mars-like geothermal pass with boiling mud pots and fumaroles.</description>
+      <Point><coordinates>-16.82667,65.64722,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grjótagjá</name>
+      <description>Small volcanic lava cave enclosing a steaming turquoise hot spring.</description>
+      <Point><coordinates>-16.88304,65.62623,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mývatn Nature Baths</name>
+      <description>Geothermal silica lagoon overlooking Lake Mývatn.</description>
+      <Point><coordinates>-16.84761,65.63089,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hverfjall Volcano Trail</name>
+      <Point><coordinates>-16.87472,65.61351,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Goðafoss</name>
+      <description>Curved 'Waterfall of the Gods' in northern Iceland.</description>
+      <Point><coordinates>-17.55019,65.68278,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Krafla</name>
+      <description>Volcanic caldera featuring the turquoise Víti crater lake.</description>
+      <Point><coordinates>-16.75442,65.71712,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hverir</name>
+      <description>Active sulfur mud-pool and steam-vent geothermal area.</description>
+      <Point><coordinates>-16.80931,65.64091,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykjafoss</name>
+      <description>Waterfall paired with a nearby natural riverside hot spring.</description>
+      <Point><coordinates>-19.39622,65.49232,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hofsós</name>
+      <description>Quiet northern fishing village with an infinity cliffside pool.</description>
+      <Point><coordinates>-19.41201,65.89771,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Staðarbjörg Basalt Columns</name>
+      <description>Geometric hexagonal basalt sea cliffs along the shore.</description>
+      <Point><coordinates>-19.4108,65.89512,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dynjandi</name>
+      <description>Iconic 100 m bridal-veil tiered waterfall cascading down the Westfjords cliffs.</description>
+      <Point><coordinates>-23.19857,65.7326,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Látrabjarg</name>
+      <Point><coordinates>-24.5317,65.50257,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rauðisandur</name>
+      <description>Wide golden-red sand beach in the Westfjords.</description>
+      <Point><coordinates>-23.98784,65.46538,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Eiríksstaðir - Viking Longhouse</name>
+      <description>Reconstructed turf longhouse at Erik the Red's historic homestead.</description>
+      <Point><coordinates>-21.53861,65.05864,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Djúpalónssandur</name>
+      <description>Black-pebble volcanic cove with historic shipwreck remains.</description>
+      <Point><coordinates>-23.91218,64.7493,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lóndrangar</name>
+      <description>Twin volcanic sea stacks rising from the North Atlantic.</description>
+      <Point><coordinates>-23.78461,64.73253,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Krauma</name>
+      <description>Geothermal baths fed by Europe's most powerful hot spring.</description>
+      <Point><coordinates>-21.41119,64.66448,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hraunfossar</name>
+      <description>Clear spring streams pouring directly out of a porous lava field.</description>
+      <Point><coordinates>-20.97717,64.7029,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Barnafoss</name>
+      <description>Electric-blue glacial rapids rushing through a narrow basalt gorge.</description>
+      <Point><coordinates>-20.97235,64.70191,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Glymur Waterfall</name>
+      <description>Iceland's second-highest waterfall (~198 m) — rewarding canyon hike.</description>
+      <Point><coordinates>-21.25174,64.39112,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Faxafoss</name>
+      <Point><coordinates>-20.33675,64.22507,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gerðuberg Cliffs</name>
+      <Point><coordinates>-22.35891,64.86066,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vaðlafoss</name>
+      <Point><coordinates>-22.58497,64.86856,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Öxarfjörður Coastal Viewpoint</name>
+      <description>Coastal viewpoint known for summer puffin sightings.</description>
+      <Point><coordinates>-16.99006,66.17902,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gufufoss</name>
+      <Point><coordinates>-14.12123,65.23052,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ytri Tunga</name>
+      <description>Golden-sand beach famous for wild harbor seals lounging on the rocks.</description>
+      <Point><coordinates>-23.08032,64.80274,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fardagafoss</name>
+      <Point><coordinates>-14.31518,65.26861,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Hot Springs</name>
+    <Placemark>
+      <name>Landbrotalaug Hot Springs</name>
+      <Point><coordinates>-22.31843,64.83225,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Biskupslaug Reykir</name>
+      <Point><coordinates>-19.08681,65.66017,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Askja</name>
+      <Point><coordinates>-16.74853,65.01105,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Foss</name>
+      <Point><coordinates>-18.05935,65.69388,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Galtahryggjarlaug</name>
+      <Point><coordinates>-22.67758,65.83977,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Geothermal Goldfish Pond</name>
+      <Point><coordinates>-17.35685,66.01534,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kerlingarfjöll Hot Spring</name>
+      <Point><coordinates>-19.29902,64.66887,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Landmannalaugar Hot Spring</name>
+      <Point><coordinates>-19.06205,63.99196,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Laugavallalaug</name>
+      <Point><coordinates>-15.76244,65.0066,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykjadalur Hot River</name>
+      <Point><coordinates>-21.22306,64.04868,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skátalaug</name>
+      <Point><coordinates>-22.04332,63.90393,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Strútslaug</name>
+      <Point><coordinates>-18.94722,63.87611,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sturlungalaug</name>
+      <Point><coordinates>-22.28375,64.8696,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Brúarpotturinn</name>
+      <Point><coordinates>-23.91042,65.65661,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Drangsnes</name>
+      <Point><coordinates>-21.44825,65.68821,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gjörvidalslaug</name>
+      <Point><coordinates>-22.44561,65.82657,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Guðrúnarlaug</name>
+      <Point><coordinates>-21.80337,65.24605,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grettislaug Hot Spring</name>
+      <Point><coordinates>-19.73652,65.88223,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gvendarlaug</name>
+      <Point><coordinates>-21.52002,65.78093,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hauganes Hot Pots</name>
+      <Point><coordinates>-18.30409,65.9225,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grafarlaug</name>
+      <Point><coordinates>-21.51667,64.96667,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hjalteyri Hot Tub</name>
+      <Point><coordinates>-18.19282,65.85086,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hellulaug</name>
+      <Point><coordinates>-23.15948,65.57716,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hoffell Hot Tubs</name>
+      <Point><coordinates>-15.39237,64.39926,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hörgshlíðarlaug</name>
+      <Point><coordinates>-22.62884,65.83105,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hrunalaug</name>
+      <Point><coordinates>-20.25512,64.13277,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hveravellir Geothermal Pool</name>
+      <Point><coordinates>-19.55483,64.86556,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Krosslaug Hot Pot (West)</name>
+      <Point><coordinates>-21.20479,64.50499,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Krosslaug Hot Spring (Westfjords)</name>
+      <Point><coordinates>-23.40528,65.51943,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Heydalur</name>
+      <Point><coordinates>-22.68286,65.84076,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Krossneslaug</name>
+      <Point><coordinates>-21.508,66.0556,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kualaug</name>
+      <Point><coordinates>-20.28206,64.32675,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kvika Footbath</name>
+      <description>Small coastal geothermal footbath in Reykjavík.</description>
+      <Point><coordinates>-22.00827,64.16238,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Laugafell</name>
+      <Point><coordinates>-18.31333,65.00361,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Laugarfell</name>
+      <Point><coordinates>-15.35201,64.88605,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Marteinslaug</name>
+      <Point><coordinates>-20.27921,64.32697,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykjafjarðarlaug</name>
+      <Point><coordinates>-23.46911,65.62312,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nauteyrarlaug</name>
+      <Point><coordinates>-22.34033,65.91738,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Seljavallalaug</name>
+      <Point><coordinates>-19.60731,63.56619,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pollurinn</name>
+      <Point><coordinates>-23.89486,65.64909,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Snorralaug</name>
+      <Point><coordinates>-21.29114,64.66401,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sæberg Hot Tubs</name>
+      <Point><coordinates>-21.1098,65.25891,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fosslaug</name>
+      <Point><coordinates>-19.38359,65.49422,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Djúpavogskörin</name>
+      <Point><coordinates>-14.34129,64.65394,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Campsites</name>
+    <Placemark>
+      <name>Hvolsvöllur Camp Site</name>
+      <Point><coordinates>-20.23872,63.74992,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sólbrekka Campsite</name>
+      <Point><coordinates>-13.79523,65.20294,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stafafell Nature Park + Camping</name>
+      <Point><coordinates>-14.84391,64.41967,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skaftafell Camping</name>
+      <Point><coordinates>-16.96929,64.01611,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dalvík Campsite</name>
+      <Point><coordinates>-18.53399,65.96799,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skógar Campsite</name>
+      <Point><coordinates>-19.51268,63.52795,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Hamrar</name>
+      <Point><coordinates>-18.10501,65.64801,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fossardalur Campsite</name>
+      <Point><coordinates>-14.49859,64.75579,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Haukafell Campground</name>
+      <Point><coordinates>-15.5027,64.34542,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Svinafell Campground</name>
+      <Point><coordinates>-16.85313,63.97908,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Húsavík Campground</name>
+      <Point><coordinates>-17.34392,66.05176,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ásbrandsstaðir Campsite</name>
+      <Point><coordinates>-14.91952,65.70432,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Höfn</name>
+      <Point><coordinates>-15.20303,64.25832,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Varmahlíð Campground</name>
+      <Point><coordinates>-19.44592,65.55238,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hlíð Campsite (Mývatn)</name>
+      <Point><coordinates>-16.91786,65.64922,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camp Egilsstadir and Egilsstadastofa Visitor Center</name>
+      <Point><coordinates>-14.40706,65.25837,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gesthús Selfoss</name>
+      <Point><coordinates>-20.98883,63.93305,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Eyrarbakki Campsite</name>
+      <Point><coordinates>-21.16648,63.86753,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Happy Campsite Keflavik</name>
+      <Point><coordinates>-22.50863,63.97089,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Þakgil</name>
+      <Point><coordinates>-18.88874,63.53094,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Þorisstaðir</name>
+      <Point><coordinates>-21.56526,64.43514,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hafnarfjörður Camping</name>
+      <Point><coordinates>-21.96595,64.07564,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykjavík Campsite</name>
+      <Point><coordinates>-21.87602,64.14615,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykjamörk Hveragerði Campsite</name>
+      <Point><coordinates>-21.18165,63.99893,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ásbyrgi Campground</name>
+      <description>Seasonal campsite (typically opens mid-to-late May).</description>
+      <Point><coordinates>-16.49676,66.02599,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Campsite Húni</name>
+      <Point><coordinates>-20.20838,65.54142,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hvammstangi Campground</name>
+      <Point><coordinates>-20.9295,65.4023,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Borðeyri</name>
+      <Point><coordinates>-21.09651,65.21131,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Búðardalur</name>
+      <Point><coordinates>-21.76788,65.10817,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hallkelsstaðahlíð</name>
+      <Point><coordinates>-22.15221,64.90422,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Snorrastadir Farm Holidays</name>
+      <Point><coordinates>-22.30475,64.77311,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Varmaland Campsite</name>
+      <Point><coordinates>-21.5927,64.69092,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Borgarnes Camping</name>
+      <Point><coordinates>-21.90833,64.55192,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Akranes Campsite</name>
+      <Point><coordinates>-22.06754,64.32606,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Campsite Mosfellsbær</name>
+      <Point><coordinates>-21.69184,64.17243,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Úthlíð Camping Ground</name>
+      <Point><coordinates>-20.44242,64.27571,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Geysir Campsite</name>
+      <Point><coordinates>-20.3051,64.30988,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skjól Campground</name>
+      <description>Official campsite along the Golden Circle (typical check-in 17:00–22:00).</description>
+      <Point><coordinates>-20.23382,64.31118,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Úlfljótsvatn Campground</name>
+      <Point><coordinates>-21.04612,64.09623,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Laugarvatn Campsite</name>
+      <Point><coordinates>-20.73309,64.22207,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hegranes</name>
+      <Point><coordinates>-19.50833,65.715,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grindavík Campsite</name>
+      <Point><coordinates>-22.42187,63.84299,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Álfaskeið Campground</name>
+      <Point><coordinates>-20.42232,64.08677,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Patreksfjörður Campground</name>
+      <description>Seasonal campsite (typically opens mid-May).</description>
+      <Point><coordinates>-23.97432,65.59176,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bolungarvík Pool &amp; Campsite</name>
+      <description>Seasonal campsite (typically opens mid-May).</description>
+      <Point><coordinates>-23.25323,66.15548,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grundarfjörður Campsite (near Kirkjufell)</name>
+      <Point><coordinates>-23.25816,64.92059,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Reykhólar Pool &amp; Campsite</name>
+      <Point><coordinates>-22.20195,65.4462,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Drangsnes Pool &amp; Campsite</name>
+      <Point><coordinates>-21.43821,65.6896,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Skagaströnd Campsite</name>
+      <description>Seasonal campsite (typically opens early June).</description>
+      <Point><coordinates>-20.2929,65.82585,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Siglufjörður Campsite</name>
+      <Point><coordinates>-18.91011,66.14959,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ólafsfjörður Campsite</name>
+      <Point><coordinates>-18.64893,66.07119,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kópasker Camping Ground</name>
+      <Point><coordinates>-16.44335,66.30123,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Raufarhöfn Campsite</name>
+      <Point><coordinates>-15.94208,66.44781,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Möðrudalur Campsite</name>
+      <description>Seasonal campsite (typically opens mid-to-late May).</description>
+      <Point><coordinates>-15.88302,65.3752,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Þórshöfn Camping</name>
+      <Point><coordinates>-15.32839,66.19861,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kleifar Campsite</name>
+      <Point><coordinates>-18.05722,63.80108,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gaddstaðaflatir Campsite</name>
+      <description>Seasonal campsite (typically opens mid-May).</description>
+      <Point><coordinates>-20.40027,63.82924,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stokkseyri Camping</name>
+      <Point><coordinates>-21.0544,63.83633,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Þorlákshöfn Camping</name>
+      <Point><coordinates>-21.37993,63.85258,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sandgerði Campsite</name>
+      <Point><coordinates>-22.6975,64.03966,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Bakkafjörður</name>
+      <Point><coordinates>-14.80293,66.0369,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Faxi Campsite</name>
+      <description>Seasonal campsite (typically opens mid-to-late May).</description>
+      <Point><coordinates>-20.33707,64.22792,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Seyðisfjörður Campsite</name>
+      <Point><coordinates>-14.01116,65.26046,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sælureiturinn Árblik</name>
+      <Point><coordinates>-21.64998,65.01929,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stuðlagil Campsite</name>
+      <Point><coordinates>-15.31157,65.16439,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Tálknafjörður Campsite</name>
+      <Point><coordinates>-23.84672,65.62935,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Tunguskógur Campground</name>
+      <Point><coordinates>-23.20397,66.06033,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Scenic Route Segments</name>
+    <Placemark>
+      <name>Days 1–3 · Reykjanes &amp; Golden Circle</name>
+      <LineString><coordinates>-22.5085,63.97105,0 -22.51363,63.96816,0 -22.42021,63.96147,0 -22.42855,63.94608,0 -22.41991,63.91034,0 -22.42117,63.89396,0 -22.42588,63.88905,0 -22.42148,63.87633,0 -22.42679,63.8606,0 -22.43853,63.85561,0 -22.43206,63.85193,0 -22.43466,63.84307,0 -22.3836,63.84416,0 -22.32267,63.86666,0 -22.31643,63.86627,0 -22.31033,63.8547,0 -22.30047,63.85171,0 -22.24425,63.85454,0 -22.2096,63.84915,0 -22.07183,63.85612,0 -21.99035,63.85029,0 -21.93683,63.85419,0 -21.85063,63.86961,0 -21.77877,63.87081,0 -21.7388,63.86419,0 -21.67136,63.83609,0 -21.63288,63.83174,0 -21.57854,63.84027,0 -21.51493,63.84206,0 -21.41319,63.85454,0 -21.39062,63.86291,0 -21.37568,63.88378,0 -21.36422,63.89162,0 -21.26286,63.8862,0 -21.21863,63.87806,0 -21.19611,63.88004,0 -21.1215,63.86011,0 -21.11033,63.86051,0 -21.09328,63.84594,0 -21.05551,63.83522,0 -21.09328,63.84594,0 -21.11033,63.86051,0 -21.06387,63.90604,0 -21.00425,63.93723,0 -20.77996,63.94325,0 -20.63491,63.96304,0 -20.56339,63.98928,0 -20.52197,64.02337,0 -20.45414,64.03418,0 -20.33994,64.06322,0 -20.31858,64.08134,0 -20.33077,64.10399,0 -20.31928,64.11358,0 -20.31638,64.12758,0 -20.26561,64.14045,0 -20.25399,64.13754,0 -20.25783,64.13322,0 -20.25399,64.13754,0 -20.26561,64.14045,0 -20.31638,64.12758,0 -20.33607,64.14459,0 -20.37018,64.15938,0 -20.38206,64.17225,0 -20.38248,64.18119,0 -20.41177,64.18996,0 -20.3755,64.21374,0 -20.33868,64.22592,0 -20.33437,64.23888,0 -20.32219,64.24991,0 -20.32321,64.25409,0 -20.35768,64.2733,0 -20.38285,64.27093,0 -20.42932,64.27695,0 -20.46487,64.26641,0 -20.5049,64.24258,0 -20.52424,64.24041,0 -20.5049,64.24258,0 -20.4656,64.26607,0 -20.43376,64.27632,0 -20.38285,64.27093,0 -20.35596,64.27374,0 -20.34127,64.28451,0 -20.32857,64.3029,0 -20.29661,64.31206,0 -20.27186,64.31435,0 -20.16976,64.3057,0 -20.12956,64.3252,0 -20.16976,64.3057,0 -20.27186,64.31435,0 -20.29661,64.31206,0 -20.32857,64.3029,0 -20.34127,64.28451,0 -20.35647,64.27358,0 -20.38285,64.27093,0 -20.43376,64.27632,0 -20.4656,64.26607,0 -20.5049,64.24258,0 -20.54957,64.23916,0 -20.57555,64.22522,0 -20.61607,64.22311,0 -20.63165,64.22569,0 -20.64288,64.236,0 -20.69365,64.23997,0 -20.71556,64.23047,0 -20.73814,64.21323,0 -20.80344,64.20203,0 -20.86101,64.20014,0 -20.92951,64.19162,0 -21.02506,64.19625,0 -21.05452,64.22153,0 -21.05087,64.22979,0 -21.03025,64.23364,0 -21.0228,64.25152,0 -21.02929,64.25771,0 -21.04982,64.26088,0 -21.08532,64.27925,0 -21.10326,64.27703,0 -21.1421,64.25547,0 -21.18404,64.24275,0 -21.19976,64.2299,0 -21.25708,64.21205,0 -21.29982,64.20914,0 -21.34495,64.21462,0 -21.35169,64.22915,0 -21.35286,64.24468,0 -21.38108,64.27114,0 -21.4102,64.28869,0 -21.48616,64.30188,0 -21.49739,64.30689,0 -21.50516,64.32688,0 -21.53084,64.33721,0 -21.56304,64.34267,0 -21.60805,64.34219,0 -21.6425,64.35596,0 -21.59091,64.36464,0 -21.53506,64.35908,0 -21.51673,64.36228,0 -21.44632,64.35383,0 -21.40993,64.35746,0 -21.408,64.36144,0 -21.41705,64.36853,0 -21.38538,64.37869,0 -21.35864,64.38118,0 -21.3552,64.38558,0 -21.29334,64.38513,0 -21.37511,64.38905,0 -21.41922,64.38643,0 -21.44345,64.3974,0 -21.51908,64.39757,0 -21.59865,64.41002,0 -21.6502,64.40937,0 -21.70733,64.39315,0 -21.78259,64.39491,0 -21.83914,64.38617,0 -21.85609,64.39464,0 -21.90629,64.4019,0 -21.92194,64.41502,0 -21.95644,64.42817,0 -21.96458,64.4713,0 -21.93989,64.49606,0 -21.9161,64.51001,0 -21.8874,64.51771,0 -21.88441,64.52915,0 -21.9056,64.53901,0 -21.91066,64.54823,0 -21.89033,64.56988,0 -21.82951,64.59703,0 -21.82079,64.60761,0 -21.79042,64.61834,0 -21.77264,64.62906,0 -21.76238,64.64318,0 -21.74782,64.64616,0 -21.72977,64.65699,0 -21.71242,64.65917,0 -21.70053,64.66684,0 -21.66847,64.67342,0 -21.60512,64.71882,0 -21.57777,64.74818,0 -21.55118,64.76531,0 -21.50825,64.78005,0 -21.50402,64.78759,0 -21.49347,64.79234,0 -21.4649,64.80104,0 -21.47433,64.80425,0 -21.47028,64.81537,0 -21.49262,64.83529,0 -21.48971,64.84196,0 -21.51988,64.86282,0 -21.51695,64.86752,0 -21.52032,64.87288,0 -21.5143,64.87722,0 -21.51666,64.88199,0 -21.51317,64.88732,0 -21.51737,64.89369,0 -21.51353,64.90489,0 -21.54667,64.9325,0 -21.55193,64.94644,0 -21.54881,64.96836,0 -21.62291,64.9962,0 -21.64984,65.01886,0 -21.69214,65.03874,0 -21.69583,65.04433,0 -21.75247,65.0251,0 -21.75402,65.01994,0 -21.80638,65.0101,0 -21.84964,65.01165,0 -21.89412,65.00596,0 -22.11292,65.02563,0 -22.20338,65.02473,0 -22.21997,65.01891,0 -22.23573,64.99936,0 -22.23773,64.94999,0 -22.22917,64.94054,0 -22.25511,64.9198,0 -22.23711,64.91777,0 -22.21954,64.90896,0 -22.21645,64.90161,0 -22.22314,64.89396,0 -22.20645,64.88538,0 -22.20654,64.87914,0 -22.18571,64.86932,0 -22.18464,64.86485,0 -22.22741,64.83329,0 -22.27413,64.82537,0 -22.29532,64.83568,0 -22.33687,64.84612,0 -22.36937,64.84647,0 -22.37358,64.85411,0 -22.35898,64.86069,0</coordinates></LineString>
+    </Placemark>
+    <Placemark>
+      <name>Days 4–6 · Snæfellsnes &amp; North Iceland</name>
+      <LineString><coordinates>-22.29054,64.83391,0 -22.33979,64.84661,0 -22.40838,64.84708,0 -22.43371,64.84351,0 -22.46425,64.82666,0 -22.49119,64.82243,0 -22.59,64.84222,0 -22.64049,64.84157,0 -22.67272,64.84849,0 -22.71758,64.85031,0 -22.74697,64.84788,0 -22.77583,64.83701,0 -22.82055,64.83391,0 -22.92115,64.83321,0 -22.93901,64.83936,0 -22.96191,64.83744,0 -22.97507,64.83191,0 -22.97877,64.82403,0 -23.00215,64.8095,0 -23.02522,64.80645,0 -23.07393,64.80895,0 -23.0812,64.80334,0 -23.07393,64.80895,0 -23.10683,64.80673,0 -23.12306,64.81319,0 -23.23178,64.82853,0 -23.27721,64.83041,0 -23.31673,64.84085,0 -23.37533,64.8448,0 -23.40691,64.8376,0 -23.45581,64.83617,0 -23.477,64.84232,0 -23.48024,64.84744,0 -23.5062,64.85117,0 -23.51521,64.86125,0 -23.5837,64.87133,0 -23.58698,64.87748,0 -23.57916,64.88112,0 -23.60437,64.88788,0 -23.57973,64.90367,0 -23.52476,64.91867,0 -23.49568,64.94387,0 -23.47893,64.94925,0 -23.39197,64.94408,0 -23.29116,64.92219,0 -23.23954,64.92129,0 -23.21006,64.92583,0 -23.19898,64.94145,0 -23.15934,64.95163,0 -23.13456,64.9658,0 -23.04098,64.95592,0 -23.01631,64.96667,0 -22.97298,64.96465,0 -22.93498,64.97318,0 -22.88316,64.96597,0 -22.83265,64.98327,0 -22.78699,64.9879,0 -22.76114,64.99901,0 -22.7422,64.99517,0 -22.70875,65.00225,0 -22.64814,64.98639,0 -22.61732,64.98833,0 -22.60749,64.97788,0 -22.57859,64.96844,0 -22.56693,64.97117,0 -22.60768,64.99972,0 -22.60579,65.00789,0 -22.59504,65.01325,0 -22.54713,65.01966,0 -22.54755,65.02439,0 -22.54144,65.02844,0 -22.54925,65.03438,0 -22.5176,65.04227,0 -22.40605,65.03811,0 -22.31394,65.05068,0 -22.27045,65.04252,0 -22.2187,65.01976,0 -22.19668,65.02535,0 -22.11292,65.02563,0 -21.90369,65.00603,0 -21.84964,65.01165,0 -21.80501,65.01027,0 -21.75209,65.02044,0 -21.75247,65.0251,0 -21.69583,65.04433,0 -21.69895,65.05097,0 -21.69509,65.05225,0 -21.59297,65.05978,0 -21.53858,65.05823,0 -21.59297,65.05978,0 -21.69895,65.05097,0 -21.76479,65.06374,0 -21.7756,65.07588,0 -21.66039,65.12366,0 -21.6182,65.13102,0 -21.58554,65.1466,0 -21.54298,65.15665,0 -21.4482,65.20043,0 -21.36316,65.2134,0 -21.30871,65.2062,0 -21.26754,65.21311,0 -21.23767,65.22359,0 -21.16883,65.22767,0 -21.12646,65.22491,0 -21.10251,65.21442,0 -21.09366,65.15907,0 -21.07613,65.14666,0 -21.06095,65.15285,0 -21.05753,65.16152,0 -21.05995,65.19968,0 -21.07312,65.22773,0 -21.08992,65.24488,0 -21.09018,65.26569,0 -21.07334,65.27586,0 -20.91389,65.32256,0 -20.89644,65.33392,0 -20.89574,65.34672,0 -20.88138,65.35308,0 -20.78623,65.34461,0 -20.7522,65.35351,0 -20.72475,65.35226,0 -20.6606,65.36179,0 -20.64508,65.37113,0 -20.64576,65.38963,0 -20.62996,65.41032,0 -20.59532,65.42734,0 -20.58847,65.43776,0 -20.57029,65.44868,0 -20.51695,65.46743,0 -20.43916,65.48289,0 -20.38837,65.50395,0 -20.37105,65.50443,0 -20.33698,65.51411,0 -20.34307,65.53228,0 -20.34037,65.54055,0 -20.34531,65.54815,0 -20.34037,65.56155,0 -20.30255,65.61779,0 -20.29155,65.64998,0 -20.2798,65.65913,0 -20.26188,65.66402,0 -20.27901,65.67416,0 -20.27437,65.69293,0 -20.25465,65.71006,0 -20.22596,65.71988,0 -20.24306,65.73074,0 -20.24295,65.73996,0 -20.26059,65.76178,0 -20.25607,65.78043,0 -20.26456,65.80876,0 -20.27882,65.82549,0 -20.29258,65.82573,0 -20.27882,65.82549,0 -20.26456,65.80876,0 -20.25607,65.78043,0 -20.26059,65.76178,0 -20.24295,65.73996,0 -20.24306,65.73074,0 -20.22596,65.71988,0 -20.25465,65.71006,0 -20.2713,65.69682,0 -20.27764,65.67193,0 -20.26531,65.66445,0 -20.2391,65.66675,0 -20.18268,65.65272,0 -20.13515,65.61592,0 -20.1011,65.5965,0 -20.04148,65.5797,0 -19.98119,65.56907,0 -19.86232,65.52221,0 -19.79826,65.52482,0 -19.75585,65.51044,0 -19.69453,65.50912,0 -19.6743,65.5183,0 -19.6245,65.5202,0 -19.5869,65.51538,0 -19.51622,65.53038,0 -19.48345,65.54916,0 -19.46787,65.54417,0 -19.44057,65.54665,0 -19.39685,65.50956,0 -19.388,65.49256,0 -19.39685,65.50956,0 -19.43371,65.53718,0 -19.44505,65.55349,0 -19.39556,65.54814,0 -19.34788,65.55183,0 -19.29907,65.51417,0 -19.28053,65.48029,0 -19.24039,65.4588,0 -19.17879,65.43638,0 -19.07687,65.42714,0 -18.97992,65.45311,0 -18.91744,65.4621,0 -18.82436,65.46188,0 -18.75359,65.46854,0 -18.6951,65.46804,0 -18.67168,65.47282,0 -18.62459,65.49809,0 -18.59787,65.52021,0 -18.57837,65.52844,0 -18.55029,65.5531,0 -18.54228,65.57915,0 -18.51861,65.5928,0 -18.50272,65.61409,0 -18.48031,65.63101,0 -18.41579,65.66955,0 -18.40653,65.68522,0 -18.3568,65.71109,0 -18.25976,65.74633,0 -18.22879,65.7483,0 -18.2011,65.74359,0 -18.15248,65.70329,0 -18.09232,65.68586,0 -18.0826,65.67027,0 -18.0587,65.66861,0 -18.04475,65.67279,0 -18.05406,65.69243,0 -18.0504,65.69663,0 -17.92179,65.72571,0 -17.91741,65.74255,0 -17.90845,65.74627,0 -17.88754,65.74704,0 -17.79261,65.72126,0 -17.75049,65.71456,0 -17.72417,65.71513,0 -17.60469,65.70177,0 -17.53914,65.68653,0 -17.54819,65.68307,0 -17.51343,65.68888,0 -17.47693,65.70916,0 -17.4673,65.72246,0 -17.44654,65.728,0 -17.43931,65.73406,0 -17.41843,65.73158,0 -17.40774,65.73825,0 -17.3752,65.7248,0 -17.35047,65.69607,0 -17.34331,65.67893,0 -17.28708,65.65905,0 -17.26579,65.64721,0 -17.24557,65.62301,0 -17.22068,65.61922,0 -17.19345,65.5965,0 -17.13697,65.58548,0 -17.11949,65.59846,0 -17.09817,65.60365,0 -17.08566,65.61239,0 -17.02752,65.61838,0 -17.02497,65.62585,0 -17.00135,65.63727,0 -16.9985,65.64726,0 -16.97503,65.66064,0 -16.93871,65.65442,0 -16.91076,65.63996,0 -16.83803,65.64026,0 -16.82666,65.64721,0 -16.84269,65.63933,0 -16.91076,65.63996,0 -16.93871,65.65442,0 -16.99774,65.66745,0 -17.02163,65.69027,0 -17.07282,65.72355,0 -17.14434,65.75224,0 -17.16464,65.76602,0 -17.26243,65.80375,0 -17.29099,65.83239,0 -17.30318,65.85559,0 -17.31792,65.87088,0 -17.3195,65.88619,0 -17.31108,65.91071,0 -17.30237,65.92156,0 -17.31404,65.94729,0 -17.33051,65.95833,0 -17.384,65.97112,0 -17.37805,65.98254,0 -17.37944,65.99422,0 -17.36561,66.00451,0 -17.34239,66.04129,0 -17.3458,66.05018,0 -17.34225,66.06445,0 -17.31656,66.09051,0 -17.26291,66.1078,0 -17.2395,66.12341,0 -17.23465,66.13049,0 -17.24413,66.1522,0 -17.23774,66.1596,0 -17.21454,66.16965,0 -17.17527,66.17609,0 -17.13323,66.19844,0 -17.04185,66.20152,0 -17.00369,66.19188,0 -16.98901,66.18397,0 -16.99185,66.17511,0 -16.98369,66.15331,0 -16.95219,66.13738,0 -16.9509,66.12573,0 -16.91376,66.11669,0 -16.89089,66.10058,0 -16.74928,66.07807,0 -16.68746,66.07346,0 -16.63487,66.05399,0 -16.52392,66.03298,0 -16.5648,66.02461,0 -16.57323,66.01905,0 -16.57564,66.0073,0 -16.56157,65.98601,0 -16.55514,65.96342,0 -16.56091,65.94951,0 -16.5711,65.93922,0 -16.56004,65.93961,0 -16.56038,65.93505,0</coordinates></LineString>
+    </Placemark>
+    <Placemark>
+      <name>Days 7–11 · Eastfjords &amp; South Coast</name>
+      <LineString><coordinates>-16.39964,65.81161,0 -16.40475,65.81071,0 -16.41203,65.81774,0 -16.44199,65.81512,0 -16.44463,65.80351,0 -16.43911,65.78004,0 -16.40691,65.7721,0 -16.38257,65.75833,0 -16.38542,65.74595,0 -16.39973,65.73717,0 -16.39918,65.72625,0 -16.41465,65.71593,0 -16.40345,65.69921,0 -16.39258,65.69492,0 -16.37194,65.67381,0 -16.36879,65.66142,0 -16.37897,65.64939,0 -16.28299,65.63626,0 -16.22503,65.61861,0 -16.19782,65.61914,0 -16.18578,65.62592,0 -16.17315,65.62551,0 -16.12897,65.59626,0 -16.09029,65.58722,0 -16.00842,65.55795,0 -15.99116,65.54548,0 -15.98851,65.52415,0 -15.98182,65.51019,0 -15.96563,65.48657,0 -15.94888,65.47214,0 -15.95624,65.44802,0 -15.95206,65.44371,0 -15.90879,65.43933,0 -15.75469,65.46424,0 -15.68516,65.46504,0 -15.61361,65.45491,0 -15.54289,65.45505,0 -15.50806,65.45931,0 -15.49309,65.4527,0 -15.48116,65.43383,0 -15.4371,65.41729,0 -15.42234,65.37227,0 -15.40008,65.35839,0 -15.39268,65.34281,0 -15.32462,65.30732,0 -15.25924,65.29842,0 -15.14753,65.31096,0 -15.17194,65.30149,0 -15.19254,65.27273,0 -15.19725,65.25538,0 -15.21436,65.2307,0 -15.23287,65.21859,0 -15.25637,65.19031,0 -15.30808,65.17041,0 -15.31309,65.16486,0 -15.30808,65.17041,0 -15.25637,65.19031,0 -15.23287,65.21859,0 -15.21436,65.2307,0 -15.19725,65.25538,0 -15.19592,65.26614,0 -15.18155,65.29074,0 -15.16045,65.30676,0 -15.10491,65.31947,0 -15.07582,65.3306,0 -14.98569,65.34977,0 -14.71021,65.38278,0 -14.62739,65.41241,0 -14.61287,65.42817,0 -14.59834,65.43155,0 -14.58905,65.42927,0 -14.5842,65.41687,0 -14.54378,65.40699,0 -14.52635,65.36353,0 -14.50523,65.35533,0 -14.46035,65.30145,0 -14.4455,65.29764,0 -14.41478,65.27657,0 -14.4054,65.26761,0 -14.40707,65.26206,0 -14.45491,65.235,0 -14.48595,65.20779,0 -14.49847,65.18813,0 -14.51783,65.17512,0 -14.57478,65.17599,0 -14.59326,65.17235,0 -14.60747,65.16076,0 -14.68935,65.13207,0 -14.71538,65.10898,0 -14.74971,65.09242,0 -14.83177,65.06973,0 -14.85195,65.06963,0 -14.87001,65.07582,0 -14.87805,65.07356,0 -14.80475,65.10263,0 -14.78861,65.11499,0 -14.69971,65.15787,0 -14.69258,65.16535,0 -14.64356,65.18056,0 -14.60056,65.21524,0 -14.56832,65.22811,0 -14.53587,65.23402,0 -14.47768,65.26554,0 -14.4267,65.28254,0 -14.40595,65.26836,0 -14.40785,65.26123,0 -14.39367,65.25888,0 -14.37413,65.27134,0 -14.33736,65.26675,0 -14.31995,65.27749,0 -14.30589,65.27887,0 -14.30002,65.26918,0 -14.28977,65.2739,0 -14.2835,65.26956,0 -14.21826,65.25817,0 -14.16645,65.23878,0 -14.13145,65.2354,0 -14.12109,65.23063,0 -14.10964,65.23692,0 -14.08142,65.23057,0 -14.08245,65.23358,0 -14.07562,65.23242,0 -14.0775,65.23722,0 -14.06687,65.24141,0 -14.04584,65.24126,0 -14.02169,65.24879,0 -14.00956,65.26022,0 -14.01419,65.26666,0 -14.00559,65.27707,0 -13.9772,65.28363,0 -14.00559,65.27707,0 -14.01419,65.26666,0 -14.00956,65.26022,0 -14.02169,65.24879,0 -14.04584,65.24126,0 -14.06687,65.24141,0 -14.0775,65.23722,0 -14.07562,65.23242,0 -14.08245,65.23358,0 -14.08142,65.23057,0 -14.10964,65.23692,0 -14.12109,65.23063,0 -14.13145,65.2354,0 -14.16645,65.23878,0 -14.21826,65.25817,0 -14.2835,65.26956,0 -14.28977,65.2739,0 -14.30002,65.26918,0 -14.30589,65.27887,0 -14.31995,65.27749,0 -14.33736,65.26675,0 -14.37413,65.27134,0 -14.39026,65.25859,0 -14.35763,65.24848,0 -14.34868,65.2402,0 -14.34642,65.23019,0 -14.351,65.21731,0 -14.34087,65.20674,0 -14.34251,65.1926,0 -14.27256,65.16372,0 -14.19748,65.16535,0 -14.15573,65.16164,0 -14.12167,65.16986,0 -14.10605,65.17819,0 -14.0851,65.17937,0 -14.08181,65.18343,0 -14.07805,65.18034,0 -14.01136,65.19169,0 -14.07805,65.18034,0 -14.08181,65.18343,0 -14.0851,65.17937,0 -14.10605,65.17819,0 -14.12167,65.16986,0 -14.15573,65.16164,0 -14.19748,65.16535,0 -14.27217,65.16364,0 -14.34251,65.1926,0 -14.34087,65.20674,0 -14.351,65.21731,0 -14.34736,65.23683,0 -14.35594,65.24758,0 -14.38448,65.25805,0 -14.40778,65.26129,0 -14.45491,65.235,0 -14.48595,65.20779,0 -14.49847,65.18813,0 -14.51648,65.17578,0 -14.51935,65.13471,0 -14.56554,65.11719,0 -14.58152,65.1046,0 -14.57937,65.08116,0 -14.58508,65.06457,0 -14.60475,65.04173,0 -14.59543,65.02312,0 -14.60556,65.01465,0 -14.60623,64.99881,0 -14.63182,64.96143,0 -14.64708,64.91776,0 -14.63554,64.90154,0 -14.64306,64.89966,0 -14.6431,64.89374,0 -14.65851,64.88444,0 -14.67446,64.86314,0 -14.67094,64.85607,0 -14.67402,64.84605,0 -14.66734,64.83475,0 -14.64841,64.8223,0 -14.65016,64.81843,0 -14.63685,64.81379,0 -14.52975,64.80299,0 -14.52457,64.79317,0 -14.47339,64.77969,0 -14.46605,64.77077,0 -14.47894,64.76289,0 -14.47452,64.75565,0 -14.42716,64.7398,0 -14.4035,64.72528,0 -14.39544,64.7054,0 -14.37993,64.69382,0 -14.34272,64.67381,0 -14.30601,64.6602,0 -14.34271,64.65426,0 -14.40547,64.65968,0 -14.47908,64.65817,0 -14.50203,64.6535,0 -14.50707,64.64942,0 -14.50137,64.64354,0 -14.43419,64.62931,0 -14.41651,64.62052,0 -14.40941,64.61441,0 -14.41043,64.60586,0 -14.43005,64.59867,0 -14.509,64.59439,0 -14.53432,64.5893,0 -14.56203,64.59283,0 -14.58431,64.58275,0 -14.58814,64.56851,0 -14.61245,64.55343,0 -14.60979,64.54796,0 -14.58837,64.54369,0 -14.57594,64.53485,0 -14.53027,64.52543,0 -14.4757,64.49764,0 -14.49562,64.48266,0 -14.49791,64.47171,0 -14.50987,64.4621,0 -14.51222,64.45018,0 -14.50285,64.43942,0 -14.53654,64.4235,0 -14.54072,64.40584,0 -14.66025,64.4373,0 -14.70778,64.4279,0 -14.73291,64.41775,0 -14.77582,64.4189,0 -14.78883,64.42685,0 -14.85227,64.41616,0 -14.88093,64.42207,0 -14.91668,64.40137,0 -14.93326,64.38333,0 -14.92396,64.37547,0 -14.92351,64.35068,0 -14.934,64.3303,0 -14.943,64.32218,0 -15.02363,64.29621,0 -15.03732,64.28291,0 -15.11211,64.29178,0 -15.14786,64.28809,0 -15.18255,64.29008,0 -15.20215,64.27453,0 -15.20196,64.26361,0 -15.20879,64.25516,0 -15.2032,64.25004,0 -15.20879,64.25516,0 -15.20196,64.26361,0 -15.20215,64.27453,0 -15.18324,64.29116,0 -15.23752,64.31789,0 -15.23598,64.32712,0 -15.24443,64.33289,0 -15.24843,64.34868,0 -15.27584,64.37175,0 -15.3002,64.37219,0 -15.39313,64.34828,0 -15.41759,64.32778,0 -15.41365,64.31579,0 -15.40552,64.30971,0 -15.41197,64.30219,0 -15.4595,64.28808,0 -15.50273,64.26793,0 -15.6724,64.24698,0 -15.67817,64.2435,0 -15.6844,64.22838,0 -15.74453,64.19768,0 -15.75056,64.18638,0 -15.76526,64.18,0 -15.81154,64.1849,0 -15.83739,64.17788,0 -15.89136,64.17475,0 -15.98437,64.13593,0 -16.02707,64.12934,0 -16.06059,64.12989,0 -16.09382,64.10929,0 -16.11039,64.07683,0 -16.16142,64.05053,0 -16.20494,64.04171,0 -16.27219,64.03865,0 -16.3445,64.02059,0 -16.41915,63.97435,0 -16.43227,63.93787,0 -16.51499,63.9169,0 -16.59569,63.90244,0 -16.63796,63.88086,0 -16.68781,63.88098,0 -16.70155,63.89654,0 -16.71853,63.90625,0 -16.78572,63.92141,0 -16.80131,63.94356,0 -16.85807,63.95677,0 -16.86755,63.98024,0 -16.85614,63.98273,0 -16.85333,63.97901,0 -16.85639,63.98282,0 -16.86755,63.98024,0 -16.93202,64.00638,0 -16.94606,64.00441,0 -16.96371,63.98045,0 -16.97392,63.97609,0 -17.08816,63.97406,0 -17.15383,63.96749,0 -17.27826,63.93739,0 -17.33829,63.93441,0 -17.45684,63.95638,0 -17.55045,63.95778,0 -17.69378,63.93872,0 -17.70427,63.93405,0 -17.7162,63.91508,0 -17.73359,63.90378,0 -17.73964,63.88948,0 -17.74793,63.88443,0 -17.84546,63.85053,0 -17.88743,63.85241,0 -17.96632,63.83972,0 -17.9723,63.82905,0 -18.00646,63.81709,0 -18.04017,63.79466,0 -18.03847,63.78634,0 -18.07857,63.76895,0 -18.11283,63.76469,0 -18.17806,63.74,0 -18.40314,63.67109,0 -18.41162,63.66368,0 -18.42244,63.64254,0 -18.46278,63.60472,0 -18.46243,63.59347,0 -18.45015,63.57831,0 -18.44408,63.55929,0 -18.45296,63.54345,0 -18.48978,63.51028,0 -18.54484,63.48308,0 -18.66928,63.44938,0 -18.78767,63.4378,0 -18.85733,63.43729,0 -18.89518,63.42553,0 -18.95148,63.41904,0 -18.99889,63.41769,0 -19.01192,63.42115,0 -19.03567,63.44286,0 -19.03709,63.45159,0 -19.04547,63.45459,0 -19.07506,63.45533,0 -19.13522,63.44694,0 -19.17164,63.4328,0 -19.18463,63.43188,0 -19.20883,63.45219,0 -19.2558,63.47215,0 -19.32891,63.4827,0 -19.46465,63.51552,0 -19.50872,63.52,0 -19.50392,63.5239,0 -19.51267,63.52781,0 -19.50392,63.5239,0 -19.50874,63.52001,0 -19.57556,63.52241,0 -19.66025,63.54257,0 -19.77611,63.55096,0 -19.93415,63.5843,0 -19.97263,63.59562,0 -20.02497,63.62001,0 -20.05747,63.64436,0 -20.1254,63.67116,0 -20.20157,63.69378,0 -20.23342,63.72076,0 -20.2325,63.74932,0 -20.36119,63.82365,0 -20.39549,63.83236,0 -20.4024,63.82886,0 -20.39549,63.83236,0 -20.44459,63.86537,0 -20.58656,63.90016,0 -20.59982,63.91048,0 -20.65103,63.9204,0 -20.66197,63.92664,0 -20.67269,63.94167,0 -20.69113,63.95203,0 -20.71833,63.95249,0 -20.78177,63.94314,0 -21.00302,63.93744,0 -21.02043,63.95232,0 -21.11649,63.96054,0 -21.15887,63.98515,0 -21.19251,63.99522,0 -21.18394,64.00172,0 -21.18501,64.00514,0 -21.19235,64.01207,0 -21.20972,64.0152,0</coordinates></LineString>
+    </Placemark>
+    <Placemark>
+      <name>Days 12–14 · Reykjanes Return Loop</name>
+      <LineString><coordinates>-21.18725,64.00072,0 -21.2008,63.98953,0 -21.23377,63.97578,0 -21.29074,63.94321,0 -21.32123,63.93091,0 -21.36119,63.92712,0 -21.36422,63.89162,0 -21.39103,63.86474,0 -21.38797,63.85706,0 -21.37911,63.85275,0 -21.38454,63.85383,0 -21.39071,63.86555,0 -21.36422,63.89162,0 -21.30535,63.88951,0 -21.21863,63.87806,0 -21.19561,63.87994,0 -21.1215,63.86011,0 -21.11033,63.86051,0 -21.09328,63.84594,0 -21.05405,63.83632,0 -21.09328,63.84594,0 -21.11033,63.86051,0 -21.1215,63.86011,0 -21.19669,63.88014,0 -21.21863,63.87806,0 -21.26286,63.8862,0 -21.36422,63.89162,0 -21.36436,63.91238,0 -21.35976,63.92104,0 -21.36253,63.92842,0 -21.39313,63.93137,0 -21.40298,63.94489,0 -21.44224,63.95645,0 -21.45708,63.96736,0 -21.46382,63.99225,0 -21.46012,64.00734,0 -21.44873,64.01546,0 -21.45731,64.03697,0 -21.45405,64.03995,0 -21.50474,64.05812,0 -21.63486,64.07305,0 -21.77764,64.10629,0 -21.78429,64.12473,0 -21.76441,64.13209,0 -21.75351,64.14428,0 -21.734,64.15519,0 -21.71236,64.16453,0 -21.68356,64.16786,0 -21.67657,64.17606,0 -21.68624,64.18869,0 -21.70619,64.19806,0 -21.71258,64.20769,0 -21.75551,64.20604,0 -21.81119,64.22496,0 -21.82957,64.24344,0 -21.8348,64.26976,0 -21.84055,64.27704,0 -21.8346,64.28809,0 -21.88532,64.3125,0 -21.91039,64.30807,0 -21.98418,64.30935,0 -22.00331,64.3142,0 -22.01813,64.32536,0 -22.03811,64.3291,0 -22.06741,64.32609,0 -22.028,64.32831,0 -21.98637,64.30959,0 -21.91001,64.30795,0 -21.89636,64.31262,0 -21.88204,64.31155,0 -21.83405,64.28754,0 -21.84073,64.27715,0 -21.83423,64.26784,0 -21.82957,64.24344,0 -21.81151,64.22482,0 -21.75551,64.20604,0 -21.71174,64.20738,0 -21.70659,64.19835,0 -21.68002,64.18285,0 -21.67805,64.17156,0 -21.69552,64.16485,0 -21.71615,64.16348,0 -21.75315,64.1448,0 -21.76521,64.13193,0 -21.78668,64.12488,0 -21.84309,64.12444,0 -21.92648,64.13773,0 -21.90066,64.12555,0 -21.89839,64.11697,0 -21.90784,64.11136,0 -21.90493,64.10327,0 -21.94409,64.08383,0 -21.93764,64.06632,0 -21.94291,64.05944,0 -22.06976,64.03715,0 -22.13791,64.02059,0 -22.17356,64.01687,0 -22.39236,63.96535,0 -22.44768,63.96164,0 -22.5085,63.97105,0</coordinates></LineString>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

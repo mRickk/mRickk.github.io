@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>NewYork26 — New York City</name>
+  <description>Walkable city &amp; food map across Manhattan and Brooklyn — skyline viewpoints, architectural icons, Central Park loops, and standout bakeries.</description>
+  <Folder><name>Midtown &amp; Fifth Ave</name>
+    <Placemark>
+      <name>Empire State Building</name>
+      <Point><coordinates>-73.98566,40.74844,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>5th Avenue</name>
+      <Point><coordinates>-73.96653,40.77315,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bryant Park</name>
+      <Point><coordinates>-73.98295,40.75354,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>New York Public Library - Stephen A. Schwarzman Building</name>
+      <Point><coordinates>-73.98225,40.75318,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Broadway Theatre</name>
+      <Point><coordinates>-73.98305,40.76326,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Times Square</name>
+      <Point><coordinates>-73.98554,40.75797,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rockefeller Center</name>
+      <Point><coordinates>-73.97867,40.75874,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Central Park &amp; Upper West</name>
+    <Placemark>
+      <name>American Museum of Natural History</name>
+      <Point><coordinates>-73.97399,40.78132,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rose Center for Earth and Space</name>
+      <Point><coordinates>-73.97345,40.78151,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Central Park</name>
+      <Point><coordinates>-73.96558,40.78255,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Central Park Zoo</name>
+      <Point><coordinates>-73.97199,40.76771,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Central Park Carousel</name>
+      <Point><coordinates>-73.97525,40.76993,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Balto Statue</name>
+      <Point><coordinates>-73.97102,40.76997,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sheep Meadow</name>
+      <Point><coordinates>-73.97484,40.77178,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Strawberry Fields</name>
+      <Point><coordinates>-73.97521,40.77575,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Alice in Wonderland</name>
+      <Point><coordinates>-73.96655,40.77504,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Umpire Rock</name>
+      <Point><coordinates>-73.97777,40.76912,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Downtown &amp; Brooklyn</name>
+    <Placemark>
+      <name>Brooklyn Bridge</name>
+      <Point><coordinates>-73.99686,40.70609,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Brooklyn Bridge Park</name>
+      <Point><coordinates>-73.99586,40.70224,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>DUMBO Manhattan Bridge View</name>
+      <Point><coordinates>-73.98957,40.70332,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pebble Beach</name>
+      <Point><coordinates>-73.99057,40.70435,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Time Out Market New York</name>
+      <Point><coordinates>-73.99211,40.70343,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Squibb Park Bridge</name>
+      <description>Best visited in the evening for illuminated Lower Manhattan skyline views.</description>
+      <Point><coordinates>-73.99633,40.70106,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Financial District</name>
+      <Point><coordinates>-74.00828,40.70771,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ground Zero</name>
+      <Point><coordinates>-74.01322,40.71156,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>South Street Seaport Photo Corner</name>
+      <Point><coordinates>-74.0007,40.70538,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Staple Street Skybridge</name>
+      <Point><coordinates>-74.00945,40.71827,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oculus World Trade Center</name>
+      <Point><coordinates>-74.01185,40.7118,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Fearless Girl</name>
+      <Point><coordinates>-74.01083,40.70679,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Charging Bull</name>
+      <Point><coordinates>-74.01345,40.70557,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Harbor &amp; Museums</name>
+    <Placemark>
+      <name>Statue of Liberty</name>
+      <Point><coordinates>-74.0445,40.68925,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ellis Island</name>
+      <Point><coordinates>-74.03956,40.69947,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Museum of Modern Art</name>
+      <Point><coordinates>-73.97762,40.76143,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>West Side &amp; High Line</name>
+    <Placemark>
+      <name>United Nations Headquarters</name>
+      <Point><coordinates>-73.96821,40.7489,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Chelsea Market</name>
+      <Point><coordinates>-74.00614,40.74244,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pier 57 Rooftop Park</name>
+      <Point><coordinates>-74.01068,40.74365,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Little Island</name>
+      <Point><coordinates>-74.0103,40.742,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hudson Yards</name>
+      <Point><coordinates>-74.00106,40.75338,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The High Line</name>
+      <Point><coordinates>-74.00476,40.74799,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>High Line View Point</name>
+      <Point><coordinates>-74.00556,40.75563,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Hidden Gems &amp; Extra</name>
+    <Placemark>
+      <name>Bathtub Gin</name>
+      <Point><coordinates>-74.00316,40.74357,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Flatiron Building</name>
+      <Point><coordinates>-73.9897,40.74106,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Apple Fifth Avenue</name>
+      <Point><coordinates>-73.97298,40.76385,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ghostbusters Headquarters</name>
+      <Point><coordinates>-74.00661,40.71968,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>AT&amp;T Long Lines Building</name>
+      <Point><coordinates>-74.00611,40.7168,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Roosevelt Island Tramway</name>
+      <Point><coordinates>-73.96417,40.76128,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Graffiti Hall of Fame</name>
+      <Point><coordinates>-73.94807,40.79343,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grand Central Terminal</name>
+      <Point><coordinates>-73.97723,40.75271,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Washington Square Park</name>
+      <Point><coordinates>-73.99733,40.73088,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Food &amp; Bakeries</name>
+    <Placemark>
+      <name>JG Melon</name>
+      <Point><coordinates>-73.95933,40.77107,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Levain Bakery</name>
+      <Point><coordinates>-73.95526,40.77736,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Eileen's Special Cheesecake</name>
+      <Point><coordinates>-73.99726,40.72157,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Donut Pub (West 14th St)</name>
+      <Point><coordinates>-73.99983,40.73884,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Donut Pub (Astor Place)</name>
+      <Point><coordinates>-73.9929,40.7298,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>456 New Shanghai</name>
+      <Point><coordinates>-73.99827,40.71625,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Leo's Bagels</name>
+      <Point><coordinates>-74.00973,40.70494,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Shaver Hall</name>
+      <Point><coordinates>-73.98272,40.75136,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Flipper's</name>
+      <Point><coordinates>-74.00353,40.72238,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mei Lai Wah</name>
+      <Point><coordinates>-73.99891,40.71517,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

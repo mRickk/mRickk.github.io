@@ -129,6 +129,41 @@
             color: var(--accent);
         }
 
+        .mode-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            flex-shrink: 0;
+        }
+
+        .mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.68rem;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .mode-pill:hover {
+            color: var(--ink);
+        }
+
+        .mode-pill.active {
+            background: var(--accent);
+            color: var(--on-accent);
+            font-weight: 700;
+        }
+
         .page-title-group {
             display: flex;
             align-items: baseline;
@@ -1499,8 +1534,11 @@
                 <i class="fas fa-bars"></i><span>Routes</span>
             </button>
             <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Portfolio</span></a>
+            <div class="mode-switch" role="navigation" aria-label="Logbook collections">
+                <span class="mode-pill active"><i class="fas fa-mountain"></i><span>Alpine Treks</span></span>
+                <a href="travels.html" class="mode-pill"><i class="fas fa-map-marked-alt"></i><span>My Travel Maps</span></a>
+            </div>
             <div class="page-title-group">
-                <h1 class="page-title">Alpine Routes 3D</h1>
                 <span class="page-subtitle">195.2 km across 3 Italian Alps traverses</span>
             </div>
         </div>

@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Prague23 — Prague &amp; Czechia</name>
+  <description>Curated Prague city &amp; food map from my semester abroad — viewpoints, parks, Kafka &amp; Černý landmarks, Czech pubs, jazz clubs, plus Bohemia &amp; Moravia day trips.</description>
+  <Folder><name>Prague Highlights</name>
+    <Placemark>
+      <name>Prague Metronome</name>
+      <Point><coordinates>14.41594,50.09474,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Charles Bridge</name>
+      <Point><coordinates>14.41144,50.08648,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Devil's Column</name>
+      <Point><coordinates>14.41915,50.06433,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Čertovka</name>
+      <Point><coordinates>14.4076,50.08516,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>VNITROBLOCK</name>
+      <Point><coordinates>14.44933,50.10194,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lennon Wall</name>
+      <Point><coordinates>14.40679,50.08625,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Prague Jewish Quarter</name>
+      <Point><coordinates>14.41923,50.09079,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Wallenstein Garden</name>
+      <Point><coordinates>14.40788,50.0904,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Žižkov Market</name>
+      <Point><coordinates>14.44919,50.07854,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Žižkov Television Tower</name>
+      <description>Futuristic TV tower with David Černý's giant crawling babies on the pillars.</description>
+      <Point><coordinates>14.45114,50.08105,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Riegrovy Sady</name>
+      <Point><coordinates>14.44156,50.08028,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Paternoster Elevator (City Hall)</name>
+      <Point><coordinates>14.43037,50.08899,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Statue of Franz Kafka</name>
+      <Point><coordinates>14.42073,50.09012,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotating Head of Franz Kafka</name>
+      <Point><coordinates>14.42082,50.08165,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Urinating Sculptures</name>
+      <Point><coordinates>14.41024,50.08809,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Crawling Babies</name>
+      <Point><coordinates>14.40835,50.08414,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Petřín Lookout Tower</name>
+      <Point><coordinates>14.39508,50.08353,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Our Lady of Exile</name>
+      <Point><coordinates>14.39104,50.08562,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Statue of Tycho Brahe and Johannes Kepler</name>
+      <Point><coordinates>14.38791,50.088,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Franciscan Gardens</name>
+      <Point><coordinates>14.42397,50.08208,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Golden Lane</name>
+      <Point><coordinates>14.40383,50.09182,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gardens Below Prague Castle</name>
+      <Point><coordinates>14.40598,50.09056,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nový Svět</name>
+      <description>Quiet, fairytale cobbled quarter tucked behind Prague Castle.</description>
+      <Point><coordinates>14.39138,50.09092,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Prague's Narrowest Alley (Vinarna Čertovka)</name>
+      <description>Ultra-narrow pedestrian alley regulated by its own traffic light.</description>
+      <Point><coordinates>14.40954,50.08795,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Man Hanging Out (Sigmund Freud Statue)</name>
+      <Point><coordinates>14.4183,50.08417,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Paternoster Elevator (Palác Lucerna)</name>
+      <Point><coordinates>14.42603,50.08128,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dancing House</name>
+      <Point><coordinates>14.41418,50.0754,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vinohrady</name>
+      <description>Leafy, lively residential district filled with cafés and bistros.</description>
+      <Point><coordinates>14.43633,50.07535,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Střelecký Island Viewpoint</name>
+      <Point><coordinates>14.40993,50.08332,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Náměstí Republiky</name>
+      <Point><coordinates>14.42873,50.08825,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Flying Horses</name>
+      <Point><coordinates>14.43046,50.08756,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>New City Hall</name>
+      <Point><coordinates>14.41786,50.08712,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Raoul Wallenberg Promenade</name>
+      <Point><coordinates>14.39121,50.08623,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vyšehrad</name>
+      <Point><coordinates>14.42002,50.06442,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vítkov</name>
+      <Point><coordinates>14.45146,50.08877,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>National Memorial on Vítkov Hill</name>
+      <Point><coordinates>14.44952,50.08836,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Letná Viewpoint</name>
+      <Point><coordinates>14.42535,50.0958,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Powder Tower (Prašná brána)</name>
+      <Point><coordinates>14.42779,50.08727,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Jan Palach &amp; Jan Zajíc Memorial</name>
+      <Point><coordinates>14.4304,50.07944,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Wenceslas Square</name>
+      <Point><coordinates>14.42799,50.08102,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ss. Cyril and Methodius Church</name>
+      <Point><coordinates>14.44816,50.09114,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ss. Cyril and Methodius Cathedral (Crypt Memorial)</name>
+      <Point><coordinates>14.41704,50.07596,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kasárna Karlín</name>
+      <Point><coordinates>14.44342,50.08983,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Vitus Cathedral (Prague Castle)</name>
+      <Point><coordinates>14.40051,50.09089,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Prokopské Valley</name>
+      <Point><coordinates>14.3696,50.04244,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Žluté lázně</name>
+      <Point><coordinates>14.41445,50.04867,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Folimanka</name>
+      <Point><coordinates>14.43179,50.06702,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Divoká Šárka</name>
+      <Point><coordinates>14.325,50.0933,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Letná Lookout Beer Garden</name>
+      <Point><coordinates>14.42574,50.09615,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Museums &amp; Culture</name>
+    <Placemark>
+      <name>Speculum Alchemiae</name>
+      <Point><coordinates>14.4225,50.09083,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Municipal Library of Prague</name>
+      <description>Home to the famous mirrored infinite book tower ('Idiom').</description>
+      <Point><coordinates>14.41737,50.0874,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Petřín Mirror Maze</name>
+      <Point><coordinates>14.39631,50.0835,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Strahov Monastery &amp; Library</name>
+      <Point><coordinates>14.38925,50.08615,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Museum of Miniatures</name>
+      <Point><coordinates>14.38939,50.08727,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Magical Cavern (Magická Jeskyně)</name>
+      <description>Whimsical fantasy art studio and gallery on Petřín Hill.</description>
+      <Point><coordinates>14.40013,50.08138,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rudolfinum</name>
+      <Point><coordinates>14.41544,50.08996,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>National Museum of Prague</name>
+      <Point><coordinates>14.43094,50.07897,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>National Library of Technology</name>
+      <Point><coordinates>14.39065,50.1039,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Illusion Art Museum Prague</name>
+      <Point><coordinates>14.42174,50.08515,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lego Museum</name>
+      <Point><coordinates>14.41937,50.08262,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Štefánik Observatory</name>
+      <Point><coordinates>14.39793,50.08131,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Food, Cafés &amp; Nightlife</name>
+    <Placemark>
+      <name>Na Rozhraní Restaurant</name>
+      <Point><coordinates>14.40511,50.09916,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Dejvická Sokolovna</name>
+      <Point><coordinates>14.4048,50.09809,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Na Radnici Pub</name>
+      <Point><coordinates>14.50014,50.11014,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nebozízek Restaurant</name>
+      <Point><coordinates>14.39885,50.082,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Café Louvre</name>
+      <Point><coordinates>14.41862,50.08207,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Everest Indian Restaurant</name>
+      <Point><coordinates>14.43742,50.07733,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>GRAM Cafe &amp; Bistro</name>
+      <Point><coordinates>14.43739,50.07228,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Café NONA</name>
+      <Point><coordinates>14.41464,50.08126,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Jazz Dock</name>
+      <Point><coordinates>14.40849,50.07739,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>U Sudu Wine Bar</name>
+      <Point><coordinates>14.42223,50.0789,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Popocafepetl - Italská</name>
+      <Point><coordinates>14.43604,50.07755,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Duplex</name>
+      <Point><coordinates>14.42657,50.08258,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cross Club</name>
+      <Point><coordinates>14.4433,50.10817,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Na tý louce zelený Restaurant</name>
+      <Point><coordinates>14.46631,50.02393,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Red Stag</name>
+      <Point><coordinates>14.43085,50.08732,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>U Pinkasů (Historic Czech Pub)</name>
+      <Point><coordinates>14.42333,50.0832,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Šnyt</name>
+      <Point><coordinates>14.49052,50.10728,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Tiskárna Jindřišská Restaurant</name>
+      <Point><coordinates>14.42906,50.08429,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>U Bílého lva</name>
+      <Point><coordinates>14.40626,50.07187,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Masaryčka</name>
+      <Point><coordinates>14.43279,50.08739,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Day Trips (Bohemia &amp; Moravia)</name>
+    <Placemark>
+      <name>Pilsner Urquell Brewery</name>
+      <Point><coordinates>13.38758,49.74675,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Brewery Museum</name>
+      <Point><coordinates>13.38068,49.74876,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Great Synagogue of Plzeň</name>
+      <Point><coordinates>13.37275,49.74667,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cathedral of St. Bartholomew</name>
+      <Point><coordinates>13.37755,49.74747,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kůň (Horse Sculpture, Plzeň)</name>
+      <Point><coordinates>13.37617,49.74478,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Plzeň City Hall</name>
+      <Point><coordinates>13.37772,49.7481,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Marian Column</name>
+      <Point><coordinates>13.37729,49.74795,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Museum of West Bohemia in Pilsen</name>
+      <Point><coordinates>13.37926,49.74491,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Puppet Museum Plzeň</name>
+      <Point><coordinates>13.37693,49.74628,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lednice</name>
+      <Point><coordinates>16.8034,48.79992,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Valtice</name>
+      <Point><coordinates>16.75499,48.74069,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mikulov</name>
+      <Point><coordinates>16.63769,48.80528,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Barbara's Cathedral (Kutná Hora)</name>
+      <Point><coordinates>15.26363,49.94485,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kutná Hora</name>
+      <Point><coordinates>15.26865,49.95243,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sedlec Ossuary (Bone Church)</name>
+      <Point><coordinates>15.28817,49.96174,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Český Krumlov</name>
+      <Point><coordinates>14.31747,48.81274,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Karlštejn Castle</name>
+      <Point><coordinates>14.18811,49.93968,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

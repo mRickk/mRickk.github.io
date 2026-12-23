@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Netherlands23 — Netherlands Multi-City Map</name>
+  <description>Multi-city Dutch itinerary covering museums, canals, modern Rotterdam architecture, medieval Utrecht &amp; Delft, Giethoorn, and northern Groningen.</description>
+  <Folder><name>Amsterdam</name>
+    <Placemark>
+      <name>Dam Square</name>
+      <Point><coordinates>4.89265,52.37307,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Royal Palace Amsterdam</name>
+      <Point><coordinates>4.89138,52.37318,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nieuwe Kerk (New Church)</name>
+      <Point><coordinates>4.89181,52.37391,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Homomonument</name>
+      <Point><coordinates>4.88492,52.37441,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Westerkerk</name>
+      <Point><coordinates>4.88397,52.37453,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Begijnhof</name>
+      <Point><coordinates>4.89018,52.36963,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oude Kerk (Amsterdam)</name>
+      <Point><coordinates>4.89821,52.37437,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Red Light Secrets Museum</name>
+      <Point><coordinates>4.89892,52.37369,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Museumplein</name>
+      <Point><coordinates>4.88304,52.35743,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vondelpark</name>
+      <Point><coordinates>4.86865,52.35799,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mirroring Cube</name>
+      <Point><coordinates>4.88079,52.35777,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>NEMO Science Museum</name>
+      <Point><coordinates>4.91234,52.37421,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>ARCAM</name>
+      <Point><coordinates>4.91265,52.37145,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>ARTIS-Micropia Museum</name>
+      <Point><coordinates>4.91282,52.36697,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>ARTIS Royal Zoo</name>
+      <Point><coordinates>4.91653,52.366,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Museum of the Mind | Outsider Art</name>
+      <Point><coordinates>4.90278,52.36577,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stedelijk Museum</name>
+      <Point><coordinates>4.87976,52.35801,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rijksmuseum</name>
+      <Point><coordinates>4.88522,52.36,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Moco Museum</name>
+      <Point><coordinates>4.88191,52.3587,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Rotterdam</name>
+    <Placemark>
+      <name>Schouwburgplein</name>
+      <Point><coordinates>4.47306,51.92079,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Lawrence Church (Laurenskerk)</name>
+      <Point><coordinates>4.48545,51.92143,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cube Houses (Kubuswoningen)</name>
+      <Point><coordinates>4.49057,51.92019,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotterdam Central Library</name>
+      <Point><coordinates>4.48919,51.92109,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Market Hall</name>
+      <Point><coordinates>4.48733,51.92025,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Erasmuspad</name>
+      <Point><coordinates>4.46796,51.94697,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kop van Zuid</name>
+      <Point><coordinates>4.48655,51.90575,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Delfshaven</name>
+      <Point><coordinates>4.45396,51.90489,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>The Hague &amp; Delft</name>
+    <Placemark>
+      <name>Binnenhof</name>
+      <Point><coordinates>4.31327,52.0796,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Noordeinde Palace</name>
+      <Point><coordinates>4.30646,52.08089,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Peace Palace (Vredespaleis)</name>
+      <Point><coordinates>4.29547,52.08694,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grote Kerk (St. James' Church)</name>
+      <Point><coordinates>4.30673,52.07723,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Passage (De Passage)</name>
+      <Point><coordinates>4.31143,52.07809,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Westduinpark</name>
+      <Point><coordinates>4.24737,52.08376,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Palace Garden (Paleistuin)</name>
+      <Point><coordinates>4.30434,52.08128,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Museum Prinsenhof Delft</name>
+      <Point><coordinates>4.3546,52.01214,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vermeer Centrum Delft</name>
+      <Point><coordinates>4.35945,52.01246,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oude Kerk (Delft)</name>
+      <Point><coordinates>4.35592,52.01261,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Delft Market Square (Markt)</name>
+      <Point><coordinates>4.35915,52.01143,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Utrecht</name>
+    <Placemark>
+      <name>Dom Tower (Domtoren)</name>
+      <Point><coordinates>5.12129,52.09074,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pandhof van de Dom</name>
+      <Point><coordinates>5.12258,52.09053,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>DOMunder</name>
+      <Point><coordinates>5.12104,52.09099,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oudegracht</name>
+      <Point><coordinates>5.12089,52.08954,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nieuwegracht</name>
+      <Point><coordinates>5.12602,52.08717,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rietveld Schröder House</name>
+      <Point><coordinates>5.14756,52.08532,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Utrecht Lumen</name>
+      <Point><coordinates>5.11916,52.09208,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oude Hortus</name>
+      <Point><coordinates>5.12577,52.08484,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Museum Speelklok</name>
+      <Point><coordinates>5.11959,52.09082,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>De Haar Castle</name>
+      <Point><coordinates>4.98601,52.12145,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Groningen &amp; Giethoorn</name>
+    <Placemark>
+      <name>Giethoorn</name>
+      <Point><coordinates>6.07798,52.74018,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Het Goudkantoor</name>
+      <Point><coordinates>6.5663,53.21851,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Martinitoren</name>
+      <Point><coordinates>6.56821,53.21946,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Prinsenhof Gardens (Prinsentuin)</name>
+      <description>Historic Renaissance walled garden in central Groningen.</description>
+      <Point><coordinates>6.56925,53.22142,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oude Boteringestraat</name>
+      <Point><coordinates>6.56408,53.21974,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Forum Groningen</name>
+      <Point><coordinates>6.57033,53.219,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Groninger Museum</name>
+      <Point><coordinates>6.56608,53.21228,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Wall House #2</name>
+      <Point><coordinates>6.55354,53.18315,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lauwersmeer National Park</name>
+      <Point><coordinates>6.17302,53.37442,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Balloërveld Heathland</name>
+      <Point><coordinates>6.64669,53.01638,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Eindhoven</name>
+    <Placemark>
+      <name>Flying Pins</name>
+      <Point><coordinates>5.48061,51.44522,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>18 Septemberplein</name>
+      <Point><coordinates>5.47787,51.44151,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Philips Museum</name>
+      <Point><coordinates>5.47554,51.43938,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Catherine's Church</name>
+      <Point><coordinates>5.4792,51.43686,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Van Abbemuseum</name>
+      <Point><coordinates>5.48189,51.43443,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

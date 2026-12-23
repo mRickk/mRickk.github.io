@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Cilento24 — Cilento Coast &amp; Paestum</name>
+  <description>Southern Italian coastal trip spanning Paestum temples, Palinuro sea caves, hidden coves, waterfalls, and official coastal campgrounds.</description>
+  <Folder><name>Towns &amp; Landmarks</name>
+    <Placemark>
+      <name>Palinuro</name>
+      <Point><coordinates>15.29094,40.03931,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Padula Charterhouse (Certosa di Padula)</name>
+      <Point><coordinates>15.6528,40.33564,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Paestum</name>
+      <Point><coordinates>15.00716,40.42315,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pertosa-Auletta Caves</name>
+      <Point><coordinates>15.45497,40.53723,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sammaro Gorge Bridge</name>
+      <Point><coordinates>15.36509,40.3895,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Capelli di Venere Waterfalls Oasis</name>
+      <Point><coordinates>15.62694,40.15603,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Roscigno Vecchia Ghost Village</name>
+      <Point><coordinates>15.33931,40.40196,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Marina di Camerota</name>
+      <Point><coordinates>15.37208,40.00048,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Amalfi</name>
+      <Point><coordinates>14.60277,40.63383,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Agropoli</name>
+      <Point><coordinates>14.99143,40.34861,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Beaches &amp; Coves</name>
+    <Placemark>
+      <name>Agropoli Beach</name>
+      <Point><coordinates>14.98621,40.35451,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cala Bianca Beach</name>
+      <Point><coordinates>15.41343,39.99724,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Buondormire Bay (Baia del Buondormire)</name>
+      <Point><coordinates>15.29563,40.029,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Infreschi Bay (Baia degli Infreschi)</name>
+      <Point><coordinates>15.42495,39.99818,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Praia a Mare</name>
+      <Point><coordinates>15.77986,39.8979,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>San Nicola Arcella Beach</name>
+      <Point><coordinates>15.79061,39.85106,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Acquafredda Beach</name>
+      <Point><coordinates>15.66738,40.03631,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cala del Citro Beach</name>
+      <Point><coordinates>15.73265,39.96308,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Arch of Aeneas (Arcomagno)</name>
+      <Point><coordinates>15.79205,39.85573,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Sea Caves &amp; Arches</name>
+    <Placemark>
+      <name>Palinuro Natural Sea Arch</name>
+      <Point><coordinates>15.30847,40.03071,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Elephant Sea Cave</name>
+      <Point><coordinates>14.98687,40.35499,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Blue Grotto (Isola di Dino)</name>
+      <Point><coordinates>15.77129,39.87166,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Campsites</name>
+    <Placemark>
+      <name>La Volpe di Agropoli</name>
+      <Point><coordinates>14.98026,40.34122,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Maddalena</name>
+      <Point><coordinates>15.28771,40.04219,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Lentiscella</name>
+      <Point><coordinates>15.38475,40.00083,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Villaggio Camping Maratea</name>
+      <Point><coordinates>15.75678,39.92624,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nuova Playa</name>
+      <Point><coordinates>15.79045,39.86782,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Selva Ranna</name>
+      <Point><coordinates>14.61126,40.69867,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trentova Camping Park</name>
+      <Point><coordinates>14.98795,40.34063,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Del Verde</name>
+      <Point><coordinates>15.29545,40.0484,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Amanti del Mare Campground</name>
+      <Point><coordinates>15.28632,40.04509,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Camping Villaggio Saline</name>
+      <Point><coordinates>15.28554,40.04832,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Villaggio Romano Campground</name>
+      <Point><coordinates>15.38674,40.00002,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

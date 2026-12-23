@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Rome22 — Rome</name>
+  <description>Walkable Rome itinerary pairing Ancient Rome, Baroque churches, Vatican &amp; Trastevere highlights with Roman trattorias, supplì &amp; historic bakeries.</description>
+  <Folder><name>Ancient Rome &amp; Quirinale</name>
+    <Placemark>
+      <name>Colosseum</name>
+      <Point><coordinates>12.49223,41.89021,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Capitoline Hill (Campidoglio)</name>
+      <Point><coordinates>12.4828,41.89336,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Roman Forum</name>
+      <Point><coordinates>12.48532,41.89246,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trevi Fountain</name>
+      <Point><coordinates>12.48331,41.90093,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Temple of Peace</name>
+      <Point><coordinates>12.48681,41.89291,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trajan's Market &amp; Imperial Forums Museum</name>
+      <Point><coordinates>12.48625,41.89564,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Altare della Patria (Vittoriano)</name>
+      <Point><coordinates>12.48313,41.8946,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trajan's Column</name>
+      <Point><coordinates>12.4843,41.89583,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Circus Maximus</name>
+      <Point><coordinates>12.48513,41.88613,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basilica of Santa Maria Maggiore</name>
+      <Point><coordinates>12.49841,41.8976,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Archbasilica of St. John Lateran</name>
+      <Point><coordinates>12.50567,41.88588,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>San Carlo alle Quattro Fontane</name>
+      <Point><coordinates>12.49057,41.90173,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fountain of Moses</name>
+      <Point><coordinates>12.49446,41.9044,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sant'Andrea al Quirinale</name>
+      <Point><coordinates>12.48937,41.90074,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ponte Fabricio</name>
+      <Point><coordinates>12.4783,41.89113,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Santa Maria della Vittoria</name>
+      <description>Baroque church housing Bernini's 'Ecstasy of Saint Teresa'.</description>
+      <Point><coordinates>12.49437,41.9047,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mouth of Truth (Bocca della Verità)</name>
+      <Point><coordinates>12.48145,41.88811,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Vatican, Navona &amp; Trastevere</name>
+    <Placemark>
+      <name>St. Peter's Basilica</name>
+      <Point><coordinates>12.45394,41.90217,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Porta Portese</name>
+      <Point><coordinates>12.47401,41.88398,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Aventine Keyhole (Knights of Malta)</name>
+      <Point><coordinates>12.47848,41.88298,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Castel Sant'Angelo</name>
+      <Point><coordinates>12.46628,41.90306,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Tempietto of San Pietro in Montorio</name>
+      <Point><coordinates>12.46641,41.88875,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Acqua Paola Fountain (Il Fontanone)</name>
+      <Point><coordinates>12.46431,41.88886,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pantheon</name>
+      <Point><coordinates>12.47687,41.89861,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Catacombs of St. Callixtus</name>
+      <Point><coordinates>12.50875,41.86082,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sant'Ivo alla Sapienza</name>
+      <Point><coordinates>12.47495,41.89807,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fountain of the Moor</name>
+      <Point><coordinates>12.47315,41.89812,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Contarelli Chapel (San Luigi dei Francesi)</name>
+      <Point><coordinates>12.4747,41.89951,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Palazzo Farnese</name>
+      <Point><coordinates>12.47068,41.89468,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fountain of Neptune</name>
+      <Point><coordinates>12.47303,41.89981,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Spada Gallery (Galleria Spada)</name>
+      <Point><coordinates>12.47192,41.8942,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fountain of the Four Rivers</name>
+      <Point><coordinates>12.47309,41.89897,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basilica of St. Paul Outside the Walls</name>
+      <Point><coordinates>12.47673,41.85868,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Villa Borghese &amp; Art</name>
+    <Placemark>
+      <name>Cerasi Chapel (Santa Maria del Popolo)</name>
+      <Point><coordinates>12.47658,41.91152,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Borghese Gallery &amp; Museum</name>
+      <Point><coordinates>12.49214,41.91421,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Temple of Antoninus and Faustina (Villa Borghese)</name>
+      <Point><coordinates>12.48726,41.9153,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Villa Borghese</name>
+      <Point><coordinates>12.48521,41.91289,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Food &amp; Bakeries</name>
+    <Placemark>
+      <name>Panzerotti &amp; Friends</name>
+      <Point><coordinates>12.52882,41.87024,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pizzeria Pino e Nando</name>
+      <Point><coordinates>12.59942,41.83235,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Biscopì... La Vita è Un Mozzico</name>
+      <Point><coordinates>12.55385,41.86404,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Io e Valter</name>
+      <Point><coordinates>12.63143,41.86782,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pizza Luigi</name>
+      <Point><coordinates>12.48185,41.87096,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Alberto dal 1968</name>
+      <Point><coordinates>12.49077,41.86745,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bottega Popolare</name>
+      <Point><coordinates>12.47739,41.89555,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Albanesi</name>
+      <Point><coordinates>12.46868,41.86341,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cuore di Grano</name>
+      <Point><coordinates>12.52708,41.86854,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Banana Food &amp; Game</name>
+      <Point><coordinates>12.56659,41.88676,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Antico Forno Roscioli</name>
+      <Point><coordinates>12.47428,41.89457,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Osteria Nannarella (Trastevere)</name>
+      <Point><coordinates>12.47073,41.88892,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Tonnarello</name>
+      <Point><coordinates>12.46921,41.88996,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Supplì Roma</name>
+      <Point><coordinates>12.47175,41.88715,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Da Vittorio a Trastevere</name>
+      <Point><coordinates>12.47047,41.88816,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Forno Campo de' Fiori</name>
+      <Point><coordinates>12.47156,41.89586,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gino 1950</name>
+      <Point><coordinates>12.47727,41.90825,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Be.Re. + Trapizzino</name>
+      <Point><coordinates>12.45658,41.90671,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>La Fraschetta di Castel Sant’Angelo</name>
+      <Point><coordinates>12.4668,41.90013,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trattoria Da Enzo al 29</name>
+      <Point><coordinates>12.47786,41.88808,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Te la do io la Brioscia</name>
+      <Point><coordinates>12.56458,41.85198,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Da Meo Patacca</name>
+      <Point><coordinates>12.47691,41.88672,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pasta in Corso</name>
+      <Point><coordinates>12.46764,41.89881,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bonci Pizzarium</name>
+      <Point><coordinates>12.44667,41.90668,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

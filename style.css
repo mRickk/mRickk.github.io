@@ -380,32 +380,57 @@ body.dark .trails-portal {
     margin-top: 0.24rem;
 }
 
+.trails-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex-shrink: 0;
+}
+
 .trails-cta {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.5rem 0.95rem;
+    justify-content: space-between;
+    gap: 0.55rem;
+    padding: 0.48rem 0.92rem;
     border-radius: var(--radius-sm);
     background: var(--accent);
     color: var(--on-accent);
+    border: 1.5px solid var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.81rem;
+    font-size: 0.79rem;
     font-weight: 700;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.trails-portal:hover .trails-cta {
+.trails-cta:hover {
     background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
+    transform: translateY(-1px);
 }
 
-.trails-portal:hover .trails-cta i {
-    transform: translateX(3px);
+.trails-cta-alt {
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border-color: var(--border-strong);
 }
 
-.trails-cta i {
+.trails-cta-alt:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.trails-cta .cta-arrow {
+    font-size: 0.72rem;
     transition: transform 0.2s ease;
+}
+
+.trails-cta:hover .cta-arrow {
+    transform: translateX(3px);
 }
 
 .nav-actions {
@@ -1751,10 +1776,19 @@ a.contact-row:hover {
     }
     .trails-portal {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
     }
     .trails-portal-left {
         width: 100%;
+    }
+    .trails-cta-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .trails-cta {
+        flex: 1 1 170px;
+        justify-content: center;
     }
 }
 

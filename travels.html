@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Travel Maps 3D | Riccardo Mazzi</title>
+    <meta name="description" content="Interactive 3D personal travel maps by Riccardo Mazzi — NewYork26, Oslo26, Iceland25, SouthTyrol25, Cilento24, Tuscany24, Prague23, Netherlands23, Venice22, Rome22, and Gargano22.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6F1E7' stroke='%23A63F0B' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23241C16'%3ERM%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+    <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
+    <style>
+        :root {
+            --bg: #F6F1E7;
+            --bg-elevated: #FFFDF8;
+            --bg-subtle: #EDE4D3;
+            --bg-glass: rgba(255, 253, 248, 0.93);
+            --ink: #241C16;
+            --ink-muted: #504338;
+            --ink-soft: #5F5043;
+            --accent: #A63F0B;
+            --accent-hover: #873107;
+            --on-accent: #FFFDF8;
+            --accent-soft: rgba(166, 63, 11, 0.11);
+            --border: rgba(91, 62, 42, 0.18);
+            --border-strong: rgba(91, 62, 42, 0.34);
+            --shadow: 0 8px 26px rgba(32, 21, 12, 0.16);
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+
+        body.dark {
+            --bg: #16120F;
+            --bg-elevated: #211B16;
+            --bg-subtle: #2A221B;
+            --bg-glass: rgba(33, 27, 22, 0.93);
+            --ink: #F3EBE0;
+            --ink-muted: #CBBBA8;
+            --ink-soft: #B2A18E;
+            --accent: #E87D38;
+            --accent-hover: #F59654;
+            --on-accent: #18110C;
+            --accent-soft: rgba(232, 125, 56, 0.18);
+            --border: rgba(220, 182, 140, 0.16);
+            --border-strong: rgba(220, 182, 140, 0.32);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 15px;
+            overflow: hidden;
+        }
+
+        a { color: var(--accent); text-decoration: none; }
+        button:focus-visible, a:focus-visible, input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* ---------- Top Bar ---------- */
+        .topbar {
+            height: 58px;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 30;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            min-width: 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.78rem;
+            border-radius: 7px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.18s ease;
+        }
+        .back-link:hover { border-color: var(--accent); color: var(--accent); }
+
+        .mode-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px;
+            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+        }
+
+        .mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.32rem 0.68rem;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+        .mode-pill:hover { color: var(--ink); }
+        .mode-pill.active {
+            background: var(--accent);
+            color: var(--on-accent);
+            font-weight: 700;
+        }
+
+        .page-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 0.65rem;
+            min-width: 0;
+        }
+        .page-title {
+            font-family: var(--font-display);
+            font-size: 1.18rem;
+            font-weight: 700;
+            margin: 0;
+            white-space: nowrap;
+        }
+        .page-subtitle {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.42rem 0.78rem;
+            border-radius: 7px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            white-space: nowrap;
+        }
+        .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ---------- Workspace ---------- */
+        .workspace {
+            display: grid;
+            grid-template-columns: 444px 1fr;
+            height: calc(100vh - 58px);
+            position: relative;
+        }
+
+        .sidebar {
+            background: var(--bg-elevated);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            z-index: 20;
+        }
+
+        .sidebar-top {
+            padding: 0.78rem 1.1rem 0.82rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-elevated);
+        }
+
+        .maps-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 0.24rem;
+            margin-bottom: 0.62rem;
+        }
+        .maps-intro-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .maps-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .maps-tagline {
+            margin: 0;
+            font-size: 0.81rem;
+            line-height: 1.4;
+            color: var(--ink-muted);
+        }
+        .switcher-tools {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+        }
+        .rail-nav-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.68rem;
+            transition: all 0.14s ease;
+        }
+        .rail-nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .expand-trips-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            height: 24px;
+            padding: 0 0.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+        .expand-trips-btn:hover, .expand-trips-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .trip-switcher {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 0.48rem;
+            margin-bottom: 0.72rem;
+            padding: 2px 1px 6px;
+            scrollbar-width: thin;
+            scroll-behavior: smooth;
+        }
+        .trip-switcher.expanded {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            overflow-x: visible;
+            max-height: 256px;
+            overflow-y: auto;
+            padding-right: 3px;
+        }
+
+        .trip-tab {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            flex-shrink: 0;
+            min-width: 126px;
+            padding: 0.52rem 0.74rem;
+            border-radius: 10px;
+            border: 1.5px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+            line-height: 1.22;
+            white-space: nowrap;
+        }
+        .trip-switcher.expanded .trip-tab { min-width: 0; }
+        .trip-tab::before {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            background-image: var(--flag-bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px) saturate(1.32);
+            opacity: 0.62;
+            transform: scale(1.1);
+            z-index: -2;
+            transition: opacity 0.18s ease, transform 0.22s ease, filter 0.18s ease;
+        }
+        .trip-tab::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 253, 248, 0.74) 0%, rgba(246, 241, 231, 0.62) 100%);
+            z-index: -1;
+            transition: background 0.18s ease;
+        }
+        body.dark .trip-tab::before { opacity: 0.54; }
+        body.dark .trip-tab::after {
+            background: linear-gradient(135deg, rgba(26, 20, 16, 0.74) 0%, rgba(20, 16, 13, 0.62) 100%);
+        }
+        .trip-tab:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(32, 21, 12, 0.14);
+        }
+        .trip-tab:hover::before { opacity: 0.76; transform: scale(1.15); }
+        .trip-tab.active {
+            border-color: var(--accent);
+            border-width: 2px;
+            color: #FFFDF8;
+            box-shadow: 0 5px 16px rgba(166, 63, 11, 0.34), inset 0 0 0 1px rgba(255, 253, 248, 0.22);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.52);
+        }
+        .trip-tab.active::before {
+            opacity: 0.92;
+            filter: blur(4.5px) saturate(1.35);
+            transform: scale(1.14);
+        }
+        .trip-tab.active::after {
+            background: linear-gradient(135deg, rgba(28, 19, 13, 0.64) 0%, rgba(44, 24, 12, 0.52) 100%);
+        }
+        body.dark .trip-tab.active::after {
+            background: linear-gradient(135deg, rgba(20, 14, 10, 0.62) 0%, rgba(40, 22, 10, 0.50) 100%);
+        }
+
+        .trip-tab-top {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .flag-icon {
+            width: 18px;
+            height: 12px;
+            border-radius: 2.5px;
+            object-fit: cover;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 1px rgba(24, 18, 12, 0.28);
+            display: inline-block;
+        }
+        .trip-tab.active .flag-icon {
+            box-shadow: 0 0 0 1.2px rgba(255, 253, 248, 0.82);
+        }
+        .flag-icon.lg {
+            width: 22px;
+            height: 15px;
+            border-radius: 3px;
+        }
+        .trip-tab-name {
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .trip-tab small {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-top: 0.16rem;
+        }
+        .trip-tab.active small { color: rgba(255, 253, 248, 0.95); }
+
+        .trip-header-card {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 0.84rem 0.96rem;
+        }
+        .trip-header-card::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            right: -14px;
+            width: 48%;
+            height: 130%;
+            background-image: var(--flag-bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(14px) saturate(1.2);
+            opacity: 0.22;
+            mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85), transparent 92%);
+            -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85), transparent 92%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        body.dark .trip-header-card::before { opacity: 0.18; }
+
+        .trip-region-row {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+        }
+        .trip-region {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .trip-year-pill {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.1rem 0.44rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+
+        .trip-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin: 0.2rem 0 0.34rem;
+        }
+
+        .trip-title {
+            font-family: var(--font-display);
+            font-size: 1.32rem;
+            margin: 0;
+            line-height: 1.18;
+        }
+
+        .trip-summary {
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            margin: 0 0 0.68rem;
+            line-height: 1.46;
+        }
+
+        .map-trip-pill {
+            position: absolute;
+            left: 14px;
+            bottom: 44px;
+            z-index: 12;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.38rem 0.72rem;
+            border-radius: 999px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-strong);
+            box-shadow: var(--shadow);
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--ink);
+            pointer-events: none;
+        }
+        .map-trip-pill strong { color: var(--accent); font-weight: 700; }
+        .map-trip-pill .hint-sep { opacity: 0.45; }
+        @media (max-width: 720px) {
+            .map-trip-pill .hint-extra { display: none; }
+        }
+
+        .trip-meta-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .trip-badges {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--ink-soft);
+        }
+
+        .trip-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.24rem 0.54rem;
+            border-radius: 6px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .trip-actions {
+            display: flex;
+            gap: 0.42rem;
+            margin-top: 0.62rem;
+            flex-wrap: wrap;
+        }
+
+        .sidebar-footer {
+            margin-top: 1.1rem;
+            padding: 0.65rem 0.82rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .local-flag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.24rem;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .local-flag.pt { background: #b3261e; color: #FFFDF8; }
+        .local-flag.ph { background: #A63F0B; color: #FFFDF8; }
+        .local-flag.dual { background: #5C3D2E; color: #FFFDF8; }
+
+        .pmc-local-bar {
+            background: #b3261e;
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 2px 5px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .pmc-local-bar.ph { background: #9E4712; }
+        .pmc-local-bar.dual { background: #5C3D2E; }
+
+        .pmc-dual-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            padding: 6px 8px;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+        .pmc-dual-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.28rem 0.45rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--ink-muted);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pmc-dual-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+        .pmc-dual-btn.priv.active { background: #5C3D2E; border-color: #5C3D2E; color: #FFFDF8; }
+
+        .local-mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.36rem 0.72rem;
+            border-radius: 7px;
+            border: 1px dashed #b3261e;
+            background: rgba(179, 38, 30, 0.12);
+            color: #9c1c15;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        body.dark .local-mode-pill { color: #ff9c94; border-color: rgba(255, 156, 148, 0.55); background: rgba(179, 38, 30, 0.24); }
+
+        /* ---------- Filter Bar (Search + Categories + Layers) ---------- */
+        .filter-panel {
+            padding: 0.7rem 1.15rem 0.65rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            gap: 0.52rem;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+        .search-wrap i {
+            position: absolute;
+            left: 0.72rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-soft);
+            font-size: 0.78rem;
+            pointer-events: none;
+        }
+        .search-input {
+            width: 100%;
+            padding: 0.48rem 0.75rem 0.48rem 2.1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 0.34rem;
+            padding-bottom: 3px;
+            scrollbar-width: thin;
+        }
+
+        .filter-chip {
+            flex-shrink: 0;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.34rem;
+            padding: 0.3rem 0.62rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--ink-muted);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .filter-chip:hover { border-color: var(--accent); color: var(--ink); }
+        .filter-chip.active {
+            background: var(--chip-color, var(--accent));
+            border-color: var(--chip-color, var(--accent));
+            color: #FFFDF8;
+        }
+
+        .layer-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .filter-chip.active .layer-dot {
+            background: #FFFDF8 !important;
+        }
+
+        /* ---------- Scrollable POI List ---------- */
+        .sidebar-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.78rem 1.15rem 1.4rem;
+        }
+
+        .list-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--ink-soft);
+            font-weight: 700;
+        }
+
+        .poi-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+        }
+
+        .poi-card {
+            display: flex;
+            align-items: center;
+            gap: 0.68rem;
+            width: 100%;
+            padding: 0.52rem 0.68rem;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--pin-color, #6C757D);
+            background: var(--bg);
+            color: var(--ink);
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .poi-card:hover {
+            border-color: var(--pin-color, var(--accent));
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+        }
+
+        .poi-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 7px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+        }
+
+        .poi-icon-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            background: var(--pin-color, #6C757D);
+            color: #FFFDF8;
+            font-size: 0.78rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .poi-info { min-width: 0; flex: 1; }
+        .poi-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .poi-sub {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+            margin-top: 0.14rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+        .poi-note-snippet {
+            font-size: 0.81rem;
+            color: var(--ink-muted);
+            margin-top: 0.18rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ---------- Map Stage (100% Full Height — No Elevation Dock) ---------- */
+        .map-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+        }
+        #map { width: 100%; height: 100%; }
+
+        .map-controls-bar {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 15;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.6rem;
+            max-width: calc(100% - 28px);
+        }
+
+        .ctrl-group {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 4px;
+            gap: 3px;
+            box-shadow: var(--shadow);
+        }
+
+        .ctrl-group-label {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-soft);
+            padding: 0 0.42rem 0 0.48rem;
+            user-select: none;
+        }
+
+        .seg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.34rem;
+            padding: 0.36rem 0.66rem;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            white-space: nowrap;
+        }
+        .seg-btn:hover { background: var(--accent-soft); color: var(--accent); }
+        .seg-btn.active { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+
+        /* ---------- Map Markers: Category Icon Pins + Photo Preview Cards ---------- */
+        .maplibregl-marker.tpin-wrap { z-index: 10; cursor: pointer; }
+        .maplibregl-marker.tpin-wrap:hover { z-index: 80 !important; }
+        .maplibregl-marker.pmc-marker-wrap { z-index: 25; cursor: pointer; }
+        .maplibregl-marker.pmc-marker-wrap:hover { z-index: 110 !important; }
+        .maplibregl-marker.pmc-expanded-wrap { z-index: 240 !important; }
+
+        .tpin-dot {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 2.2px solid #FFFDF8;
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            box-shadow: 0 4px 12px rgba(18, 13, 9, 0.36);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tpin-dot:hover { transform: scale(1.24); }
+
+        .tpin-cluster {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.24rem 0.54rem;
+            border-radius: 999px;
+            background: var(--pin-color, #6C757D);
+            border: 2px solid #FFFDF8;
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(18, 13, 9, 0.38);
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            white-space: nowrap;
+        }
+        .tpin-cluster:hover { transform: scale(1.16); }
+
+        /* Floating Photo Cards (same 3-level Polaroid system as Alpine Treks) */
+        .pmc-root {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding-bottom: 4px;
+            transform-origin: center bottom;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
+        }
+        .pmc-root:hover { transform: translateY(-4px) scale(1.22); }
+
+        .pmc-stack-a, .pmc-stack-b {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 108px;
+            height: 82px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            border: 1.5px solid var(--border-strong);
+            box-shadow: 0 4px 12px rgba(18, 13, 9, 0.3);
+            pointer-events: none;
+        }
+        .pmc-stack-a { transform: rotate(-5deg) translate(-4px, -2px); z-index: 1; }
+        .pmc-stack-b { transform: rotate(4.5deg) translate(4px, -1px); z-index: 2; }
+
+        .pmc-card {
+            position: relative;
+            z-index: 3;
+            width: 108px;
+            border-radius: 9px;
+            background: var(--bg-elevated);
+            border: 2.2px solid var(--pin-color, #6C757D);
+            box-shadow: 0 8px 20px rgba(18, 13, 9, 0.38);
+            overflow: hidden;
+        }
+        .pmc-media { position: relative; width: 100%; height: 60px; background: #1c1612; overflow: hidden; }
+        .pmc-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.25s ease; }
+        .pmc-media img.fading { opacity: 0.25; }
+
+        .pmc-cat-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 1.8px solid #FFFDF8;
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .pmc-count {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: rgba(18, 13, 9, 0.78);
+            border: 1px solid rgba(255, 253, 248, 0.35);
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .pmc-title {
+            padding: 4px 6px 5px;
+            font-size: 0.69rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--ink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+            background: var(--bg-elevated);
+        }
+
+        .pmc-tip {
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-top: 8px solid var(--pin-color, #6C757D);
+            margin-top: -1px;
+        }
+        .pmc-anchor-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 2px solid #FFFDF8;
+            margin-top: 2px;
+        }
+
+        /* ---------- Level-2 Expanded In-Map POI / Photo Card ---------- */
+        @keyframes pmcPopIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.92); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .pmc-expanded {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: center bottom;
+            animation: pmcPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: default;
+        }
+
+        .pmc-exp-card {
+            width: min(334px, calc(100vw - 32px));
+            background: var(--bg-elevated);
+            border: 2.5px solid var(--pin-color, #6C757D);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 18px 46px rgba(18, 13, 9, 0.5);
+            color: var(--ink);
+        }
+
+        .pmc-exp-media {
+            position: relative;
+            width: 100%;
+            background: #17120E;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+            max-height: 205px;
+            overflow: hidden;
+        }
+
+        .pmc-exp-media img {
+            display: block;
+            width: 100%;
+            max-height: 205px;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+
+        .pmc-exp-head-plain {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.62rem 0.82rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pmc-exp-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.36rem;
+            padding: 0.24rem 0.56rem;
+            border-radius: 999px;
+            background: var(--pin-color, #6C757D);
+            color: #FFFDF8;
+            border: 1.5px solid rgba(255, 253, 248, 0.78);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            max-width: calc(100% - 44px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pmc-exp-media .pmc-exp-badge {
+            position: absolute;
+            top: 9px;
+            left: 9px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+        }
+
+        .pmc-exp-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+        .pmc-exp-media .pmc-exp-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            border-color: rgba(255, 253, 248, 0.38);
+            background: rgba(18, 13, 9, 0.72);
+            color: #FFFDF8;
+        }
+        .pmc-exp-close:hover { background: var(--pin-color, var(--accent)); color: #FFFDF8; }
+
+        .pmc-exp-zoom-hint {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 253, 248, 0.36);
+            background: rgba(18, 13, 9, 0.68);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+            font-size: 0.72rem;
+        }
+        .pmc-exp-zoom-hint:hover { background: var(--pin-color, var(--accent)); }
+
+        .pmc-exp-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 253, 248, 0.35);
+            background: rgba(18, 13, 9, 0.65);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .pmc-exp-nav-btn:hover { background: var(--pin-color, var(--accent)); }
+        .pmc-exp-nav-btn.prev { left: 8px; }
+        .pmc-exp-nav-btn.next { right: 8px; }
+
+        .pmc-exp-body { padding: 0.76rem 0.9rem 0.84rem; }
+        .pmc-exp-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.24;
+            margin: 0 0 0.25rem;
+        }
+        .pmc-exp-meta {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            color: var(--ink-soft);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .pmc-exp-note {
+            margin: 0.48rem 0 0;
+            font-size: 0.84rem;
+            line-height: 1.48;
+            color: var(--ink-muted);
+            white-space: pre-line;
+        }
+
+        .gmaps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .gmaps-link:hover { text-decoration: underline; }
+
+        .pmc-exp-cluster-bar {
+            margin-top: 0.65rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid var(--border);
+        }
+        .pmc-exp-cluster-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            color: var(--ink-soft);
+        }
+        .pmc-spread-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.48rem;
+            border-radius: 5px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .pmc-spread-btn:hover { border-color: var(--pin-color, var(--accent)); color: var(--accent); }
+
+        .pmc-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+        .pmc-strip-thumb {
+            width: 44px;
+            height: 33px;
+            border-radius: 5px;
+            object-fit: cover;
+            flex-shrink: 0;
+            cursor: pointer;
+            opacity: 0.6;
+            border: 2px solid transparent;
+        }
+        .pmc-strip-thumb.active { opacity: 1; border-color: var(--thumb-color, var(--accent)); }
+
+        .pmc-exp-tip {
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 11px solid var(--pin-color, #6C757D);
+            margin-top: -1px;
+        }
+        .pmc-exp-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--pin-color, #6C757D);
+            border: 2.5px solid #FFFDF8;
+            box-shadow: 0 2px 7px rgba(0, 0, 0, 0.5);
+            margin-top: 2px;
+        }
+
+        /* ---------- Level-3 Full-Size Floating Photo Modal ---------- */
+        .photo-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(18, 13, 9, 0.84);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .photo-modal.open { display: flex; }
+
+        .photo-dialog {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-top: 4px solid var(--pin-color, var(--accent));
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 92vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.58);
+        }
+        .photo-dialog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.9rem 1.2rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+        .photo-dialog-cat {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 999px;
+            background: var(--pin-color, #6C757D);
+            color: #FFFDF8;
+            font-family: var(--font-mono);
+            font-size: 0.67rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+        .photo-dialog-head h3 { font-family: var(--font-display); font-size: 1.26rem; margin: 0; line-height: 1.2; }
+        .photo-dialog-meta {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--ink-soft);
+            margin-top: 0.24rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .photo-dialog-body {
+            padding: 1rem 1.2rem 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+            background: var(--bg-subtle);
+        }
+        .photo-dialog-stage {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .photo-dialog-body img {
+            max-width: 100%;
+            max-height: 64vh;
+            border-radius: 10px;
+            object-fit: contain;
+            background: #17120E;
+            box-shadow: var(--shadow);
+        }
+        .photo-dialog-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 253, 248, 0.38);
+            background: rgba(18, 13, 9, 0.72);
+            color: #FFFDF8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .photo-dialog-nav:hover { background: var(--pin-color, var(--accent)); }
+        .photo-dialog-nav.prev { left: 8px; }
+        .photo-dialog-nav.next { right: 8px; }
+        .photo-dialog-note {
+            font-size: 0.95rem;
+            color: var(--ink);
+            text-align: center;
+            max-width: 700px;
+            margin: 0;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .mobile-drawer-btn { display: none; }
+
+        @media (max-width: 980px) {
+            .page-subtitle { display: none; }
+            .workspace { grid-template-columns: 1fr; }
+            .sidebar {
+                position: absolute;
+                top: 0; bottom: 0; left: 0;
+                width: min(390px, 92vw);
+                transform: translateX(-100%);
+                transition: transform 0.25s ease;
+                box-shadow: var(--shadow);
+            }
+            .sidebar.open { transform: translateX(0); }
+            .mobile-drawer-btn { display: inline-flex; }
+            .ctrl-group-label { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-left">
+            <button type="button" id="mobile-drawer-btn" class="ctrl-btn mobile-drawer-btn" aria-label="Toggle travel sidebar">
+                <i class="fas fa-bars"></i><span>Maps</span>
+            </button>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i><span>Portfolio</span></a>
+            <div class="mode-switch" role="navigation" aria-label="Map collections">
+                <a href="routes.html" class="mode-pill"><i class="fas fa-mountain"></i><span>Alpine Treks</span></a>
+                <span class="mode-pill active"><i class="fas fa-map-marked-alt"></i><span>My Travel Maps</span></span>
+            </div>
+            <div class="page-title-group">
+                <span id="global-subtitle" class="page-subtitle"></span>
+            </div>
+        </div>
+
+        <div class="topbar-right">
+            <button type="button" id="theme-btn" class="ctrl-btn" aria-label="Toggle Day / Dusk theme">
+                <i id="theme-icon" class="fas fa-moon"></i><span id="theme-label">Dusk</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-top">
+                <div class="maps-intro">
+                    <div class="maps-intro-row">
+                        <span class="maps-eyebrow"><i class="fas fa-compass"></i>My Travel Maps &middot; 2022–2026</span>
+                        <div class="switcher-tools">
+                            <button type="button" id="rail-prev" class="rail-nav-btn" aria-label="Scroll maps left" title="Scroll left"><i class="fas fa-chevron-left"></i></button>
+                            <button type="button" id="rail-next" class="rail-nav-btn" aria-label="Scroll maps right" title="Scroll right"><i class="fas fa-chevron-right"></i></button>
+                            <button type="button" id="expand-trips-btn" class="expand-trips-btn" aria-expanded="false" title="Show all 11 maps at once">All 11</button>
+                        </div>
+                    </div>
+                    <p class="maps-tagline">Personal trip maps I planned &amp; explored — pick a trip below to browse landmarks, food spots, and clean KML exports in 3D.</p>
+                </div>
+
+                <div id="trip-switcher" class="trip-switcher" role="tablist" aria-label="Select travel map"></div>
+
+                <div id="trip-header-card" class="trip-header-card">
+                    <div class="trip-region-row">
+                        <img id="t-flag" class="flag-icon lg" src="" alt="">
+                        <span id="t-region" class="trip-region"></span>
+                        <span id="t-year" class="trip-year-pill"></span>
+                    </div>
+                    <div class="trip-title-row">
+                        <h1 id="t-title" class="trip-title"></h1>
+                    </div>
+                    <p id="t-summary" class="trip-summary"></p>
+
+                    <div class="trip-meta-bar">
+                        <div class="trip-badges">
+                            <span id="b-pois" class="trip-badge"></span>
+                            <span id="b-layers" class="trip-badge"></span>
+                            <span id="b-routes" class="trip-badge" style="display:none;"></span>
+                            <span id="b-photos" class="trip-badge" style="display:none;"></span>
+                        </div>
+                    </div>
+                    <div class="trip-actions">
+                        <a id="download-kml" href="#" download class="ctrl-btn" style="padding:0.32rem 0.66rem;font-size:0.77rem;">
+                            <i class="fas fa-download"></i><span>Download KML</span>
+                        </a>
+                        <button type="button" id="fit-btn" class="ctrl-btn" style="padding:0.32rem 0.66rem;font-size:0.77rem;">
+                            <i class="fas fa-expand-arrows-alt"></i><span>Reset View</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-panel">
+                <div class="search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="poi-search" class="search-input" placeholder="Search places, food, museums...">
+                </div>
+                <div id="layer-chips" class="chip-row" aria-label="Filter by day or layer"></div>
+                <div id="cat-chips" class="chip-row" aria-label="Filter by category icon"></div>
+            </div>
+
+            <div class="sidebar-scroll">
+                <div class="list-meta">
+                    <span id="list-heading">Places</span>
+                    <span id="list-clear" style="cursor:pointer;color:var(--accent);display:none;">Clear filters</span>
+                </div>
+                <div id="poi-list" class="poi-list"></div>
+                <div class="sidebar-footer">
+                    <span>Zero tracking cookies &middot; Tiles by Esri/OSM/AWS</span>
+                    <a href="privacy.html" style="font-weight:700;text-decoration:underline;">Privacy &amp; Licenses</a>
+                </div>
+            </div>
+        </aside>
+
+        <section class="map-stage">
+            <div class="map-controls-bar">
+                <div class="ctrl-group" role="group" aria-label="Base map style">
+                    <span class="ctrl-group-label">Map</span>
+                    <button type="button" class="seg-btn active" data-basemap="streets" title="Clean Esri World Street Map">
+                        <i class="fas fa-road"></i><span>Streets</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-basemap="satellite" title="Esri World Imagery in 3D">
+                        <i class="fas fa-satellite"></i><span>Satellite</span>
+                    </button>
+                    <button type="button" class="seg-btn" data-basemap="topo" title="OpenTopoMap terrain & trails">
+                        <i class="fas fa-map"></i><span>Topo</span>
+                    </button>
+                </div>
+
+                <div class="ctrl-group" role="group" aria-label="3D view controls">
+                    <span class="ctrl-group-label">View</span>
+                    <button type="button" id="toggle-3d" class="seg-btn active" title="Toggle 3D terrain tilt vs 2D flat">
+                        <i class="fas fa-cube"></i><span>3D</span>
+                    </button>
+                    <button type="button" id="orbit-btn" class="seg-btn" title="Gentle 360-degree camera orbit">
+                        <i class="fas fa-sync-alt"></i><span>Orbit</span>
+                    </button>
+                </div>
+
+                <div id="routes-toggle-group" class="ctrl-group" style="display:none;" role="group" aria-label="Itinerary routes">
+                    <button type="button" id="toggle-routes" class="seg-btn active" title="Show/hide driving or walking routes">
+                        <i class="fas fa-route"></i><span>Routes</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="map"></div>
+            <div id="map-trip-pill" class="map-trip-pill" aria-live="polite"></div>
+        </section>
+    </div>
+
+    <!-- Level-3 Full-Size Floating Photo Modal -->
+    <div id="photo-modal" class="photo-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <div id="photo-dialog" class="photo-dialog">
+            <div class="photo-dialog-head">
+                <div>
+                    <span id="pm-cat" class="photo-dialog-cat"></span>
+                    <h3 id="pm-title">Place</h3>
+                    <div id="pm-meta" class="photo-dialog-meta"></div>
+                </div>
+                <button type="button" id="pm-close" class="ctrl-btn" aria-label="Close full-size photo">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="pm-dual-switch" class="pmc-dual-switch" style="display:none;"></div>
+            <div class="photo-dialog-body">
+                <div class="photo-dialog-stage">
+                    <button type="button" id="pm-prev" class="photo-dialog-nav prev" aria-label="Previous" style="display:none;"><i class="fas fa-chevron-left"></i></button>
+                    <img id="pm-img" src="" alt="" style="display:none;">
+                    <button type="button" id="pm-next" class="photo-dialog-nav next" aria-label="Next" style="display:none;"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <p id="pm-note" class="photo-dialog-note"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/maplibre-gl.js"></script>
+    <script src="travels-data/travels-data.js"></script>
+    <script>
+    (function () {
+        const PREFS_KEY = "travel_maps_prefs_v1";
+        const DEFAULT_PIN_COLOR = "#6C757D";
+
+        const CAT_META = {
+            landmark:  { label: "Landmark", icon: "fa-landmark" },
+            viewpoint: { label: "Nature & View", icon: "fa-binoculars" },
+            museum:    { label: "Museum & Art", icon: "fa-university" },
+            park:      { label: "Park & Reserve", icon: "fa-tree" },
+            food:      { label: "Food & Dining", icon: "fa-utensils" },
+            cafe:      { label: "Café & Bakery", icon: "fa-coffee" },
+            drink:     { label: "Bar & Pub", icon: "fa-wine-glass-alt" },
+            beach:     { label: "Beach & Cove", icon: "fa-umbrella-beach" },
+            cave:      { label: "Sea Cave & Arch", icon: "fa-mountain" },
+            hotspring: { label: "Hot Spring", icon: "fa-hot-tub" },
+            camp:      { label: "Campsite", icon: "fa-campground" },
+            island:    { label: "Island", icon: "fa-water" }
+        };
+
+        function escHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function loadPrefs() {
+            try { return JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"); }
+            catch (_) { return {}; }
+        }
+        function savePrefs() {
+            try {
+                localStorage.setItem(PREFS_KEY, JSON.stringify({
+                    tripId: activeTrip ? activeTrip.id : null,
+                    basemap: activeBasemap,
+                    is3D,
+                    showRoutes
+                }));
+            } catch (_) {}
+        }
+
+        const FLAG_SVGS = {
+            US: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='40' fill='#FFFFFF'/><g fill='#B22234'><rect y='0' width='60' height='3.08'/><rect y='6.15' width='60' height='3.08'/><rect y='12.31' width='60' height='3.08'/><rect y='18.46' width='60' height='3.08'/><rect y='24.62' width='60' height='3.08'/><rect y='30.77' width='60' height='3.08'/><rect y='36.92' width='60' height='3.08'/></g><rect width='26' height='21.54' fill='#3C3B6E'/><g fill='#FFFFFF'><circle cx='4.2' cy='3.6' r='1.15'/><circle cx='9.6' cy='3.6' r='1.15'/><circle cx='15' cy='3.6' r='1.15'/><circle cx='20.4' cy='3.6' r='1.15'/><circle cx='6.9' cy='7.4' r='1.15'/><circle cx='12.3' cy='7.4' r='1.15'/><circle cx='17.7' cy='7.4' r='1.15'/><circle cx='4.2' cy='11.2' r='1.15'/><circle cx='9.6' cy='11.2' r='1.15'/><circle cx='15' cy='11.2' r='1.15'/><circle cx='20.4' cy='11.2' r='1.15'/><circle cx='6.9' cy='15' r='1.15'/><circle cx='12.3' cy='15' r='1.15'/><circle cx='17.7' cy='15' r='1.15'/><circle cx='4.2' cy='18.4' r='1.15'/><circle cx='9.6' cy='18.4' r='1.15'/><circle cx='15' cy='18.4' r='1.15'/><circle cx='20.4' cy='18.4' r='1.15'/></g></svg>`,
+            NO: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='40' fill='#BA0C2F'/><rect x='16' width='11' height='40' fill='#FFFFFF'/><rect y='14.5' width='60' height='11' fill='#FFFFFF'/><rect x='18.8' width='5.4' height='40' fill='#00205B'/><rect y='17.3' width='60' height='5.4' fill='#00205B'/></svg>`,
+            IS: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='40' fill='#02529C'/><rect x='16' width='11' height='40' fill='#FFFFFF'/><rect y='14.5' width='60' height='11' fill='#FFFFFF'/><rect x='18.8' width='5.4' height='40' fill='#DC1E35'/><rect y='17.3' width='60' height='5.4' fill='#DC1E35'/></svg>`,
+            IT: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='20' height='40' fill='#009246'/><rect x='20' width='20' height='40' fill='#FFFFFF'/><rect x='40' width='20' height='40' fill='#CE2B37'/></svg>`,
+            CZ: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='20' fill='#FFFFFF'/><rect y='20' width='60' height='20' fill='#D7141A'/><polygon points='0,0 30,20 0,40' fill='#11457E'/></svg>`,
+            NL: `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'><rect width='60' height='13.4' fill='#AE1C28'/><rect y='13.3' width='60' height='13.4' fill='#FFFFFF'/><rect y='26.6' width='60' height='13.4' fill='#21468B'/></svg>`
+        };
+
+        function getFlagDataUri(code) {
+            const svg = FLAG_SVGS[code] || FLAG_SVGS.IT;
+            return "data:image/svg+xml," + encodeURIComponent(svg);
+        }
+
+        const prefs = loadPrefs();
+        const trips = (window.TRAVEL_MAPS || []).slice();
+        const totalPlaces = trips.reduce((s, t) => s + t.pois.length, 0);
+        document.getElementById("global-subtitle").textContent = `${trips.length} personal trip maps · ${totalPlaces} places`;
+
+        const urlTripParam = new URLSearchParams(location.search).get("trip");
+        let activeTrip = trips.find(t => t.id === urlTripParam || t.shortTitle.toLowerCase() === (urlTripParam || "").toLowerCase())
+                      || trips.find(t => t.id === prefs.tripId)
+                      || trips[0];
+        let activeLayerId = null;
+        let activeCat = null;
+        let searchQuery = "";
+        let activeBasemap = ["streets", "satellite", "topo"].includes(prefs.basemap) ? prefs.basemap : "streets";
+        let is3D = typeof prefs.is3D === "boolean" ? prefs.is3D : true;
+        let showRoutes = typeof prefs.showRoutes === "boolean" ? prefs.showRoutes : true;
+        let orbitActive = false;
+        let orbitFrame = null;
+
+        /* ---------- Theme Sync ---------- */
+        const themeBtn = document.getElementById("theme-btn");
+        const themeIcon = document.getElementById("theme-icon");
+        const themeLabel = document.getElementById("theme-label");
+        function applyTheme(dark) {
+            document.body.classList.toggle("dark", dark);
+            themeIcon.className = dark ? "fas fa-sun" : "fas fa-moon";
+            themeLabel.textContent = dark ? "Day" : "Dusk";
+        }
+        applyTheme(localStorage.getItem("theme") === "dark");
+        themeBtn.addEventListener("click", () => {
+            const next = !document.body.classList.contains("dark");
+            applyTheme(next);
+            localStorage.setItem("theme", next ? "dark" : "light");
+        });
+
+        /* ---------- Mobile Drawer ---------- */
+        const sidebar = document.getElementById("sidebar");
+        document.getElementById("mobile-drawer-btn").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+        function getLayerObj(layerId) {
+            return (activeTrip.layers || []).find(l => l.id === layerId) || null;
+        }
+        function getPinColor(poi) {
+            const l = getLayerObj(poi.layer);
+            return l ? l.color : DEFAULT_PIN_COLOR;
+        }
+        function getCatMeta(cat) {
+            return CAT_META[cat] || { label: "Place", icon: "fa-map-pin" };
+        }
+
+        function getFilteredPois() {
+            const q = searchQuery.trim().toLowerCase();
+            return (activeTrip.pois || []).filter(p => {
+                if (activeLayerId && p.layer !== activeLayerId) return false;
+                if (activeCat && p.category !== activeCat) return false;
+                if (q) {
+                    const hay = (p.title + " " + (p.note || "") + " " + (getLayerObj(p.layer)?.name || "")).toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function computeBounds(pts) {
+            let minLon = 180, minLat = 90, maxLon = -180, maxLat = -90;
+            pts.forEach(p => {
+                if (p[0] < minLon) minLon = p[0];
+                if (p[0] > maxLon) maxLon = p[0];
+                if (p[1] < minLat) minLat = p[1];
+                if (p[1] > maxLat) maxLat = p[1];
+            });
+            return [[minLon, minLat], [maxLon, maxLat]];
+        }
+
+        function syncControlStatesUI() {
+            document.querySelectorAll("[data-basemap]").forEach(b => b.classList.toggle("active", b.dataset.basemap === activeBasemap));
+            document.getElementById("toggle-3d").classList.toggle("active", is3D);
+            document.getElementById("toggle-routes").classList.toggle("active", showRoutes);
+            const hasRoutes = activeTrip && activeTrip.routes && activeTrip.routes.length > 0;
+            document.getElementById("routes-toggle-group").style.display = hasRoutes ? "inline-flex" : "none";
+        }
+
+        /* ---------- MapLibre GL 3D Setup ---------- */
+        const map = new maplibregl.Map({
+            container: "map",
+            style: {
+                version: 8,
+                sources: {
+                    streets: {
+                        type: "raster",
+                        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"],
+                        tileSize: 256,
+                        maxzoom: 18,
+                        attribution: "&copy; Esri World Street Map"
+                    },
+                    satellite: {
+                        type: "raster",
+                        tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+                        tileSize: 256,
+                        maxzoom: 18,
+                        attribution: "&copy; Esri World Imagery"
+                    },
+                    topo: {
+                        type: "raster",
+                        tiles: [
+                            "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
+                            "https://b.tile.opentopomap.org/{z}/{x}/{y}.png"
+                        ],
+                        tileSize: 256,
+                        maxzoom: 17,
+                        attribution: "&copy; OpenTopoMap (CC-BY-SA) · OpenStreetMap"
+                    },
+                    "terrain-dem": {
+                        type: "raster-dem",
+                        tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"],
+                        encoding: "terrarium",
+                        tileSize: 256,
+                        maxzoom: 15,
+                        attribution: "Elevation &copy; AWS Open Data / Mapzen / SRTM / Copernicus"
+                    }
+                },
+                layers: [
+                    { id: "layer-streets", type: "raster", source: "streets", layout: { visibility: activeBasemap === "streets" ? "visible" : "none" } },
+                    { id: "layer-satellite", type: "raster", source: "satellite", layout: { visibility: activeBasemap === "satellite" ? "visible" : "none" } },
+                    { id: "layer-topo", type: "raster", source: "topo", layout: { visibility: activeBasemap === "topo" ? "visible" : "none" } }
+                ],
+                terrain: is3D ? { source: "terrain-dem", exaggeration: 1.15 } : undefined
+            },
+            center: [12.49, 41.89],
+            zoom: 12,
+            pitch: is3D ? activeTrip.defaultPitch : 0,
+            bearing: is3D ? activeTrip.defaultBearing : 0,
+            maxPitch: 75,
+            antialias: true
+        });
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+        map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-left");
+
+        /* ---------- Localhost Preview Mode Switcher (never shown on public GitHub Pages) ---------- */
+        (function initLocalPreviewBanner() {
+            const isLocalHost = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+            const isPublicParam = new URLSearchParams(location.search).get("view") === "public";
+            if (!window.TRAVEL_LOCAL_PREVIEW && !(isLocalHost && isPublicParam)) return;
+            const topRight = document.querySelector(".topbar-right");
+            if (!topRight) return;
+            const a = document.createElement("a");
+            a.className = "local-mode-pill";
+            if (window.TRAVEL_LOCAL_PREVIEW) {
+                a.href = "/travels.html?view=public";
+                a.innerHTML = `<i class="fas fa-lock"></i><span>Local View · Switch to Public</span>`;
+            } else {
+                a.href = "/travels.html";
+                a.innerHTML = `<i class="fas fa-globe"></i><span>Public Preview · Show Local</span>`;
+            }
+            topRight.insertBefore(a, topRight.firstChild);
+        })();
+
+        function localFlagHtml(flag) {
+            if (flag === "hidden-point") return `<span class="local-flag pt"><i class="fas fa-lock"></i>Local Only</span>`;
+            if (flag === "hidden-photo") return `<span class="local-flag ph"><i class="fas fa-lock"></i>Photo Local</span>`;
+            return "";
+        }
+
+        /* ---------- Level-2 In-Map Expanded Card & Level-3 Full-Size Modal ---------- */
+        const photoModal = document.getElementById("photo-modal");
+        const photoDialog = document.getElementById("photo-dialog");
+        let modalOpen = false;
+        let expandedShowLocalPhoto = false;
+        let expandedMarker = null;
+        let expandedInnerEl = null;
+        let expandedState = null; // { items, activeIdx }
+
+        function syncPhotoModalContent() {
+            if (!expandedState) return;
+            const { items, activeIdx } = expandedState;
+            const item = items[activeIdx];
+            const color = getPinColor(item);
+            const cat = getCatMeta(item.category);
+            const layer = getLayerObj(item.layer);
+            const multi = items.length > 1;
+            const hasDual = Boolean(item.photo && item._localPhoto);
+            const activePhotoUrl = (expandedShowLocalPhoto && item._localPhoto) ? item._localPhoto : item.photo;
+
+            photoDialog.style.setProperty("--pin-color", color);
+            const badgeText = layer ? `${cat.label} · ${layer.name}` : cat.label;
+            document.getElementById("pm-cat").innerHTML = `<i class="fas ${cat.icon}"></i><span>${escHtml(badgeText)}</span>`;
+            document.getElementById("pm-title").textContent = item.title;
+
+            const parts = [];
+            if (item._localFlag) parts.push(localFlagHtml(item._localFlag));
+            if (hasDual) {
+                parts.push(expandedShowLocalPhoto
+                    ? `<span class="local-flag dual"><i class="fas fa-lock"></i>Viewing Local-Only Photo</span>`
+                    : `<span class="local-flag dual"><i class="fas fa-lock"></i>+Local Backup Photo</span>`);
+            }
+            if (multi) parts.push(`<span>${activeIdx + 1} / ${items.length}</span>`);
+            parts.push(`<span>${Number(item.lat).toFixed(4)}°N, ${Number(item.lon).toFixed(4)}°E</span>`);
+            document.getElementById("pm-meta").innerHTML = parts.join("");
+
+            const dualSwitchEl = document.getElementById("pm-dual-switch");
+            if (hasDual) {
+                dualSwitchEl.style.display = "grid";
+                dualSwitchEl.innerHTML = `
+                    <button type="button" class="pmc-dual-btn ${!expandedShowLocalPhoto ? "active" : ""}" data-pm-src="public"><i class="fas fa-globe"></i> Public Photo</button>
+                    <button type="button" class="pmc-dual-btn priv ${expandedShowLocalPhoto ? "active" : ""}" data-pm-src="local"><i class="fas fa-lock"></i> Local-Only Photo</button>
+                `;
+                dualSwitchEl.querySelectorAll("[data-pm-src]").forEach(btn => {
+                    btn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        expandedShowLocalPhoto = btn.dataset.pmSrc === "local";
+                        if (expandedInnerEl) renderExpandedCard(expandedInnerEl);
+                        syncPhotoModalContent();
+                    });
+                });
+            } else {
+                dualSwitchEl.style.display = "none";
+                dualSwitchEl.innerHTML = "";
+            }
+
+            const imgEl = document.getElementById("pm-img");
+            if (activePhotoUrl) {
+                imgEl.src = activePhotoUrl;
+                imgEl.alt = item.title;
+                imgEl.style.display = "block";
+            } else {
+                imgEl.style.display = "none";
+            }
+            const noteEl = document.getElementById("pm-note");
+            noteEl.textContent = item.note || "";
+            noteEl.style.display = item.note ? "block" : "none";
+
+            document.getElementById("pm-prev").style.display = multi ? "inline-flex" : "none";
+            document.getElementById("pm-next").style.display = multi ? "inline-flex" : "none";
+        }
+
+        function openPhotoModalFromExpanded() {
+            if (!expandedState) return;
+            syncPhotoModalContent();
+            modalOpen = true;
+            photoModal.classList.add("open");
+        }
+        function closePhotoModal() {
+            modalOpen = false;
+            photoModal.classList.remove("open");
+        }
+        document.getElementById("pm-close").addEventListener("click", closePhotoModal);
+        photoModal.addEventListener("click", (e) => { if (e.target === photoModal) closePhotoModal(); });
+        document.getElementById("pm-prev").addEventListener("click", () => stepExpanded(-1));
+        document.getElementById("pm-next").addEventListener("click", () => stepExpanded(1));
+
+        function closeExpanded(rebuild = true) {
+            closePhotoModal();
+            if (expandedMarker) { expandedMarker.remove(); expandedMarker = null; }
+            expandedInnerEl = null;
+            expandedState = null;
+            if (rebuild) rebuildMarkers(true);
+        }
+
+        function panExpandedIntoView(lon, lat) {
+            try {
+                const pt = map.project([lon, lat]);
+                const cont = map.getContainer();
+                const cw = cont.clientWidth, ch = cont.clientHeight;
+                const measuredH = expandedInnerEl ? Math.max(220, expandedInnerEl.offsetHeight) : 340;
+                const neededTop = Math.min(measuredH + 66, ch - 26);
+                let panX = 0, panY = 0;
+                if (pt.y < neededTop) panY = -(neededTop - pt.y);
+                else if (pt.y > ch - 24) panY = pt.y - (ch - 24);
+                const sideMargin = Math.min(185, cw * 0.45);
+                if (pt.x < sideMargin) panX = -(sideMargin - pt.x);
+                else if (pt.x > cw - sideMargin) panX = pt.x - (cw - sideMargin);
+                if (Math.abs(panX) > 6 || Math.abs(panY) > 6) map.panBy([panX, panY], { duration: 360 });
+            } catch (_) {}
+        }
+
+        function renderExpandedCard(rootEl) {
+            if (!expandedState) return;
+            const { items, activeIdx } = expandedState;
+            const item = items[activeIdx];
+            const color = getPinColor(item);
+            const cat = getCatMeta(item.category);
+            const layer = getLayerObj(item.layer);
+            const multi = items.length > 1;
+            const badgeText = layer ? `${cat.label} · ${layer.name}` : cat.label;
+            const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.title)}&center=${item.lat},${item.lon}`;
+
+            rootEl.style.setProperty("--pin-color", color);
+
+            const hasDual = Boolean(item.photo && item._localPhoto);
+            const activePhotoUrl = (expandedShowLocalPhoto && item._localPhoto) ? item._localPhoto : item.photo;
+            const flagBanner = item._localFlag
+                ? `<div class="pmc-local-bar ${item._localFlag === "hidden-photo" ? "ph" : ""}" style="padding:4px 8px;font-size:.64rem;"><i class="fas fa-lock" style="margin-right:.3rem;"></i>${item._localFlag === "hidden-point" ? "LOCAL ONLY · Point hidden from public site" : "LOCAL ONLY · Photo hidden (point stays public without photo)"}</div>`
+                : "";
+            const dualSwitchHtml = hasDual ? `
+                <div class="pmc-dual-switch">
+                    <button type="button" class="pmc-dual-btn ${!expandedShowLocalPhoto ? "active" : ""}" data-photo-src="public"><i class="fas fa-globe"></i> Public Photo</button>
+                    <button type="button" class="pmc-dual-btn priv ${expandedShowLocalPhoto ? "active" : ""}" data-photo-src="local"><i class="fas fa-lock"></i> Local-Only Photo</button>
+                </div>
+            ` : "";
+
+            const mediaHtml = activePhotoUrl ? `
+                <div class="pmc-exp-media">
+                    <img src="${escHtml(activePhotoUrl)}" alt="${escHtml(item.title)}" data-action="fullscreen" title="Click for full-size photo">
+                    <span class="pmc-exp-badge"><i class="fas ${cat.icon}"></i><span>${escHtml(badgeText)}</span></span>
+                    <button type="button" class="pmc-exp-close" data-action="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                    <button type="button" class="pmc-exp-zoom-hint" data-action="fullscreen" aria-label="Full-size view"><i class="fas fa-expand-alt"></i></button>
+                    ${multi ? `
+                        <button type="button" class="pmc-exp-nav-btn prev" data-action="prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                        <button type="button" class="pmc-exp-nav-btn next" data-action="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+                    ` : ""}
+                </div>
+            ` : `
+                <div class="pmc-exp-head-plain">
+                    <span class="pmc-exp-badge"><i class="fas ${cat.icon}"></i><span>${escHtml(badgeText)}</span></span>
+                    <button type="button" class="pmc-exp-close" data-action="close" aria-label="Close"><i class="fas fa-times"></i></button>
+                </div>
+            `;
+
+            const clusterBarHtml = multi ? `
+                <div class="pmc-exp-cluster-bar">
+                    <div class="pmc-exp-cluster-head">
+                        <span>${activeIdx + 1} / ${items.length} nearby spots</span>
+                        <div style="display:flex;gap:.3rem;align-items:center;">
+                            ${!activePhotoUrl ? `
+                                <button type="button" class="pmc-spread-btn" data-action="prev"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="pmc-spread-btn" data-action="next"><i class="fas fa-chevron-right"></i></button>
+                            ` : ""}
+                            <button type="button" class="pmc-spread-btn" data-action="spread">
+                                <i class="fas fa-search-plus"></i><span>Spread</span>
+                            </button>
+                        </div>
+                    </div>
+                    ${items.some(i => i.photo) ? `
+                        <div class="pmc-strip">
+                            ${items.map((it, i) => it.photo
+                                ? `<img class="pmc-strip-thumb ${i === activeIdx ? "active" : ""}" style="--thumb-color:${getPinColor(it)}" src="${escHtml(it.photo)}" alt="${escHtml(it.title)}" data-jump="${i}">`
+                                : `<button type="button" class="pmc-spread-btn" style="flex-shrink:0;${i === activeIdx ? "border-color:"+getPinColor(it)+";font-weight:700;" : ""}" data-jump="${i}">${escHtml(it.title.slice(0, 14))}</button>`
+                            ).join("")}
+                        </div>
+                    ` : ""}
+                </div>
+            ` : "";
+
+            rootEl.innerHTML = `
+                <div class="pmc-exp-card">
+                    ${flagBanner}
+                    ${dualSwitchHtml}
+                    ${mediaHtml}
+                    <div class="pmc-exp-body">
+                        <h3 class="pmc-exp-title">${escHtml(item.title)}</h3>
+                        <div class="pmc-exp-meta">
+                            <span>${Number(item.lat).toFixed(4)}°N, ${Number(item.lon).toFixed(4)}°E</span>
+                            <a class="gmaps-link" href="${gmapsUrl}" target="_blank" rel="noopener">
+                                <i class="fas fa-external-link-alt"></i><span>Google Maps</span>
+                            </a>
+                        </div>
+                        ${item.note ? `<p class="pmc-exp-note">${escHtml(item.note)}</p>` : ""}
+                        ${clusterBarHtml}
+                    </div>
+                </div>
+                <div class="pmc-exp-tip"></div>
+                <div class="pmc-exp-dot"></div>
+            `;
+
+            rootEl.querySelectorAll("[data-photo-src]").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    expandedShowLocalPhoto = btn.dataset.photoSrc === "local";
+                    renderExpandedCard(rootEl);
+                    if (modalOpen) syncPhotoModalContent();
+                });
+            });
+
+            rootEl.querySelector('[data-action="close"]').addEventListener("click", (e) => {
+                e.stopPropagation();
+                closeExpanded(true);
+            });
+            rootEl.querySelectorAll('[data-action="fullscreen"]').forEach(b => {
+                b.addEventListener("click", (e) => { e.stopPropagation(); openPhotoModalFromExpanded(); });
+            });
+            if (multi) {
+                rootEl.querySelectorAll('[data-action="prev"]').forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); stepExpanded(-1); }));
+                rootEl.querySelectorAll('[data-action="next"]').forEach(b => b.addEventListener("click", (e) => { e.stopPropagation(); stepExpanded(1); }));
+                rootEl.querySelector('[data-action="spread"]').addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    let b = computeBounds(items.map(it => [it.lon, it.lat]));
+                    const pad = 0.002;
+                    if (b[1][0] - b[0][0] < pad) { b[0][0] -= pad / 2; b[1][0] += pad / 2; }
+                    if (b[1][1] - b[0][1] < pad) { b[0][1] -= pad / 2; b[1][1] += pad / 2; }
+                    closeExpanded(false);
+                    stopOrbit();
+                    map.fitBounds(b, { padding: 90, maxZoom: 16.5, pitch: is3D ? activeTrip.defaultPitch : 0, duration: 800 });
+                });
+                rootEl.querySelectorAll("[data-jump]").forEach(el => {
+                    el.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        expandedState.activeIdx = Number(el.dataset.jump);
+                        syncExpandedPosAndRender(true);
+                    });
+                });
+            }
+        }
+
+        function syncExpandedPosAndRender(autoPan = false) {
+            if (!expandedState || !expandedMarker || !expandedInnerEl) return;
+            const item = expandedState.items[expandedState.activeIdx];
+            expandedMarker.setLngLat([item.lon, item.lat]);
+            renderExpandedCard(expandedInnerEl);
+            if (modalOpen) syncPhotoModalContent();
+            if (autoPan) requestAnimationFrame(() => panExpandedIntoView(item.lon, item.lat));
+        }
+
+        function stepExpanded(delta) {
+            if (!expandedState || expandedState.items.length < 2) return;
+            const n = expandedState.items.length;
+            expandedShowLocalPhoto = false;
+            expandedState.activeIdx = (expandedState.activeIdx + delta + n) % n;
+            syncExpandedPosAndRender(true);
+        }
+
+        function openExpanded(items, startIdx = 0, autoPan = true) {
+            if (!items || !items.length) return;
+            stopOrbit();
+            if (expandedMarker) { expandedMarker.remove(); expandedMarker = null; }
+            expandedShowLocalPhoto = false;
+            expandedState = { items, activeIdx: Math.max(0, Math.min(items.length - 1, startIdx)) };
+            const item = items[expandedState.activeIdx];
+
+            const wrap = document.createElement("div");
+            wrap.className = "pmc-expanded-wrap";
+            const el = document.createElement("div");
+            el.className = "pmc-expanded";
+            el.addEventListener("click", (e) => e.stopPropagation());
+            el.addEventListener("mousedown", (e) => e.stopPropagation());
+            el.addEventListener("wheel", (e) => e.stopPropagation(), { passive: true });
+            renderExpandedCard(el);
+            wrap.appendChild(el);
+            expandedInnerEl = el;
+
+            expandedMarker = new maplibregl.Marker({ element: wrap, anchor: "bottom", opacityWhenCovered: "1" })
+                .setLngLat([item.lon, item.lat])
+                .addTo(map);
+
+            rebuildMarkers(true);
+            if (autoPan) requestAnimationFrame(() => panExpandedIntoView(item.lon, item.lat));
+        }
+
+        /* ---------- Screen-Space Anti-Overlap Markers (Photo Cards + Category Icon Pins) ---------- */
+        const PHOTO_CX = 114, PHOTO_CY = 94;
+        const ICON_R = 34;
+        let photoEntries = [];
+        let iconMarkers = [];
+        let lastSig = "";
+        let rebuildTimer = null;
+        let layersReady = false;
+
+        function clearMarkers() {
+            photoEntries.forEach(c => c.marker.remove());
+            photoEntries = [];
+            iconMarkers.forEach(m => m.remove());
+            iconMarkers = [];
+            lastSig = "";
+        }
+
+        function updatePhotoCardVisual(entry, fade = false) {
+            const item = entry.items[entry.activeIdx];
+            const color = getPinColor(item);
+            const cat = getCatMeta(item.category);
+            entry.el.style.setProperty("--pin-color", color);
+            entry.titleEl.textContent = item.title;
+            entry.badgeEl.innerHTML = `<i class="fas ${cat.icon}"></i>`;
+            if (entry.localBarEl) {
+                if (item._localFlag === "hidden-point") {
+                    entry.localBarEl.style.display = "block";
+                    entry.localBarEl.className = "pmc-local-bar";
+                    entry.localBarEl.innerHTML = `<i class="fas fa-lock"></i> Local Point`;
+                } else if (item._localFlag === "hidden-photo") {
+                    entry.localBarEl.style.display = "block";
+                    entry.localBarEl.className = "pmc-local-bar ph";
+                    entry.localBarEl.innerHTML = `<i class="fas fa-lock"></i> Local Photo`;
+                } else if (item._localPhoto) {
+                    entry.localBarEl.style.display = "block";
+                    entry.localBarEl.className = "pmc-local-bar dual";
+                    entry.localBarEl.innerHTML = `<i class="fas fa-lock"></i> +Local Photo`;
+                } else {
+                    entry.localBarEl.style.display = "none";
+                }
+            }
+            if (entry.countEl) entry.countEl.textContent = `${entry.activeIdx + 1}/${entry.items.length}`;
+            if (entry.imgEl && item.photo) {
+                if (fade) {
+                    entry.imgEl.classList.add("fading");
+                    setTimeout(() => {
+                        entry.imgEl.src = item.photo;
+                        entry.imgEl.alt = item.title;
+                        entry.imgEl.classList.remove("fading");
+                    }, 150);
+                } else {
+                    entry.imgEl.src = item.photo;
+                    entry.imgEl.alt = item.title;
+                }
+            }
+        }
+
+        function createPhotoClusterMarker(items, anchorItem) {
+            const wrap = document.createElement("div");
+            wrap.className = "pmc-marker-wrap";
+            const el = document.createElement("div");
+            el.className = "pmc-root";
+            const multi = items.length > 1;
+            el.innerHTML = `
+                ${multi ? `<div class="pmc-stack-a"></div>` : ""}
+                ${items.length > 2 ? `<div class="pmc-stack-b"></div>` : ""}
+                <div class="pmc-card">
+                    <div class="pmc-local-bar" style="display:none;"></div>
+                    <div class="pmc-media">
+                        <img alt="">
+                        <span class="pmc-cat-badge"></span>
+                        ${multi ? `<span class="pmc-count"></span>` : ""}
+                    </div>
+                    <div class="pmc-title"></div>
+                </div>
+                <div class="pmc-tip"></div>
+                <div class="pmc-anchor-dot"></div>
+            `;
+            wrap.appendChild(el);
+
+            const entry = {
+                items, activeIdx: 0, hovered: false, el,
+                localBarEl: el.querySelector(".pmc-local-bar"),
+                imgEl: el.querySelector(".pmc-media img"),
+                badgeEl: el.querySelector(".pmc-cat-badge"),
+                countEl: el.querySelector(".pmc-count"),
+                titleEl: el.querySelector(".pmc-title"),
+                marker: null
+            };
+            updatePhotoCardVisual(entry, false);
+            el.addEventListener("mouseenter", () => { entry.hovered = true; });
+            el.addEventListener("mouseleave", () => { entry.hovered = false; });
+            el.addEventListener("click", (e) => { e.stopPropagation(); openExpanded(entry.items, entry.activeIdx, true); });
+            entry.marker = new maplibregl.Marker({ element: wrap, anchor: "bottom", opacityWhenCovered: "1" })
+                .setLngLat([anchorItem.lon, anchorItem.lat])
+                .addTo(map);
+            return entry;
+        }
+
+        function createIconMarker(items, anchorItem) {
+            const wrap = document.createElement("div");
+            wrap.className = "tpin-wrap";
+            const color = getPinColor(anchorItem);
+            const cat = getCatMeta(anchorItem.category);
+            wrap.style.setProperty("--pin-color", color);
+
+            if (items.length === 1) {
+                const dot = document.createElement("div");
+                dot.className = "tpin-dot";
+                dot.title = anchorItem._localFlag === "hidden-point" ? `[Local Only] ${anchorItem.title}` : anchorItem.title;
+                if (anchorItem._localFlag === "hidden-point") {
+                    dot.style.border = "2.5px dashed #FFFDF8";
+                    dot.style.outline = "2px solid #b3261e";
+                }
+                dot.innerHTML = `<i class="fas ${cat.icon}"></i>`;
+                dot.addEventListener("click", (e) => { e.stopPropagation(); openExpanded([anchorItem], 0, true); });
+                wrap.appendChild(dot);
+            } else {
+                const pill = document.createElement("div");
+                pill.className = "tpin-cluster";
+                pill.title = `${items.length} places — click to browse or spread`;
+                pill.innerHTML = `<i class="fas ${cat.icon}"></i><span>${items.length}</span>`;
+                pill.addEventListener("click", (e) => { e.stopPropagation(); openExpanded(items, 0, true); });
+                wrap.appendChild(pill);
+            }
+            return new maplibregl.Marker({ element: wrap, anchor: "center", opacityWhenCovered: "1" })
+                .setLngLat([anchorItem.lon, anchorItem.lat])
+                .addTo(map);
+        }
+
+        function clusterProjected(list, rx, ry) {
+            const clusters = [];
+            for (const p of list) {
+                let target = null, best = Infinity;
+                for (const c of clusters) {
+                    const dx = Math.abs(p.x - c.sx), dy = Math.abs(p.y - c.sy);
+                    if (dx < rx && dy < ry) {
+                        const d = dx * dx + dy * dy;
+                        if (d < best) { best = d; target = c; }
+                    }
+                }
+                if (target) target.members.push(p);
+                else clusters.push({ members: [p], sx: p.x, sy: p.y });
+            }
+            const withMedoids = clusters.map(c => {
+                const sorted = c.members.slice().sort((a, b) => a.order - b.order);
+                const ax = sorted.reduce((s, m) => s + m.x, 0) / sorted.length;
+                const ay = sorted.reduce((s, m) => s + m.y, 0) / sorted.length;
+                let med = sorted[0], bestD = Infinity;
+                sorted.forEach(m => {
+                    const d = (m.x - ax) ** 2 + (m.y - ay) ** 2;
+                    if (d < bestD) { bestD = d; med = m; }
+                });
+                return { members: sorted, anchor: med };
+            });
+            const merged = [];
+            for (const fc of withMedoids) {
+                const hit = merged.find(m => Math.abs(fc.anchor.x - m.anchor.x) < rx && Math.abs(fc.anchor.y - m.anchor.y) < ry);
+                if (hit) hit.members = hit.members.concat(fc.members).sort((a, b) => a.order - b.order);
+                else merged.push(fc);
+            }
+            return merged.map(c => ({ items: c.members.map(m => m.item), anchor: c.anchor.item }));
+        }
+
+        function rebuildMarkers(force = false) {
+            if (!layersReady) return;
+            const pois = getFilteredPois();
+            const expandedIds = new Set(expandedState ? expandedState.items.map(i => i.id) : []);
+            const cont = map.getContainer();
+            const cw = cont.clientWidth || 1000, ch = cont.clientHeight || 700, pad = 120;
+
+            const withPhoto = [];
+            const plainIcon = [];
+            pois.forEach((item, order) => {
+                if (expandedIds.has(item.id)) return;
+                const pt = map.project([item.lon, item.lat]);
+                if (!pt || Number.isNaN(pt.x) || Number.isNaN(pt.y)) return;
+                if (pt.x < -pad || pt.x > cw + pad || pt.y < -pad || pt.y > ch + pad) return;
+                const entry = { item, order, x: pt.x, y: pt.y };
+                if (item.photo) withPhoto.push(entry);
+                else plainIcon.push(entry);
+            });
+
+            const pClusters = clusterProjected(withPhoto, PHOTO_CX, PHOTO_CY);
+            const iClusters = clusterProjected(plainIcon, ICON_R, ICON_R);
+
+            const sig = "P:" + pClusters.map(c => c.anchor.id + ":" + c.items.length).join(",")
+                      + "|I:" + iClusters.map(c => c.anchor.id + ":" + c.items.length).join(",");
+            if (!force && sig === lastSig) return;
+
+            clearMarkers();
+            lastSig = sig;
+            iClusters.forEach(c => iconMarkers.push(createIconMarker(c.items, c.anchor)));
+            pClusters.forEach(c => photoEntries.push(createPhotoClusterMarker(c.items, c.anchor)));
+        }
+
+        function scheduleRebuild(delay = 140) {
+            if (orbitActive) return;
+            if (rebuildTimer) clearTimeout(rebuildTimer);
+            rebuildTimer = setTimeout(() => { rebuildTimer = null; rebuildMarkers(false); }, delay);
+        }
+
+        setInterval(() => {
+            if (!photoEntries.length) return;
+            photoEntries.forEach((entry, idx) => {
+                if (entry.items.length < 2 || entry.hovered) return;
+                setTimeout(() => {
+                    if (entry.hovered || !entry.el.isConnected) return;
+                    entry.activeIdx = (entry.activeIdx + 1) % entry.items.length;
+                    updatePhotoCardVisual(entry, true);
+                }, (idx % 5) * 260);
+            });
+        }, 3800);
+
+        document.addEventListener("keydown", (e) => {
+            if (!expandedState) return;
+            if (e.key === "Escape") { if (modalOpen) closePhotoModal(); else closeExpanded(true); }
+            else if (e.key === "ArrowLeft") stepExpanded(-1);
+            else if (e.key === "ArrowRight") stepExpanded(1);
+        });
+
+        /* ---------- WebGL Sources (Hybrid Routes + Subtle Ground Dots) ---------- */
+        function buildRoutesGeoJSON() {
+            return {
+                type: "FeatureCollection",
+                features: (activeTrip.routes || []).map(rt => ({
+                    type: "Feature",
+                    properties: { name: rt.name, color: rt.color || "#B84B12" },
+                    geometry: { type: "LineString", coordinates: rt.points }
+                }))
+            };
+        }
+
+        function initMapLayers() {
+            map.addSource("trip-routes", { type: "geojson", data: buildRoutesGeoJSON() });
+            map.addLayer({
+                id: "trip-routes-casing",
+                type: "line",
+                source: "trip-routes",
+                layout: { "line-join": "round", "line-cap": "round", visibility: showRoutes ? "visible" : "none" },
+                paint: { "line-color": "#1A120C", "line-width": 6, "line-opacity": 0.65 }
+            });
+            map.addLayer({
+                id: "trip-routes-line",
+                type: "line",
+                source: "trip-routes",
+                layout: { "line-join": "round", "line-cap": "round", visibility: showRoutes ? "visible" : "none" },
+                paint: { "line-color": ["get", "color"], "line-width": 3.5, "line-opacity": 0.95 }
+            });
+
+            map.on("click", () => { if (expandedState) closeExpanded(true); });
+            map.on("moveend", () => rebuildMarkers(false));
+            map.on("zoom", () => scheduleRebuild(120));
+        }
+
+        function fitBoundsClean(bounds) {
+            stopOrbit();
+            map.fitBounds(bounds, {
+                padding: { top: 76, bottom: 54, left: 54, right: 54 },
+                pitch: is3D ? activeTrip.defaultPitch : 0,
+                bearing: is3D ? activeTrip.defaultBearing : 0,
+                duration: 950
+            });
+        }
+
+        /* ---------- Sidebar Rendering ---------- */
+        const tripSwitcherEl = document.getElementById("trip-switcher");
+        const expandTripsBtn = document.getElementById("expand-trips-btn");
+        document.getElementById("rail-prev").addEventListener("click", () => {
+            tripSwitcherEl.scrollBy({ left: -240, behavior: "smooth" });
+        });
+        document.getElementById("rail-next").addEventListener("click", () => {
+            tripSwitcherEl.scrollBy({ left: 240, behavior: "smooth" });
+        });
+        expandTripsBtn.addEventListener("click", () => {
+            const next = !tripSwitcherEl.classList.contains("expanded");
+            tripSwitcherEl.classList.toggle("expanded", next);
+            expandTripsBtn.classList.toggle("active", next);
+            expandTripsBtn.setAttribute("aria-expanded", String(next));
+            expandTripsBtn.textContent = next ? "Compact" : `All ${trips.length}`;
+        });
+
+        function renderTripTabs() {
+            const wrap = tripSwitcherEl;
+            wrap.innerHTML = "";
+            trips.forEach(t => {
+                const flagUri = getFlagDataUri(t.countryCode);
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "trip-tab" + (t.id === activeTrip.id ? " active" : "");
+                b.style.setProperty("--flag-bg", `url("${flagUri}")`);
+                b.setAttribute("role", "tab");
+                b.setAttribute("aria-selected", String(t.id === activeTrip.id));
+                b.innerHTML = `
+                    <span class="trip-tab-top">
+                        <img class="flag-icon" src="${flagUri}" alt="${escHtml(t.country)} flag">
+                        <span class="trip-tab-name">${escHtml(t.shortTitle)}</span>
+                    </span>
+                    <small>${t.pois.length} places &middot; ${escHtml(t.country)}</small>
+                `;
+                b.addEventListener("click", () => {
+                    if (tripSwitcherEl.classList.contains("expanded")) {
+                        tripSwitcherEl.classList.remove("expanded");
+                        expandTripsBtn.classList.remove("active");
+                        expandTripsBtn.setAttribute("aria-expanded", "false");
+                        expandTripsBtn.textContent = `All ${trips.length}`;
+                    }
+                    selectTrip(t.id);
+                });
+                wrap.appendChild(b);
+            });
+            const act = wrap.querySelector(".trip-tab.active");
+            if (act && act.scrollIntoView && !wrap.classList.contains("expanded")) {
+                act.scrollIntoView({ inline: "center", block: "nearest" });
+            }
+        }
+
+        function renderFiltersAndList() {
+            const t = activeTrip;
+            const flagUri = getFlagDataUri(t.countryCode);
+            const photoCount = t.pois.filter(p => p.photo).length;
+            const routeCount = (t.routes || []).length;
+
+            document.getElementById("trip-header-card").style.setProperty("--flag-bg", `url("${flagUri}")`);
+            const tFlag = document.getElementById("t-flag");
+            tFlag.src = flagUri;
+            tFlag.alt = `${t.country} flag`;
+            document.getElementById("t-region").textContent = `${t.country} · ${t.region}`;
+            const yearEl = document.getElementById("t-year");
+            yearEl.textContent = t.year ? String(t.year) : "";
+            yearEl.style.display = t.year ? "inline-flex" : "none";
+            document.getElementById("t-title").textContent = t.title;
+            document.getElementById("t-summary").textContent = t.summary;
+            document.getElementById("b-pois").innerHTML = `<i class="fas fa-map-marker-alt" style="color:var(--accent)"></i>${t.pois.length} places`;
+            document.getElementById("b-layers").innerHTML = `<i class="fas fa-layer-group" style="color:var(--accent)"></i>${t.layers.length} layers`;
+
+            const bRoutes = document.getElementById("b-routes");
+            if (routeCount > 0) {
+                bRoutes.innerHTML = `<i class="fas fa-route" style="color:var(--accent)"></i>${routeCount} road segments`;
+                bRoutes.style.display = "inline-flex";
+            } else {
+                bRoutes.style.display = "none";
+            }
+
+            const bPhotos = document.getElementById("b-photos");
+            if (photoCount > 0) {
+                bPhotos.innerHTML = `<i class="fas fa-camera" style="color:var(--accent)"></i>${photoCount} photos`;
+                bPhotos.style.display = "inline-flex";
+            } else {
+                bPhotos.style.display = "none";
+            }
+
+            const kmlLink = document.getElementById("download-kml");
+            if (t.kmlFile) { kmlLink.href = t.kmlFile; kmlLink.style.display = "inline-flex"; }
+            else { kmlLink.style.display = "none"; }
+
+            document.getElementById("map-trip-pill").innerHTML = `
+                <img class="flag-icon" src="${flagUri}" alt="">
+                <strong>${escHtml(t.shortTitle)}</strong>
+                <span class="hint-sep">&middot;</span>
+                <span>${t.pois.length} places</span>
+                <span class="hint-extra"><span class="hint-sep"> &middot; </span>Click any pin for details &amp; Google Maps</span>
+            `;
+
+            // Layer chips
+            const layerWrap = document.getElementById("layer-chips");
+            layerWrap.innerHTML = "";
+            const allL = document.createElement("button");
+            allL.type = "button";
+            allL.className = "filter-chip" + (activeLayerId === null ? " active" : "");
+            allL.textContent = "All layers";
+            allL.addEventListener("click", () => {
+                activeLayerId = null;
+                closeExpanded(false);
+                renderFiltersAndList();
+                fitBoundsClean(activeTrip.bounds);
+                rebuildMarkers(true);
+            });
+            layerWrap.appendChild(allL);
+
+            t.layers.forEach(l => {
+                const cnt = t.pois.filter(p => p.layer === l.id).length;
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "filter-chip" + (activeLayerId === l.id ? " active" : "");
+                b.style.setProperty("--chip-color", l.color);
+                b.innerHTML = `<span class="layer-dot" style="background:${l.color}"></span><span>${escHtml(l.name)} (${cnt})</span>`;
+                b.addEventListener("click", () => {
+                    activeLayerId = activeLayerId === l.id ? null : l.id;
+                    closeExpanded(false);
+                    renderFiltersAndList();
+                    const pts = getFilteredPois().map(p => [p.lon, p.lat]);
+                    if (pts.length >= 2) fitBoundsClean(computeBounds(pts));
+                    else if (pts.length === 1) map.flyTo({ center: pts[0], zoom: 15, duration: 750 });
+                    rebuildMarkers(true);
+                });
+                layerWrap.appendChild(b);
+            });
+
+            // Category icon chips (only categories present in current trip)
+            const catWrap = document.getElementById("cat-chips");
+            catWrap.innerHTML = "";
+            const catCounts = {};
+            t.pois.forEach(p => { catCounts[p.category] = (catCounts[p.category] || 0) + 1; });
+            Object.keys(CAT_META).forEach(catKey => {
+                if (!catCounts[catKey]) return;
+                const meta = CAT_META[catKey];
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "filter-chip" + (activeCat === catKey ? " active" : "");
+                b.innerHTML = `<i class="fas ${meta.icon}"></i><span>${meta.label} (${catCounts[catKey]})</span>`;
+                b.addEventListener("click", () => {
+                    activeCat = activeCat === catKey ? null : catKey;
+                    closeExpanded(false);
+                    renderFiltersAndList();
+                    rebuildMarkers(true);
+                });
+                catWrap.appendChild(b);
+            });
+
+            // Filtered POI list
+            const filtered = getFilteredPois();
+            const hasFilters = Boolean(activeLayerId || activeCat || searchQuery.trim());
+            document.getElementById("list-heading").textContent = hasFilters ? `Showing ${filtered.length} of ${t.pois.length} places` : `All ${t.pois.length} places`;
+            document.getElementById("list-clear").style.display = hasFilters ? "inline" : "none";
+
+            const listWrap = document.getElementById("poi-list");
+            listWrap.innerHTML = "";
+            filtered.forEach(item => {
+                const color = getPinColor(item);
+                const cat = getCatMeta(item.category);
+                const layer = getLayerObj(item.layer);
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "poi-card";
+                card.style.setProperty("--pin-color", color);
+                card.innerHTML = `
+                    ${item.photo
+                        ? `<img class="poi-thumb" src="${escHtml(item.photo)}" alt="${escHtml(item.title)}" loading="lazy">`
+                        : `<span class="poi-icon-box"><i class="fas ${cat.icon}"></i></span>`}
+                    <div class="poi-info">
+                        <div class="poi-title">${escHtml(item.title)}</div>
+                        <div class="poi-sub">
+                            <span>${escHtml(cat.label)}${layer ? " · " + escHtml(layer.name) : ""}</span>
+                            ${item._localFlag ? localFlagHtml(item._localFlag) : ""}
+                            ${item._localPhoto ? `<span class="local-flag dual"><i class="fas fa-lock"></i>+Local Photo</span>` : ""}
+                        </div>
+                        ${item.note ? `<div class="poi-note-snippet">${escHtml(item.note)}</div>` : ""}
+                    </div>
+                `;
+                card.addEventListener("click", () => {
+                    stopOrbit();
+                    sidebar.classList.remove("open");
+                    map.flyTo({ center: [item.lon, item.lat], zoom: Math.max(map.getZoom(), 15.2), pitch: is3D ? activeTrip.defaultPitch : 0, duration: 820 });
+                    openExpanded([item], 0, false);
+                });
+                listWrap.appendChild(card);
+            });
+        }
+
+        function selectTrip(id) {
+            const found = trips.find(t => t.id === id);
+            if (!found) return;
+            activeTrip = found;
+            activeLayerId = null;
+            activeCat = null;
+            searchQuery = "";
+            document.getElementById("poi-search").value = "";
+            closeExpanded(false);
+            savePrefs();
+            syncControlStatesUI();
+            renderTripTabs();
+            renderFiltersAndList();
+            if (map.getSource("trip-routes")) map.getSource("trip-routes").setData(buildRoutesGeoJSON());
+            fitBoundsClean(activeTrip.bounds);
+            setTimeout(() => rebuildMarkers(true), 220);
+        }
+
+        document.getElementById("poi-search").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderFiltersAndList();
+            rebuildMarkers(true);
+        });
+        document.getElementById("list-clear").addEventListener("click", () => {
+            activeLayerId = null;
+            activeCat = null;
+            searchQuery = "";
+            document.getElementById("poi-search").value = "";
+            renderFiltersAndList();
+            rebuildMarkers(true);
+        });
+        document.getElementById("fit-btn").addEventListener("click", () => {
+            closeExpanded(false);
+            fitBoundsClean(activeTrip.bounds);
+        });
+
+        /* ---------- Top Map Controls ---------- */
+        document.querySelectorAll("[data-basemap]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeBasemap = btn.dataset.basemap;
+                savePrefs();
+                syncControlStatesUI();
+                ["streets", "satellite", "topo"].forEach(k => {
+                    if (map.getLayer("layer-" + k)) {
+                        map.setLayoutProperty("layer-" + k, "visibility", k === activeBasemap ? "visible" : "none");
+                    }
+                });
+            });
+        });
+
+        document.getElementById("toggle-3d").addEventListener("click", () => {
+            is3D = !is3D;
+            savePrefs();
+            syncControlStatesUI();
+            if (is3D) {
+                map.setTerrain({ source: "terrain-dem", exaggeration: 1.15 });
+                map.easeTo({ pitch: activeTrip.defaultPitch, bearing: activeTrip.defaultBearing, duration: 700 });
+            } else {
+                stopOrbit();
+                map.setTerrain(null);
+                map.easeTo({ pitch: 0, bearing: 0, duration: 700 });
+            }
+        });
+
+        document.getElementById("toggle-routes").addEventListener("click", () => {
+            showRoutes = !showRoutes;
+            savePrefs();
+            syncControlStatesUI();
+            ["trip-routes-casing", "trip-routes-line"].forEach(lid => {
+                if (map.getLayer(lid)) map.setLayoutProperty(lid, "visibility", showRoutes ? "visible" : "none");
+            });
+        });
+
+        function stopOrbit() {
+            orbitActive = false;
+            document.getElementById("orbit-btn").classList.remove("active");
+            if (orbitFrame) { cancelAnimationFrame(orbitFrame); orbitFrame = null; }
+        }
+        function tickOrbit() {
+            if (!orbitActive) return;
+            map.setBearing((map.getBearing() + 0.14) % 360);
+            orbitFrame = requestAnimationFrame(tickOrbit);
+        }
+        document.getElementById("orbit-btn").addEventListener("click", function () {
+            if (orbitActive) stopOrbit();
+            else {
+                if (!is3D) document.getElementById("toggle-3d").click();
+                orbitActive = true;
+                this.classList.add("active");
+                orbitFrame = requestAnimationFrame(tickOrbit);
+            }
+        });
+        map.on("mousedown", stopOrbit);
+        map.on("touchstart", stopOrbit);
+
+        /* ---------- Boot ---------- */
+        syncControlStatesUI();
+        renderTripTabs();
+        renderFiltersAndList();
+
+        function bootMap() {
+            if (layersReady) return;
+            layersReady = true;
+            initMapLayers();
+            fitBoundsClean(activeTrip.bounds);
+            setTimeout(() => rebuildMarkers(true), 250);
+            setTimeout(() => rebuildMarkers(false), 1100);
+        }
+        map.on("style.load", bootMap);
+        map.on("load", bootMap);
+    })();
+    </script>
+</body>
+</html>

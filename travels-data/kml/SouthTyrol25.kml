@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>SouthTyrol25 — South Tyrol &amp; Alpine Markets</name>
+  <description>Winter alpine road trip across Bolzano, Bressanone, Brunico, Vipiteno &amp; Merano — traditional Christmas markets, waterfalls, earth pyramids, and Tyrolean stube.</description>
+  <Folder><name>Christmas Markets &amp; Towns</name>
+    <Placemark>
+      <name>Bolzano</name>
+      <description>Traditional South Tyrol / Trentino Christmas market town.</description>
+      <Point><coordinates>11.34025,46.49493,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bressanone</name>
+      <description>Traditional South Tyrol / Trentino Christmas market town.</description>
+      <Point><coordinates>11.65247,46.71042,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Brunico</name>
+      <description>Traditional South Tyrol / Trentino Christmas market town.</description>
+      <Point><coordinates>11.93813,46.79654,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vipiteno</name>
+      <description>Traditional South Tyrol / Trentino Christmas market town.</description>
+      <Point><coordinates>11.43215,46.89634,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trento</name>
+      <Point><coordinates>11.12674,46.06739,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rovereto</name>
+      <Point><coordinates>11.04014,45.89096,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Chiusa</name>
+      <description>Traditional South Tyrol / Trentino Christmas market town.</description>
+      <Point><coordinates>11.56408,46.63916,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Merano</name>
+      <description>Traditional South Tyrol / Trentino Christmas market town.</description>
+      <Point><coordinates>11.15258,46.67115,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Nature &amp; Scenic Stops</name>
+    <Placemark>
+      <name>Barbiano Waterfalls</name>
+      <Point><coordinates>11.50395,46.60036,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Elves Trail (Elfenweg)</name>
+      <Point><coordinates>11.75471,46.81355,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Plata Earth Pyramids (Erdpyramiden)</name>
+      <Point><coordinates>12.01952,46.80501,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mezzocorona Suspension Bridge</name>
+      <Point><coordinates>11.1139,46.22691,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>CRON4 Wellness &amp; Sauna (Brunico)</name>
+      <Point><coordinates>11.9372,46.77945,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Alpine Restaurants &amp; Bakeries</name>
+    <Placemark>
+      <name>Al Leone d'Oro Restaurant</name>
+      <Point><coordinates>11.93897,46.79588,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bar Klostereck</name>
+      <Point><coordinates>11.93571,46.79526,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Maso Gugger</name>
+      <Point><coordinates>11.66866,46.72201,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hubenbauer</name>
+      <Point><coordinates>11.63578,46.73775,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gummererhof Farmhouse Restaurant</name>
+      <Point><coordinates>11.64624,46.7072,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hubertushof</name>
+      <Point><coordinates>11.4314,46.89346,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Batzen Häusl</name>
+      <Point><coordinates>11.35738,46.50132,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Paulaner Stuben Brewery &amp; Restaurant</name>
+      <Point><coordinates>11.35351,46.49919,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Franziskanerstuben</name>
+      <Point><coordinates>11.35356,46.50033,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fink Gasthaus</name>
+      <Point><coordinates>11.35294,46.49852,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Graziadei Bakery</name>
+      <Point><coordinates>11.94823,46.77616,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

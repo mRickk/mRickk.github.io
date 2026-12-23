@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Venice22 — Venice &amp; Lagoon Islands</name>
+  <description>Historic sestieri, free churches and canal bridges, Murano, Burano &amp; Torcello lagoon islands, plus classic Venetian bacari and cicchetti spots.</description>
+  <Folder><name>Free Landmarks &amp; Churches</name>
+    <Placemark>
+      <name>Rialto Bridge</name>
+      <Point><coordinates>12.3359,45.43798,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Mark's Campanile</name>
+      <Point><coordinates>12.33903,45.43404,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bridge of Sighs</name>
+      <Point><coordinates>12.34085,45.43405,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Riva degli Schiavoni</name>
+      <Point><coordinates>12.34387,45.43399,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Libreria Acqua Alta</name>
+      <Point><coordinates>12.34229,45.43798,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>T Fondaco Rooftop Terrace</name>
+      <Point><coordinates>12.33658,45.43827,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Santa Maria della Salute</name>
+      <Point><coordinates>12.33476,45.43068,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ponte delle Guglie</name>
+      <Point><coordinates>12.32554,45.44366,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Venetian Jewish Ghetto</name>
+      <Point><coordinates>12.32526,45.44424,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basilica of Santa Maria Gloriosa dei Frari</name>
+      <Point><coordinates>12.3266,45.43699,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Venetian Arsenal (Arsenale)</name>
+      <Point><coordinates>12.35539,45.43597,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rialto Market</name>
+      <Point><coordinates>12.3337,45.43968,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Church of Santa Maria dei Carmini</name>
+      <Point><coordinates>12.32213,45.43362,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ca' Bernardo Palace</name>
+      <Point><coordinates>12.32672,45.43387,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Church of San Zaccaria</name>
+      <Point><coordinates>12.34347,45.43478,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Church of Madonna dell'Orto</name>
+      <Point><coordinates>12.3326,45.4465,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Church of Santa Maria del Giglio</name>
+      <Point><coordinates>12.33299,45.43263,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Scalzi Bridge</name>
+      <Point><coordinates>12.32274,45.44115,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Santa Maria Formosa</name>
+      <Point><coordinates>12.34091,45.43678,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ponte Chiodo</name>
+      <Point><coordinates>12.33473,45.44285,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Arte Laguna Exhibition (Arsenale)</name>
+      <Point><coordinates>12.35364,45.43778,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basilica of San Pietro di Castello</name>
+      <Point><coordinates>12.35953,45.43466,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Mark's Basilica</name>
+      <Point><coordinates>12.33971,45.43456,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Santa Maria dei Miracoli</name>
+      <Point><coordinates>12.33918,45.43942,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basilica of Santi Giovanni e Paolo</name>
+      <Point><coordinates>12.34171,45.43938,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>San Francesco della Vigna</name>
+      <Point><coordinates>12.34765,45.4383,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Campo Santo Stefano</name>
+      <Point><coordinates>12.33054,45.43333,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Academy of Fine Arts of Venice</name>
+      <Point><coordinates>12.33052,45.42857,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Church of Sant'Elena</name>
+      <Point><coordinates>12.36573,45.42718,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Venice Biennale Gardens (Giardini)</name>
+      <Point><coordinates>12.35837,45.42761,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Campo San Polo</name>
+      <Point><coordinates>12.32984,45.43756,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Palaces &amp; Museums</name>
+    <Placemark>
+      <name>Prisons' Palace (Palazzo delle Prigioni)</name>
+      <Point><coordinates>12.34131,45.43374,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gallerie dell'Accademia</name>
+      <Point><coordinates>12.32814,45.43108,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Scala Contarini del Bovolo</name>
+      <Point><coordinates>12.33453,45.43486,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Doge's Palace (Palazzo Ducale)</name>
+      <Point><coordinates>12.34039,45.4337,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Lagoon Islands</name>
+    <Placemark>
+      <name>Rio dei Vetrai</name>
+      <Point><coordinates>12.34988,45.45162,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Burano</name>
+      <Point><coordinates>12.41666,45.48539,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Burano Lace Museum</name>
+      <Point><coordinates>12.41876,45.48474,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>San Michele Island (Stravinsky's Tomb)</name>
+      <Point><coordinates>12.34836,45.44681,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basilica of Santa Maria e San Donato (Murano)</name>
+      <Point><coordinates>12.35702,45.45749,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Il Redentore (Giudecca)</name>
+      <Point><coordinates>12.33237,45.42489,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Le Zitelle (Giudecca)</name>
+      <Point><coordinates>12.3392,45.4269,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Torcello Cathedral (Santa Maria Assunta)</name>
+      <Point><coordinates>12.41908,45.49833,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Venice Lido</name>
+      <Point><coordinates>12.35309,45.38931,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Maximilian Tower (Sant'Erasmo)</name>
+      <Point><coordinates>12.39315,45.44507,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Cicchetti &amp; Aperitivo</name>
+    <Placemark>
+      <name>Cafè Noir</name>
+      <Point><coordinates>12.32525,45.43598,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bacareto da Lele</name>
+      <Point><coordinates>12.32132,45.43751,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Al Mercà</name>
+      <Point><coordinates>12.33501,45.43899,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cantina Vecia Carbonera</name>
+      <Point><coordinates>12.33155,45.44331,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Taverna al Remer</name>
+      <Point><coordinates>12.33644,45.43942,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Basegó</name>
+      <Point><coordinates>12.35231,45.43226,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Osteria alla Ciurma</name>
+      <Point><coordinates>12.33019,45.4402,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Food &amp; Osterie</name>
+    <Placemark>
+      <name>Ai Do Leoni</name>
+      <Point><coordinates>12.33962,45.43503,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Al Timon</name>
+      <Point><coordinates>12.32842,45.44555,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cicchetteria Venexiana da Luca e Fred</name>
+      <Point><coordinates>12.32622,45.44365,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Enoteca Al Volto</name>
+      <Point><coordinates>12.33391,45.43616,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bacaro Risorto</name>
+      <Point><coordinates>12.34264,45.43498,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Enoteca Schiavi</name>
+      <Point><coordinates>12.32671,45.43093,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Acqua e Mais</name>
+      <Point><coordinates>12.33136,45.43735,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Osteria alla Bifora</name>
+      <Point><coordinates>12.32325,45.43414,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rosticceria Gislon</name>
+      <Point><coordinates>12.33714,45.43758,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

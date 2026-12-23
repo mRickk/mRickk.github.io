@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Oslo26 — Oslo &amp; Oslofjord</name>
+  <description>City walks, waterfront architecture, polar &amp; art museums, Oslofjord island hopping, and Norwegian food &amp; craft breweries.</description>
+  <Folder><name>Landmarks &amp; Waterfront</name>
+    <Placemark>
+      <name>Royal Palace of Oslo</name>
+      <description>Daily Changing of the Guard ceremony at 13:30.</description>
+      <Point><coordinates>10.72756,59.91715,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oslo Opera House</name>
+      <description>Iconic marble waterfront opera house — walk right up the sloped roof for fjord views.</description>
+      <Point><coordinates>10.75313,59.90749,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Fountains at City Hall Square</name>
+      <Point><coordinates>10.7328,59.91106,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Deichman Bjørvika (Oslo Public Library)</name>
+      <description>Modern multi-story public library overlooking the Opera House.</description>
+      <Point><coordinates>10.74635,59.91676,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Aker Brygge Ferry Pier</name>
+      <description>Ferry pier — take the B1 public ferry to hop across the Oslofjord islands.</description>
+      <Point><coordinates>10.72967,59.91071,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Holmenkollen</name>
+      <description>Historic Olympic ski jump hill and panoramic lookout above Oslo.</description>
+      <Point><coordinates>10.66466,59.96501,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oslo City Hall</name>
+      <Point><coordinates>10.73388,59.91228,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>SNØ</name>
+      <description>Year-round indoor alpine and cross-country skiing arena near Oslo.</description>
+      <Point><coordinates>10.95225,59.94718,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sørenga</name>
+      <description>Modern waterfront district with harbor views and fjord boardwalks.</description>
+      <Point><coordinates>10.76229,59.90418,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Damstredet</name>
+      <description>Cobbled historic street lined with well-preserved wooden houses.</description>
+      <Point><coordinates>10.74763,59.92002,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Aker Brygge</name>
+      <description>Lively harbor promenade with modern architecture and waterfront dining.</description>
+      <Point><coordinates>10.72581,59.90996,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>SALT - Art &amp; Music</name>
+      <Point><coordinates>10.74638,59.90644,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Telthusbakken</name>
+      <description>Picturesque hillside lane of colorful traditional wooden cottages.</description>
+      <Point><coordinates>10.74779,59.92326,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grünerløkka</name>
+      <description>Creative neighborhood packed with indie cafés, street art, and small shops.</description>
+      <Point><coordinates>10.7756,59.92605,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kvadraturen</name>
+      <description>Historic center square featuring the iconic pointing-hand monument.</description>
+      <Point><coordinates>10.74422,59.9104,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Barcode Project</name>
+      <description>Striking row of narrow high-rises defining Oslo's modern waterfront skyline.</description>
+      <Point><coordinates>10.75806,59.9083,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sørenga Sjøbad</name>
+      <description>Open-air seawater pool and fjord swimming deck.</description>
+      <Point><coordinates>10.75075,59.90094,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Karl Johans gate</name>
+      <description>Oslo's main pedestrian boulevard linking Central Station to the Royal Palace.</description>
+      <Point><coordinates>10.74127,59.9131,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Tullinløkka</name>
+      <description>Cultural square near the National Gallery.</description>
+      <Point><coordinates>10.7362,59.9165,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stomner Tower</name>
+      <description>Wooden observation tower rising above the forest canopy.</description>
+      <Point><coordinates>10.92956,59.96116,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Museums &amp; Culture</name>
+    <Placemark>
+      <name>MUNCH Museum</name>
+      <Point><coordinates>10.75526,59.9059,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Norsk Folkemuseum</name>
+      <Point><coordinates>10.6867,59.90749,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Viking Planet</name>
+      <Point><coordinates>10.73418,59.91328,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Fram Museum</name>
+      <description>Maritime museum housing the historic Fram polar exploration ship.</description>
+      <Point><coordinates>10.69973,59.90338,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kon-Tiki Museum</name>
+      <description>Museum dedicated to Thor Heyerdahl's Kon-Tiki and Ra expeditions.</description>
+      <Point><coordinates>10.69798,59.90351,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Astrup Fearnley Museum of Modern Art</name>
+      <description>Contemporary art museum in Renzo Piano's waterfront building.</description>
+      <Point><coordinates>10.72155,59.90681,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Vigeland Museum</name>
+      <Point><coordinates>10.70009,59.92275,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nobel Peace Center</name>
+      <Point><coordinates>10.73048,59.91163,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Akershus Fortress</name>
+      <Point><coordinates>10.73708,59.90759,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Parks, Islands &amp; Nature</name>
+    <Placemark>
+      <name>Vigeland Sculpture Park</name>
+      <description>Open-air sculpture park showcasing 200+ works by Gustav Vigeland.</description>
+      <Point><coordinates>10.70087,59.92703,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sognsvann Lake</name>
+      <Point><coordinates>10.72635,59.97095,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nordic Pixel Forest</name>
+      <description>Illuminated light-art forest installation inside Ekebergparken.</description>
+      <Point><coordinates>10.76452,59.89776,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ekebergparken</name>
+      <description>Hilltop sculpture park with panoramic views over Oslo and the fjord.</description>
+      <Point><coordinates>10.75977,59.89868,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bygdøy</name>
+      <description>Green peninsula home to wooded trails, beaches, and Oslo's maritime museums.</description>
+      <Point><coordinates>10.68024,59.91001,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>St. Hanshaugen</name>
+      <description>Large hilltop city park with wide views over central Oslo.</description>
+      <Point><coordinates>10.74099,59.92752,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Sofienberg Park</name>
+      <description>Lively neighborhood park in Grünerløkka.</description>
+      <Point><coordinates>10.76354,59.9231,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Birkelunden Public Park</name>
+      <description>Historic leafy square in the heart of Grünerløkka.</description>
+      <Point><coordinates>10.76021,59.92634,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lindøya</name>
+      <description>Charming Oslofjord island of colorful wooden cabins (reachable via B1 ferry).</description>
+      <Point><coordinates>10.70995,59.89104,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hovedøya</name>
+      <description>Green fjord island with 12th-century abbey ruins and free trails (B1 ferry).</description>
+      <Point><coordinates>10.72903,59.89481,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nakholmen</name>
+      <description>Small cabin island and nature reserve in the Oslofjord.</description>
+      <Point><coordinates>10.69355,59.8907,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nedre Foss</name>
+      <description>Scenic river waterfall along Akerselva.</description>
+      <Point><coordinates>10.75343,59.92296,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Food &amp; Breweries</name>
+    <Placemark>
+      <name>SYNG Grünerløkka</name>
+      <description>Popular karaoke bar and hangout in Grünerløkka.</description>
+      <Point><coordinates>10.75548,59.91968,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mathallen Oslo</name>
+      <Point><coordinates>10.75205,59.92223,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Amundsen Bryggeri &amp; Spiseri</name>
+      <Point><coordinates>10.73501,59.91357,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Backstube Kvadraturen</name>
+      <Point><coordinates>10.74438,59.91108,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oslo Street Food</name>
+      <Point><coordinates>10.75085,59.91591,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bake Me Up | Grensen</name>
+      <Point><coordinates>10.74289,59.91406,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Smalhans</name>
+      <Point><coordinates>10.73971,59.92371,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kaffistova</name>
+      <Point><coordinates>10.7402,59.91479,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lofotstua</name>
+      <description>Authentic northern Norwegian seafood restaurant.</description>
+      <Point><coordinates>10.71231,59.92723,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Engebret Cafe</name>
+      <Point><coordinates>10.74199,59.90892,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kraft Restaurant</name>
+      <Point><coordinates>10.78951,59.90421,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Rorbua Aker Brygge</name>
+      <Point><coordinates>10.72473,59.9088,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Restaurant Schrøder</name>
+      <Point><coordinates>10.73948,59.92343,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Stortorvets Gjæstgiveri</name>
+      <Point><coordinates>10.74471,59.91338,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Crow Bar &amp; Brewery</name>
+      <Point><coordinates>10.75341,59.9172,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Grisen</name>
+      <Point><coordinates>10.7628,59.93419,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ekebergrestauranten</name>
+      <Point><coordinates>10.76186,59.89949,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Den Glade Gris</name>
+      <Point><coordinates>10.73397,59.91785,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Larsen Restaurant</name>
+      <Point><coordinates>10.71365,59.92984,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Valkyrien Restaurant</name>
+      <Point><coordinates>10.71693,59.92957,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Vålerenga Vertshus Pub</name>
+      <Point><coordinates>10.78941,59.90973,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mortens Kro</name>
+      <Point><coordinates>10.9525,59.98556,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Gressholmen Kro</name>
+      <Point><coordinates>10.72225,59.88411,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Oslo Mikrobryggeri</name>
+      <Point><coordinates>10.72419,59.92436,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lorry Restaurant</name>
+      <Point><coordinates>10.72888,59.92077,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lofoten Fiskerestaurant</name>
+      <Point><coordinates>10.72448,59.90857,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>

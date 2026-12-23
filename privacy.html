@@ -295,6 +295,7 @@
             <div class="nav-group">
                 <a href="index.html" class="pill-btn"><i class="fas fa-arrow-left"></i><span>Portfolio</span></a>
                 <a href="routes.html" class="pill-btn"><i class="fas fa-mountain"></i><span>Alpine Routes 3D</span></a>
+                <a href="travels.html" class="pill-btn"><i class="fas fa-map-marked-alt"></i><span>My Travel Maps 3D</span></a>
             </div>
             <button type="button" id="theme-btn" class="pill-btn" aria-label="Toggle Day / Dusk theme">
                 <i id="theme-icon" class="fas fa-moon"></i><span id="theme-label">Dusk</span>
@@ -359,7 +360,7 @@
                     <tbody>
                         <tr>
                             <td><code>theme</code></td>
-                            <td><code>index.html</code>, <code>routes.html</code>, <code>privacy.html</code></td>
+                            <td><code>index.html</code>, <code>routes.html</code>, <code>travels.html</code>, <code>privacy.html</code></td>
                             <td>Stores your Day / Dusk (light or dark) visual theme preference.</td>
                             <td>Until cleared by you</td>
                         </tr>
@@ -367,6 +368,12 @@
                             <td><code>alpine_routes_prefs_v1</code></td>
                             <td><code>routes.html</code></td>
                             <td>Stores your selected route, base map layer, 3D terrain toggle, exaggeration level, and sidebar tab.</td>
+                            <td>Until cleared by you</td>
+                        </tr>
+                        <tr>
+                            <td><code>travel_maps_prefs_v1</code></td>
+                            <td><code>travels.html</code></td>
+                            <td>Stores your selected travel destination, base map layer, 3D terrain toggle, and itinerary route line visibility.</td>
                             <td>Until cleared by you</td>
                         </tr>
                     </tbody>
@@ -393,31 +400,31 @@
         </section>
 
         <section>
-            <h2><span class="sec-num">04</span> Self-Hosted Assets vs. Interactive 3D Maps (<code>routes.html</code>)</h2>
+            <h2><span class="sec-num">04</span> Self-Hosted Assets vs. Interactive 3D Maps (<code>routes.html</code> &amp; <code>travels.html</code>)</h2>
             <p>
                 <strong>Portfolio pages (<code>index.html</code>, <code>privacy.html</code>):</strong> All web fonts (<em>Fraunces</em>, <em>Plus Jakarta Sans</em>, <em>JetBrains Mono</em>), icon fonts (<em>FontAwesome</em>), and JavaScript libraries (<em>D3.js</em>) are self-hosted directly on <code>mrickk.github.io</code>. Loading the main portfolio makes <strong>zero automatic requests to third-party servers</strong>.
             </p>
             <p>
-                <strong>Interactive 3D Alpine Routes page (<code>routes.html</code>):</strong> The MapLibre GL JS rendering library and all GPX tracks/photos are self-hosted on this domain. When you explicitly navigate to <code>routes.html</code> to view the 3D topographic map, your browser fetches map tiles and terrain elevation rasters directly from the following external tile providers so the requested map can be displayed (<strong>Legal basis:</strong> performance of a user-requested service / legitimate interest, Art. 6(1)(b) and Art. 6(1)(f) GDPR; no tracking cookies are set by this site):
+                <strong>Interactive 3D map pages (<code>routes.html</code> &amp; <code>travels.html</code>):</strong> The MapLibre GL JS rendering library and all GPX/KML tracks, points of interest, and photos are self-hosted on this domain. When you explicitly navigate to <code>routes.html</code> or <code>travels.html</code> to view the 3D maps, your browser fetches map tiles and terrain elevation rasters directly from the following external tile providers so the requested map can be displayed (<strong>Legal basis:</strong> performance of a user-requested service / legitimate interest, Art. 6(1)(b) and Art. 6(1)(f) GDPR; no tracking cookies are set by this site):
             </p>
             <div class="table-wrap">
                 <table>
                     <thead>
                         <tr>
                             <th>Provider</th>
-                            <th>Role in <code>routes.html</code></th>
+                            <th>Role in <code>routes.html</code> &amp; <code>travels.html</code></th>
                             <th>Location &amp; Policy</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td><strong>OpenTopoMap</strong><br><code>*.tile.opentopomap.org</code></td>
-                            <td>Default topographic hiking map tiles (OpenStreetMap data)</td>
+                            <td>Default topographic hiking map tiles (<code>routes.html</code>) and optional Topo layer (<code>travels.html</code>)</td>
                             <td>Germany / EU &middot; <a href="https://opentopomap.org/about" target="_blank" rel="noopener noreferrer">About / Privacy</a></td>
                         </tr>
                         <tr>
                             <td><strong>Esri ArcGIS</strong><br><code>server.arcgisonline.com</code></td>
-                            <td>Optional Satellite &amp; Relief basemap layers when selected</td>
+                            <td>World Street Map (default in <code>travels.html</code>), Satellite Imagery &amp; Relief basemap layers</td>
                             <td>USA (EU–US DPF / SCC) &middot; <a href="https://www.esri.com/en-us/privacy/overview" target="_blank" rel="noopener noreferrer">Esri Privacy</a></td>
                         </tr>
                         <tr>
@@ -476,7 +483,7 @@
                             <td>Map style &copy; OpenTopoMap (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA 3.0</a>)</td>
                         </tr>
                         <tr>
-                            <td><strong>Esri World Imagery &amp; World Topographic Map</strong></td>
+                            <td><strong>Esri World Street Map, World Imagery &amp; World Topographic Map</strong></td>
                             <td>&copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community</td>
                         </tr>
                         <tr>
@@ -510,6 +517,7 @@
         <div class="nav-group">
             <a href="index.html">Portfolio</a>
             <a href="routes.html">Alpine Routes 3D</a>
+            <a href="travels.html">My Travel Maps 3D</a>
             <a href="mailto:mriccardo002@gmail.com">Contact</a>
         </div>
     </footer>
@@ -536,6 +544,7 @@
             try {
                 localStorage.removeItem("theme");
                 localStorage.removeItem("alpine_routes_prefs_v1");
+                localStorage.removeItem("travel_maps_prefs_v1");
             } catch (_) {}
             applyTheme(false);
             document.getElementById("clear-status").textContent = "Saved preferences cleared from this browser.";

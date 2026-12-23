@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Tuscany24 — Tuscany &amp; Tuscia Road Trip</name>
+  <description>Hilltop medieval towns (Siena, Pienza, Montepulciano, San Gimignano, Orvieto), natural thermal springs, and classic Tuscan osterie.</description>
+  <Folder><name>Hill Towns &amp; Abbeys</name>
+    <Placemark>
+      <name>Siena</name>
+      <Point><coordinates>11.33076,43.31881,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Montepulciano</name>
+      <Point><coordinates>11.78725,43.09869,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Arezzo</name>
+      <Point><coordinates>11.87963,43.46328,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Monteriggioni</name>
+      <Point><coordinates>11.22339,43.39014,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>San Quirico d'Orcia</name>
+      <Point><coordinates>11.60606,43.05818,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Pienza</name>
+      <Point><coordinates>11.6776,43.07745,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>San Gimignano</name>
+      <Point><coordinates>11.04349,43.46763,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Abbey of Sant'Antimo</name>
+      <Point><coordinates>11.51545,42.99947,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Hot Springs &amp; Tuscia</name>
+    <Placemark>
+      <name>Bagno Vignoni Roman Hot Springs</name>
+      <Point><coordinates>11.61947,43.02616,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Terme Sensoriali (Chianciano)</name>
+      <Point><coordinates>11.81777,43.0402,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Viterbo</name>
+      <Point><coordinates>12.10767,42.42068,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bullicame Natural Thermal Spring</name>
+      <Point><coordinates>12.07297,42.42041,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bolsena</name>
+      <Point><coordinates>11.98644,42.6442,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Bagni San Filippo</name>
+      <Point><coordinates>11.70069,42.92666,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Orvieto</name>
+      <Point><coordinates>12.11074,42.71851,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Civita di Bagnoregio</name>
+      <Point><coordinates>12.11304,42.62758,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+  <Folder><name>Trattorie &amp; Osterie</name>
+    <Placemark>
+      <name>All'Osteria (Siena)</name>
+      <Point><coordinates>11.32092,43.32906,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>L'Osteria (Arezzo)</name>
+      <Point><coordinates>11.87405,43.46118,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>La Taverna di Re Artù</name>
+      <Point><coordinates>11.68021,43.07661,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Trattoria La Palomba</name>
+      <Point><coordinates>12.10865,42.71801,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mezza Luna</name>
+      <Point><coordinates>12.1063,42.71755,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Hosteria di Villalba</name>
+      <Point><coordinates>11.91193,42.83061,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Locanda La Voltarella</name>
+      <Point><coordinates>11.81931,42.56858,0</coordinates></Point>
+    </Placemark>
+  </Folder>
+</Document>
+</kml>
